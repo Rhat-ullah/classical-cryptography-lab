@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CryptoLab</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ciphers">Ciphers</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <h1 class="page-title">Caesar Cipher</h1>
+
+    <p class="page-intro">
+        Learn how the Caesar Cipher encrypts and decrypts
+        messages using a fixed alphabetic shift.
+    </p>
+
+    <!-- Introduction -->
+    <section class="info-section">
+        <h2>1. Introduction</h2>
+        <p>
+            The Caesar Cipher is one of the oldest and simplest
+            encryption techniques. It is a substitution cipher
+            in which every letter in the plaintext is shifted
+            by a fixed number of positions in the alphabet.
+        </p>
+        <p>
+            It is named after Julius Caesar, who historically
+            used a letter-shifting technique to protect messages.
+        </p>
+    </section>
+
+    <!-- Working Principle -->
+    <section class="info-section">
+        <h2>2. Working Principle</h2>
+        <p>
+            The Caesar Cipher replaces each letter with another
+            letter according to a numerical shift key.
+        </p>
+        <p>
+            For example, if the key is 3:
+        </p>
+        <p>
+            A becomes D, B becomes E, C becomes F, and so on.
+        </p>
+        <p>
+            The alphabet wraps around at the end, so X becomes A,
+            Y becomes B, and Z becomes C.
+        </p>
+    </section>
+
+    <!-- Formulas -->
+    <section class="info-section">
+        <h2>3. Encryption and Decryption Formulas</h2>
+
+        <p><strong>Encryption Formula:</strong></p>
+        <p>C = (P + K) mod 26</p>
+
+        <p><strong>Decryption Formula:</strong></p>
+        <p>P = (C - K) mod 26</p>
+
+        <p>
+            Where:
+        </p>
+        <ul>
+            <li>P = Plaintext letter value</li>
+            <li>C = Ciphertext letter value</li>
+            <li>K = Secret shift key</li>
+            <li>mod 26 = Keeps the result within the alphabet</li>
+        </ul>
+    </section>
+
+    <!-- Interactive Tool -->
+    <section class="cipher-tool">
+        <h2>4. Try Caesar Cipher</h2>
+
+        <label for="caesarText">Enter Your Message:</label>
+        <textarea id="caesarText" placeholder="Enter plaintext or ciphertext"></textarea>
+
+        <label for="caesarKey">Enter Shift Key (0-25):</label>
+        <input type="number" id="caesarKey" min="0" max="25" value="3">
+
+        <button onclick="runCaesar('encrypt')">
+            Encrypt Message
+        </button>
+
+        <button onclick="runCaesar('decrypt')">
+            Decrypt Message
+        </button>
+
+        <div class="result-box">
+            <strong>Result:</strong>
+            <p id="caesarResult">Your result will appear here.</p>
+        </div>
+    </section>
+
+    <!-- Algorithm -->
+    <section class="info-section">
+        <h2>5. Algorithm Steps</h2>
+        <ol>
+            <li>Take the plaintext message from the user.</li>
+            <li>Enter a numerical shift key.</li>
+            <li>Convert each alphabetic letter into its numerical value.</li>
+            <li>Add the key value to each letter during encryption.</li>
+            <li>Apply modulo 26 to keep the result in the alphabet.</li>
+            <li>Convert the numerical values back into letters.</li>
+            <li>Display the encrypted message.</li>
+        </ol>
+        <p>
+            For decryption, subtract the key instead of adding it.
+        </p>
+    </section>
+
+    <!-- Limitations -->
+    <section class="info-section">
+        <h2>6. Limitations</h2>
+        <ul>
+            <li>It has only 26 possible shift keys.</li>
+            <li>It is vulnerable to brute-force attacks.</li>
+            <li>Letter frequency patterns remain visible.</li>
+            <li>It does not provide strong security for modern communication.</li>
+        </ul>
+    </section>
+
+    <!-- Attacks -->
+    <section class="info-section">
+        <h2>7. Possible Attacks</h2>
+        <ul>
+            <li>
+                <strong>Brute-Force Attack:</strong>
+                An attacker can test all possible shift keys
+                until readable text appears.
+            </li>
+            <li>
+                <strong>Frequency Analysis:</strong>
+                An attacker can study how frequently letters
+                appear in the ciphertext.
+            </li>
+            <li>
+                <strong>Known-Plaintext Attack:</strong>
+                If an attacker knows a matching plaintext
+                and ciphertext, the shift key can be identified.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Countermeasures -->
+    <section class="info-section">
+        <h2>8. Countermeasures</h2>
+        <ul>
+            <li>Use modern, well-reviewed encryption algorithms.</li>
+            <li>Use strong and properly managed cryptographic keys.</li>
+            <li>Do not rely on simple substitution methods to protect sensitive data.</li>
+            <li>Use secure communication protocols for online information.</li>
+        </ul>
+        <p>
+            Note: These measures improve modern information security;
+            changing the Caesar shift key does not make this cipher secure.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section class="info-section">
+        <h2>9. Real-Life Applications</h2>
+        <ul>
+            <li>Teaching the basic concept of encryption.</li>
+            <li>Learning substitution ciphers in cryptography courses.</li>
+            <li>Simple educational puzzles and games.</li>
+            <li>Demonstrating how plaintext becomes ciphertext.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer id="about">
+    <p>Developed by Rahat Ullah</p>
+    <p>Classical Cryptography Lab | Information Security Project</p>
+</footer>
+
+<script>
+    function runCaesar(operation) {
+        const text = document.getElementById("caesarText").value;
+        const keyInput = document.getElementById("caesarKey").value;
+        const result = document.getElementById("caesarResult");
+
+        if (text.trim() === "") {
+            result.textContent = "Please enter a message first.";
+            return;
+        }
+
+        if (keyInput === "" || !Number.isInteger(Number(keyInput))) {
+            result.textContent = "Please enter a valid whole-number key.";
+            return;
+        }
+
+        const key = Number(keyInput);
+
+        if (key < 0 || key > 25) {
+            result.textContent = "Key must be between 0 and 25.";
+            return;
+        }
+
+        if (operation === "encrypt") {
+            result.textContent = caesarEncrypt(text, key);
+        } else {
+            result.textContent = caesarDecrypt(text, key);
+        }
+    }
+</script>
+
+</body>
+</html>

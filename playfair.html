@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playfair Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CryptoLab</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ciphers">Ciphers</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <h1 class="page-title">Playfair Cipher</h1>
+
+    <p class="page-intro">
+        Learn how the Playfair Cipher encrypts pairs of
+        letters using a 5×5 key matrix.
+    </p>
+
+    <!-- Introduction -->
+    <section class="info-section">
+        <h2>1. Introduction</h2>
+        <p>
+            The Playfair Cipher is a classical encryption
+            technique that encrypts two letters at a time
+            instead of encrypting individual letters.
+        </p>
+        <p>
+            It is known as a digraph substitution cipher.
+            It uses a 5×5 matrix containing 25 letters of
+            the English alphabet.
+        </p>
+        <p>
+            The letters I and J share one position in the matrix.
+        </p>
+    </section>
+
+    <!-- Working Principle -->
+    <section class="info-section">
+        <h2>2. Working Principle</h2>
+        <p>
+            The Playfair Cipher uses a secret keyword to
+            generate a 5×5 matrix. The plaintext is divided
+            into pairs of letters called digraphs.
+        </p>
+
+        <p><strong>Example of a keyword:</strong> MONARCHY</p>
+
+        <p>
+            The keyword letters are placed first in the matrix,
+            without repeating any letter. The remaining alphabet
+            letters are then added in order, excluding J.
+        </p>
+
+        <p>
+            Before encryption, repeated letters in the same pair
+            are separated by a filler letter, usually X.
+            If the message has an odd number of letters, a
+            filler letter is added at the end.
+        </p>
+    </section>
+
+    <!-- Matrix -->
+    <section class="info-section">
+        <h2>3. Playfair Key Matrix</h2>
+
+        <p>
+            The following is the 5×5 matrix generated using
+            the keyword MONARCHY:
+        </p>
+
+        <div style="overflow-x:auto; margin-top:15px;">
+            <table style="border-collapse:collapse; margin:auto; text-align:center;">
+                <tr>
+                    <td style="border:1px solid #38bdf8;padding:12px;">M</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">O</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">N</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">A</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">R</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #38bdf8;padding:12px;">C</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">H</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">Y</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">B</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">D</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #38bdf8;padding:12px;">E</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">F</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">G</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">I</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">K</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #38bdf8;padding:12px;">L</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">P</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">Q</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">S</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">T</td>
+                </tr>
+                <tr>
+                    <td style="border:1px solid #38bdf8;padding:12px;">U</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">V</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">W</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">X</td>
+                    <td style="border:1px solid #38bdf8;padding:12px;">Z</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Encryption Rules -->
+    <section class="info-section">
+        <h2>4. Encryption Rules</h2>
+
+        <ul>
+            <li>
+                <strong>Same Row:</strong>
+                Replace each letter with the letter immediately
+                to its right. Wrap around at the end of the row.
+            </li>
+
+            <li>
+                <strong>Same Column:</strong>
+                Replace each letter with the letter immediately
+                below it. Wrap around at the bottom.
+            </li>
+
+            <li>
+                <strong>Rectangle Rule:</strong>
+                If the letters are in different rows and columns,
+                replace each letter with the letter in its own
+                row and the other letter's column.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Decryption Rules -->
+    <section class="info-section">
+        <h2>5. Decryption Rules</h2>
+
+        <ul>
+            <li>
+                <strong>Same Row:</strong>
+                Move one position to the left.
+            </li>
+
+            <li>
+                <strong>Same Column:</strong>
+                Move one position upward.
+            </li>
+
+            <li>
+                <strong>Rectangle Rule:</strong>
+                Apply the same rectangle rule used during encryption.
+            </li>
+        </ul>
+
+        <p>
+            During decryption, filler letters may remain in the
+            result. They must be interpreted according to the
+            original message.
+        </p>
+    </section>
+
+    <!-- Interactive Tool -->
+    <section class="cipher-tool">
+        <h2>6. Try Playfair Cipher</h2>
+
+        <label for="playfairText">Enter Your Message:</label>
+        <textarea id="playfairText"
+            placeholder="Enter plaintext or ciphertext"></textarea>
+
+        <label for="playfairKey">Enter Secret Keyword:</label>
+        <input type="text" id="playfairKey"
+            placeholder="Example: MONARCHY">
+
+        <button onclick="runPlayfair('encrypt')">
+            Encrypt Message
+        </button>
+
+        <button onclick="runPlayfair('decrypt')">
+            Decrypt Message
+        </button>
+
+        <div class="result-box">
+            <strong>Result:</strong>
+            <p id="playfairResult">Your result will appear here.</p>
+        </div>
+
+        <p style="margin-top:15px;color:#94a3b8;">
+            Note: The tool combines I and J and uses X or Q
+            as filler letters. Decrypted text may contain fillers.
+        </p>
+    </section>
+
+    <!-- Algorithm -->
+    <section class="info-section">
+        <h2>7. Algorithm Steps</h2>
+
+        <ol>
+            <li>Enter a secret keyword.</li>
+            <li>Create a 5×5 matrix using the keyword.</li>
+            <li>Combine I and J into one matrix position.</li>
+            <li>Convert the plaintext into uppercase letters.</li>
+            <li>Divide the plaintext into pairs of letters.</li>
+            <li>Insert filler letters where required.</li>
+            <li>Apply the Playfair encryption rules.</li>
+            <li>Join the encrypted pairs to produce ciphertext.</li>
+        </ol>
+    </section>
+
+    <!-- Limitations -->
+    <section class="info-section">
+        <h2>8. Limitations</h2>
+
+        <ul>
+            <li>It does not provide modern cryptographic security.</li>
+            <li>It preserves patterns at the digraph level.</li>
+            <li>It requires special handling of repeated letters.</li>
+            <li>It combines I and J, which can create ambiguity.</li>
+            <li>Filler letters can make the original message less clear after decryption.</li>
+        </ul>
+    </section>
+
+    <!-- Attacks -->
+    <section class="info-section">
+        <h2>9. Possible Attacks</h2>
+
+        <ul>
+            <li>
+                <strong>Digraph Frequency Analysis:</strong>
+                An attacker can study repeated pairs of letters
+                to identify statistical patterns.
+            </li>
+
+            <li>
+                <strong>Known-Plaintext Attack:</strong>
+                Known plaintext and matching ciphertext can
+                reveal information about the key matrix.
+            </li>
+
+            <li>
+                <strong>Statistical Analysis:</strong>
+                Patterns in language can help analyze the
+                encrypted message.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Countermeasures -->
+    <section class="info-section">
+        <h2>10. Countermeasures</h2>
+
+        <ul>
+            <li>Use modern standardized encryption algorithms.</li>
+            <li>Use secure key management practices.</li>
+            <li>Protect sensitive information with authenticated encryption.</li>
+            <li>Do not use classical ciphers for real confidential communication.</li>
+        </ul>
+
+        <p>
+            Note: These recommendations are for modern systems;
+            they do not make the Playfair Cipher secure.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section class="info-section">
+        <h2>11. Real-Life Applications</h2>
+
+        <ul>
+            <li>Studying classical cryptography.</li>
+            <li>Understanding digraph substitution.</li>
+            <li>Educational encryption and decryption exercises.</li>
+            <li>Historical study of message protection techniques.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer id="about">
+    <p>Developed by Rahat Ullah</p>
+    <p>Classical Cryptography Lab | Information Security Project</p>
+</footer>
+
+<script>
+    function runPlayfair(operation) {
+        const text = document.getElementById("playfairText").value;
+        const key = document.getElementById("playfairKey").value.trim();
+        const result = document.getElementById("playfairResult");
+
+        if (text.trim() === "") {
+            result.textContent = "Please enter a message first.";
+            return;
+        }
+
+        if (!/^[a-zA-Z]+$/.test(key)) {
+            result.textContent =
+                "Please enter a keyword containing English letters only.";
+            return;
+        }
+
+        try {
+            if (operation === "encrypt") {
+                result.textContent = playfairEncrypt(text, key);
+            } else {
+                result.textContent = playfairDecrypt(text, key);
+            }
+        } catch (error) {
+            result.textContent = error.message;
+        }
+    }
+</script>
+
+</body>
+</html>

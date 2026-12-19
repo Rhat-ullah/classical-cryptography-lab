@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigenère Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CryptoLab</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ciphers">Ciphers</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <h1 class="page-title">Vigenère Cipher</h1>
+
+    <p class="page-intro">
+        Explore a polyalphabetic substitution cipher
+        that uses a repeating keyword to encrypt messages.
+    </p>
+
+    <!-- Introduction -->
+    <section class="info-section">
+        <h2>1. Introduction</h2>
+        <p>
+            The Vigenère Cipher is a classical encryption technique
+            that uses a keyword to encrypt a message. Unlike the
+            Caesar Cipher, which uses one fixed shift, the Vigenère
+            Cipher uses different shifts based on the letters
+            of the keyword.
+        </p>
+        <p>
+            It is known as a polyalphabetic substitution cipher
+            because it uses multiple substitution alphabets.
+        </p>
+    </section>
+
+    <!-- Working Principle -->
+    <section class="info-section">
+        <h2>2. Working Principle</h2>
+        <p>
+            The sender chooses a plaintext message and a secret
+            alphabetic keyword. The keyword is repeated until
+            it matches the length of the message's letters.
+        </p>
+        <p>
+            Each plaintext letter is shifted according to the
+            corresponding keyword letter.
+        </p>
+        <p>
+            For example:
+        </p>
+        <ul>
+            <li>Plaintext: HELLO</li>
+            <li>Key: KEY</li>
+            <li>Repeated Key: KEYKE</li>
+        </ul>
+        <p>
+            Each letter of HELLO is encrypted using the
+            corresponding letter of KEYKE.
+        </p>
+    </section>
+
+    <!-- Formulas -->
+    <section class="info-section">
+        <h2>3. Encryption and Decryption Formulas</h2>
+
+        <p><strong>Encryption Formula:</strong></p>
+        <p>C = (P + K) mod 26</p>
+
+        <p><strong>Decryption Formula:</strong></p>
+        <p>P = (C - K) mod 26</p>
+
+        <p><strong>Where:</strong></p>
+        <ul>
+            <li>P = Numerical value of the plaintext letter</li>
+            <li>C = Numerical value of the ciphertext letter</li>
+            <li>K = Numerical value of the corresponding key letter</li>
+            <li>mod 26 = Keeps the result within the alphabet</li>
+        </ul>
+    </section>
+
+    <!-- Interactive Tool -->
+    <section class="cipher-tool">
+        <h2>4. Try Vigenère Cipher</h2>
+
+        <label for="vigenereText">Enter Your Message:</label>
+        <textarea id="vigenereText"
+            placeholder="Enter plaintext or ciphertext"></textarea>
+
+        <label for="vigenereKey">Enter Secret Keyword:</label>
+        <input type="text" id="vigenereKey"
+            placeholder="Example: KEY">
+
+        <button onclick="runVigenere('encrypt')">
+            Encrypt Message
+        </button>
+
+        <button onclick="runVigenere('decrypt')">
+            Decrypt Message
+        </button>
+
+        <div class="result-box">
+            <strong>Result:</strong>
+            <p id="vigenereResult">Your result will appear here.</p>
+        </div>
+    </section>
+
+    <!-- Algorithm -->
+    <section class="info-section">
+        <h2>5. Algorithm Steps</h2>
+        <ol>
+            <li>Enter the plaintext message.</li>
+            <li>Enter an alphabetic secret keyword.</li>
+            <li>Repeat the keyword to match the number of message letters.</li>
+            <li>Convert plaintext and key letters into numerical values.</li>
+            <li>Add the corresponding values during encryption.</li>
+            <li>Apply modulo 26 to obtain the encrypted values.</li>
+            <li>Convert the values back into letters.</li>
+            <li>Display the ciphertext.</li>
+        </ol>
+        <p>
+            During decryption, subtract the key value from
+            each ciphertext letter instead of adding it.
+        </p>
+    </section>
+
+    <!-- Limitations -->
+    <section class="info-section">
+        <h2>6. Limitations</h2>
+        <ul>
+            <li>Repeated keywords can reveal patterns in messages.</li>
+            <li>Short or predictable keys are easier to analyze.</li>
+            <li>It can be vulnerable to statistical analysis.</li>
+            <li>It is not suitable for protecting modern sensitive information.</li>
+        </ul>
+    </section>
+
+    <!-- Attacks -->
+    <section class="info-section">
+        <h2>7. Possible Attacks</h2>
+        <ul>
+            <li>
+                <strong>Kasiski Examination:</strong>
+                Repeated sequences in ciphertext can help estimate
+                the length of the repeating keyword.
+            </li>
+            <li>
+                <strong>Frequency Analysis:</strong>
+                Statistical patterns can help analyze the
+                encrypted message.
+            </li>
+            <li>
+                <strong>Known-Plaintext Attack:</strong>
+                Known matching plaintext and ciphertext can
+                reveal information about the key.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Countermeasures -->
+    <section class="info-section">
+        <h2>8. Countermeasures</h2>
+        <ul>
+            <li>Use modern standardized encryption algorithms.</li>
+            <li>Use secure key management practices.</li>
+            <li>Avoid predictable or repeated keys in modern cryptographic systems.</li>
+            <li>Use authenticated encryption to protect confidentiality and integrity.</li>
+        </ul>
+        <p>
+            Note: A longer Vigenère keyword alone does not make
+            this classical cipher suitable for modern security.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section class="info-section">
+        <h2>9. Real-Life Applications</h2>
+        <ul>
+            <li>Teaching polyalphabetic substitution encryption.</li>
+            <li>Understanding the history of cryptography.</li>
+            <li>Educational cryptography exercises and puzzles.</li>
+            <li>Demonstrating how keywords influence encryption.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer id="about">
+    <p>Developed by Rahat Ullah</p>
+    <p>Classical Cryptography Lab | Information Security Project</p>
+</footer>
+
+<script>
+    function runVigenere(operation) {
+        const text = document.getElementById("vigenereText").value;
+        const key = document.getElementById("vigenereKey").value.trim();
+        const result = document.getElementById("vigenereResult");
+
+        if (text.trim() === "") {
+            result.textContent = "Please enter a message first.";
+            return;
+        }
+
+        if (!/^[a-zA-Z]+$/.test(key)) {
+            result.textContent =
+                "Please enter a keyword containing English letters only.";
+            return;
+        }
+
+        try {
+            if (operation === "encrypt") {
+                result.textContent = vigenereEncrypt(text, key);
+            } else {
+                result.textContent = vigenereDecrypt(text, key);
+            }
+        } catch (error) {
+            result.textContent = error.message;
+        }
+    }
+</script>
+
+</body>
+</html>

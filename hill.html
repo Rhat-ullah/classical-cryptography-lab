@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">CryptoLab</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#ciphers">Ciphers</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <h1 class="page-title">Hill Cipher</h1>
+
+    <p class="page-intro">
+        Explore a mathematical encryption technique that
+        uses matrix multiplication and modular arithmetic.
+    </p>
+
+    <!-- Introduction -->
+    <section class="info-section">
+        <h2>1. Introduction</h2>
+        <p>
+            The Hill Cipher is a classical polygraphic
+            substitution cipher developed by Lester S. Hill.
+            It uses linear algebra and matrix multiplication
+            to encrypt groups of letters.
+        </p>
+        <p>
+            Unlike simple substitution ciphers, it encrypts
+            multiple letters together using a mathematical key matrix.
+        </p>
+    </section>
+
+    <!-- Working Principle -->
+    <section class="info-section">
+        <h2>2. Working Principle</h2>
+        <p>
+            The Hill Cipher converts letters into numerical
+            values, where A = 0, B = 1, C = 2, and so on
+            until Z = 25.
+        </p>
+        <p>
+            The plaintext is divided into groups of two letters
+            when using a 2×2 key matrix.
+        </p>
+        <p>
+            Each group is represented as a column vector.
+            The key matrix is multiplied by this vector,
+            and the result is calculated modulo 26.
+        </p>
+        <p>
+            During decryption, the inverse of the key matrix
+            is used to recover the plaintext.
+        </p>
+    </section>
+
+    <!-- Key Matrix -->
+    <section class="info-section">
+        <h2>3. Key Matrix</h2>
+        <p>
+            This project uses a 2×2 key matrix:
+        </p>
+
+        <p style="text-align:center; font-size:23px; margin:20px;">
+            K = [ a &nbsp; b ]<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;[ c &nbsp; d ]
+        </p>
+
+        <p>
+            Example key matrix:
+        </p>
+
+        <p style="text-align:center; font-size:23px; margin:20px;">
+            K = [ 3 &nbsp; 3 ]<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;[ 2 &nbsp; 5 ]
+        </p>
+
+        <p>
+            A valid key matrix must have a determinant
+            that is relatively prime to 26. This ensures
+            that its modular inverse exists.
+        </p>
+    </section>
+
+    <!-- Formulas -->
+    <section class="info-section">
+        <h2>4. Encryption and Decryption Formulas</h2>
+
+        <p><strong>Encryption Formula:</strong></p>
+        <p>C = K × P mod 26</p>
+
+        <p><strong>Decryption Formula:</strong></p>
+        <p>P = K⁻¹ × C mod 26</p>
+
+        <p><strong>Determinant Formula:</strong></p>
+        <p>det(K) = (a × d) - (b × c)</p>
+
+        <p><strong>Inverse Matrix Formula:</strong></p>
+        <p>
+            K⁻¹ = det(K)⁻¹ ×
+            [ d &nbsp; -b ]<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            [ -c &nbsp; a ]
+            mod 26
+        </p>
+
+        <p><strong>Where:</strong></p>
+        <ul>
+            <li>K = Key matrix</li>
+            <li>K⁻¹ = Modular inverse of the key matrix</li>
+            <li>P = Plaintext vector</li>
+            <li>C = Ciphertext vector</li>
+            <li>det(K) = Determinant of the key matrix</li>
+            <li>mod 26 = Arithmetic within the alphabet</li>
+        </ul>
+    </section>
+
+    <!-- Interactive Tool -->
+    <section class="cipher-tool">
+        <h2>5. Try Hill Cipher</h2>
+
+        <label for="hillText">Enter Your Message:</label>
+        <textarea id="hillText"
+            placeholder="Enter plaintext or ciphertext"></textarea>
+
+        <label for="hillKey">Enter 2×2 Key Matrix:</label>
+        <input type="text" id="hillKey"
+            placeholder="Example: 3,3,2,5">
+
+        <p style="color:#94a3b8; margin-top:8px;">
+            Enter four numbers in row order:
+            a,b,c,d. For example, 3,3,2,5 represents
+            the matrix [3 3; 2 5].
+        </p>
+
+        <button onclick="runHill('encrypt')">
+            Encrypt Message
+        </button>
+
+        <button onclick="runHill('decrypt')">
+            Decrypt Message
+        </button>
+
+        <div class="result-box">
+            <strong>Result:</strong>
+            <p id="hillResult">Your result will appear here.</p>
+        </div>
+
+        <p style="margin-top:15px;color:#94a3b8;">
+            Note: The tool removes spaces and punctuation.
+            If plaintext has an odd number of letters,
+            X is added at the end. Decryption may retain this X.
+        </p>
+    </section>
+
+    <!-- Algorithm -->
+    <section class="info-section">
+        <h2>6. Algorithm Steps</h2>
+
+        <p><strong>Encryption:</strong></p>
+        <ol>
+            <li>Enter the plaintext message.</li>
+            <li>Convert letters into numerical values.</li>
+            <li>Divide the plaintext into pairs.</li>
+            <li>Add X if the number of letters is odd.</li>
+            <li>Enter a valid 2×2 key matrix.</li>
+            <li>Multiply the key matrix by each plaintext vector.</li>
+            <li>Apply modulo 26 to the results.</li>
+            <li>Convert the numerical results into letters.</li>
+        </ol>
+
+        <p><strong>Decryption:</strong></p>
+        <ol>
+            <li>Enter the ciphertext.</li>
+            <li>Convert ciphertext letters into numbers.</li>
+            <li>Calculate the determinant of the key matrix.</li>
+            <li>Find the modular inverse of the determinant.</li>
+            <li>Calculate the inverse key matrix modulo 26.</li>
+            <li>Multiply the inverse matrix by each ciphertext vector.</li>
+            <li>Apply modulo 26.</li>
+            <li>Convert the results back into plaintext letters.</li>
+        </ol>
+    </section>
+
+    <!-- Limitations -->
+    <section class="info-section">
+        <h2>7. Limitations</h2>
+
+        <ul>
+            <li>It requires a mathematically valid key matrix.</li>
+            <li>It is vulnerable to known-plaintext attacks.</li>
+            <li>It does not provide modern cryptographic security.</li>
+            <li>Its mathematical structure can reveal information about the key.</li>
+            <li>It requires additional handling for incomplete letter groups.</li>
+        </ul>
+    </section>
+
+    <!-- Attacks -->
+    <section class="info-section">
+        <h2>8. Possible Attacks</h2>
+
+        <ul>
+            <li>
+                <strong>Known-Plaintext Attack:</strong>
+                Known plaintext and corresponding ciphertext
+                can provide equations that reveal the key matrix.
+            </li>
+
+            <li>
+                <strong>Chosen-Plaintext Attack:</strong>
+                Carefully selected plaintext inputs can
+                expose the mathematical relationship between
+                plaintext and ciphertext.
+            </li>
+
+            <li>
+                <strong>Statistical Analysis:</strong>
+                Patterns and properties of the encrypted
+                message can help analyze the cipher.
+            </li>
+        </ul>
+    </section>
+
+    <!-- Countermeasures -->
+    <section class="info-section">
+        <h2>9. Countermeasures</h2>
+
+        <ul>
+            <li>Use modern standardized encryption algorithms.</li>
+            <li>Use secure and properly managed cryptographic keys.</li>
+            <li>Use authenticated encryption for sensitive information.</li>
+            <li>Do not depend on classical matrix ciphers for modern data protection.</li>
+        </ul>
+
+        <p>
+            Note: These measures are recommendations for
+            modern cryptographic systems, not a way to make
+            the Hill Cipher secure.
+        </p>
+    </section>
+
+    <!-- Applications -->
+    <section class="info-section">
+        <h2>10. Real-Life Applications</h2>
+
+        <ul>
+            <li>Teaching matrix-based encryption.</li>
+            <li>Understanding modular arithmetic in cryptography.</li>
+            <li>Learning the relationship between linear algebra and encryption.</li>
+            <li>Educational cryptography projects and demonstrations.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer id="about">
+    <p>Developed by Rahat Ullah</p>
+    <p>Classical Cryptography Lab | Information Security Project</p>
+</footer>
+
+<script>
+    function runHill(operation) {
+        const text = document.getElementById("hillText").value;
+        const key = document.getElementById("hillKey").value.trim();
+        const result = document.getElementById("hillResult");
+
+        if (text.trim() === "") {
+            result.textContent = "Please enter a message first.";
+            return;
+        }
+
+        if (key === "") {
+            result.textContent = "Please enter the key matrix.";
+            return;
+        }
+
+        try {
+            if (operation === "encrypt") {
+                result.textContent = hillEncrypt(text, key);
+            } else {
+                result.textContent = hillDecrypt(text, key);
+            }
+        } catch (error) {
+            result.textContent = error.message;
+        }
+    }
+</script>
+
+</body>
+</html>
