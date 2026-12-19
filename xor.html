@@ -1,0 +1,203 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOR Cipher | CryptoLab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">⌘ Crypto<span>Lab</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#ciphers">Ciphers</a>
+        <a href="#tool">XOR Tool</a>
+    </nav>
+    <a href="index.html#ciphers" class="nav-button">All Ciphers ↗</a>
+</header>
+
+<section class="container">
+
+    <div class="section-tag">CIPHER MODULE 05</div>
+    <h1>XOR <span class="gradient-text">Cipher</span></h1>
+
+    <p>
+        XOR (Exclusive OR) is a bitwise operation that compares
+        two bits and produces 1 when they are different and 0
+        when they are the same.
+    </p>
+
+    <h2>What is XOR?</h2>
+
+    <p>
+        XOR encryption combines each plaintext byte with a key byte
+        using the Exclusive OR operation. The same operation can
+        decrypt the result when the same key is used.
+    </p>
+
+    <div class="crypto-window">
+        <div class="terminal-content">
+            <h3>XOR Truth Table</h3>
+            <table>
+                <tr><th>A</th><th>B</th><th>A XOR B</th></tr>
+                <tr><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td></tr>
+                <tr><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <h2>Encryption Formula</h2>
+    <pre>C = P XOR K</pre>
+
+    <p>
+        C = Ciphertext, P = Plaintext, K = Key.
+        Decryption uses P = C XOR K.
+    </p>
+
+    <h2>Interactive XOR Lab</h2>
+
+    <div id="tool" class="crypto-window">
+        <div class="terminal-content">
+
+            <label for="plainText">Enter Plaintext</label>
+            <textarea id="plainText" rows="4" placeholder="Enter your message..."></textarea>
+
+            <label for="xorKey">Enter Text Key</label>
+            <input id="xorKey" type="text" placeholder="Enter a key..." value="KEY">
+
+            <button onclick="encryptXOR()">Encrypt Message</button>
+            <button onclick="decryptXOR()">Decrypt Message</button>
+
+            <h3>Result</h3>
+            <textarea id="xorResult" rows="4" readonly placeholder="Result will appear here..."></textarea>
+
+            <h3>Binary Demonstration</h3>
+            <pre id="xorSteps">Enter text and key to see the binary process.</pre>
+
+        </div>
+    </div>
+
+    <h2>How It Works</h2>
+
+    <ol>
+        <li>Convert the plaintext into UTF-8 bytes.</li>
+        <li>Convert the key into UTF-8 bytes.</li>
+        <li>Repeat the key bytes until they cover the plaintext.</li>
+        <li>Apply XOR to each plaintext byte and key byte.</li>
+        <li>Convert the resulting bytes into hexadecimal ciphertext.</li>
+        <li>To decrypt, XOR the ciphertext bytes with the same key again.</li>
+    </ol>
+
+    <h2>Security Limitations</h2>
+
+    <ul>
+        <li>A repeating key can reveal patterns in the plaintext.</li>
+        <li>Short keys provide weak protection.</li>
+        <li>Reusing a key can make messages vulnerable to analysis.</li>
+        <li>This educational implementation is not modern secure encryption.</li>
+    </ul>
+
+    <h2>Possible Attacks</h2>
+
+    <ul>
+        <li>Known-plaintext analysis</li>
+        <li>Frequency and pattern analysis</li>
+        <li>Key reuse analysis</li>
+    </ul>
+
+    <h2>Countermeasures</h2>
+
+    <ul>
+        <li>Use cryptographically secure algorithms for real protection.</li>
+        <li>Avoid repeating keys in actual encryption systems.</li>
+        <li>Never rely on classical XOR demonstrations for sensitive data.</li>
+    </ul>
+
+    <h2>Educational Applications</h2>
+
+    <ul>
+        <li>Understanding binary operations</li>
+        <li>Learning symmetric encryption principles</li>
+        <li>Demonstrating how encryption and decryption can use the same operation</li>
+    </ul>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-logo">Crypto<span>Lab</span></div>
+    <p>XOR Cipher | Information Security</p>
+    <div class="footer-credit">Developed by <strong>Rahat Ullah</strong></div>
+</footer>
+
+<script>
+function xorBytes(data, key) {
+    return data.map((byte, i) => byte ^ key[i % key.length]);
+}
+
+function encryptXOR() {
+    const text = document.getElementById("plainText").value;
+    const keyText = document.getElementById("xorKey").value;
+
+    if (!text || !keyText) {
+        alert("Please enter plaintext and key.");
+        return;
+    }
+
+    const encoder = new TextEncoder();
+    const data = Array.from(encoder.encode(text));
+    const key = Array.from(encoder.encode(keyText));
+
+    const result = xorBytes(data, key);
+    const hex = result.map(b => b.toString(16).padStart(2, "0")).join(" ");
+
+    document.getElementById("xorResult").value = hex;
+
+    const steps = data.map((b, i) => {
+        const k = key[i % key.length];
+        return "Plain: " + b.toString(2).padStart(8, "0") +
+            " | Key: " + k.toString(2).padStart(8, "0") +
+            " | XOR: " + result[i].toString(2).padStart(8, "0");
+    });
+
+    document.getElementById("xorSteps").textContent = steps.join("\n");
+}
+
+function decryptXOR() {
+    const hexText = document.getElementById("xorResult").value.trim();
+    const keyText = document.getElementById("xorKey").value;
+
+    if (!hexText || !keyText) {
+        alert("Encrypt a message first and enter the same key.");
+        return;
+    }
+
+    try {
+        const hex = hexText.split(/\s+/);
+        const data = hex.map(h => parseInt(h, 16));
+
+        if (data.some(b => !Number.isInteger(b) || b < 0 || b > 255)) {
+            throw new Error("Invalid hexadecimal data");
+        }
+
+        const key = Array.from(new TextEncoder().encode(keyText));
+        const result = xorBytes(data, key);
+
+        document.getElementById("plainText").value =
+            new TextDecoder("utf-8", {fatal: true}).decode(new Uint8Array(result));
+
+        document.getElementById("xorSteps").textContent =
+            "Ciphertext bytes XORed with the same key to recover plaintext.";
+    } catch (error) {
+        alert("Invalid ciphertext or key.");
+    }
+}
+</script>
+
+</body>
+</html>
+```

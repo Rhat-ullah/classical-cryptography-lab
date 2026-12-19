@@ -1,128 +1,389 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classical Cryptography Lab</title>
+
+    <title>CryptoLab | Classical Cryptography</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Navigation Bar -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">CryptoLab</div>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#ciphers">Ciphers</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">⌘</span>
+        Crypto<span>Lab</span>
+    </a>
 
-    <!-- Hero Section -->
-    <section class="hero">
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#ciphers">Ciphers</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#ciphers" class="nav-button">Explore Lab ↗</a>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+
         <div class="hero-content">
-            <h1>Classical Cryptography Lab</h1>
+
+            <div class="hero-tag">
+                <span class="status-dot"></span>
+                INFORMATION SECURITY PROJECT
+            </div>
+
+            <h1>
+                Explore the Art of
+                <span class="gradient-text">Cryptography</span>
+            </h1>
 
             <p>
-                Explore the world of classical cryptography.
-                Learn how messages are encrypted and decrypted
-                using four famous cipher techniques.
+                Discover how secret messages are created, transformed,
+                and decoded through interactive classical encryption
+                techniques.
             </p>
 
-            <a href="#ciphers" class="main-btn">
-                Explore Ciphers
-            </a>
+            <div class="hero-buttons">
+                <a href="#ciphers" class="btn primary-btn">
+                    Explore Ciphers <span>→</span>
+                </a>
+
+                <a href="#about" class="btn secondary-btn">
+                    About Project
+                </a>
+            </div>
+
+            <div class="hero-stats">
+
+                <div class="stat">
+                    <h3>06</h3>
+                    <p>Cipher Techniques</p>
+                </div>
+
+                <div class="stat">
+                    <h3>02</h3>
+                    <p>Interactive Modes</p>
+                </div>
+
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Educational</p>
+                </div>
+
+            </div>
+
         </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-glow"></div>
+
+            <div class="crypto-window">
+
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <p>cryptography_terminal.exe</p>
+
+                    <span class="terminal-status">● ACTIVE</span>
+                </div>
+
+                <div class="terminal-content">
+
+                    <p class="terminal-label">INITIALIZING CRYPTOGRAPHY LAB...</p>
+
+                    <p class="terminal-line">
+                        <span class="terminal-green">[OK]</span>
+                        Encryption modules loaded
+                    </p>
+
+                    <p class="terminal-line">
+                        <span class="terminal-green">[OK]</span>
+                        Decryption modules loaded
+                    </p>
+
+                    <p class="terminal-line">
+                        <span class="terminal-green">[OK]</span>
+                        Security analysis ready
+                    </p>
+
+                    <div class="terminal-divider"></div>
+
+                    <p class="terminal-label">MESSAGE ENCRYPTION</p>
+
+                    <div class="terminal-message">
+                        <span>PLAINTEXT</span>
+                        <strong>HELLO WORLD</strong>
+                    </div>
+
+                    <div class="terminal-arrow">↓ ENCRYPTING ↓</div>
+
+                    <div class="terminal-message encrypted">
+                        <span>CIPHERTEXT</span>
+                        <strong>Khoor Zruog</strong>
+                    </div>
+
+                    <p class="terminal-cursor">SYSTEM READY <span>_</span></p>
+
+                </div>
+
+            </div>
+
+            <div class="floating-chip chip-top">
+                <span>⌁</span> Secure Learning
+            </div>
+
+            <div class="floating-chip chip-bottom">
+                <span>✦</span> Cipher Explorer
+            </div>
+
+        </div>
+
     </section>
 
-    <!-- Cipher Section -->
-    <section class="ciphers" id="ciphers">
+    <section class="ciphers-section" id="ciphers">
 
-        <h2>Explore Classical Ciphers</h2>
+        <div class="section-heading">
 
-        <p class="section-description">
-            Select a cipher to learn its working process,
-            encryption, decryption, limitations and security.
-        </p>
+            <div class="section-tag">THE CRYPTOGRAPHY TOOLKIT</div>
+
+            <h2>Explore the <span class="gradient-text">Cipher Lab</span></h2>
+
+            <p>
+                Choose a cipher, understand its algorithm, and test
+                encryption and decryption in an interactive environment.
+            </p>
+
+        </div>
 
         <div class="cipher-container">
 
             <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">01</span>
+                    <span class="card-icon">⇄</span>
+                </div>
+
                 <h3>Caesar Cipher</h3>
+
                 <p>
-                    A substitution cipher that shifts each
-                    letter by a fixed number of positions.
+                    A substitution technique that shifts letters
+                    through the alphabet using a fixed key.
                 </p>
-                <a href="caesar.html">Explore Cipher</a>
+
+                <div class="card-tags">
+                    <span>Substitution</span>
+                    <span>Beginner</span>
+                </div>
+
+                <a href="caesar.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
             </div>
 
             <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">02</span>
+                    <span class="card-icon">⌘</span>
+                </div>
+
                 <h3>Vigenère Cipher</h3>
+
                 <p>
-                    A polyalphabetic substitution cipher
-                    that uses a repeating keyword.
+                    A polyalphabetic substitution cipher that
+                    encrypts messages with a repeating keyword.
                 </p>
-                <a href="vigenere.html">Explore Cipher</a>
+
+                <div class="card-tags">
+                    <span>Polyalphabetic</span>
+                    <span>Intermediate</span>
+                </div>
+
+                <a href="vigenere.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
             </div>
 
             <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">03</span>
+                    <span class="card-icon">▦</span>
+                </div>
+
                 <h3>Playfair Cipher</h3>
+
                 <p>
-                    A digraph substitution cipher that
-                    encrypts pairs of letters.
+                    Encrypts pairs of letters through a 5×5
+                    key matrix and special transformation rules.
                 </p>
-                <a href="playfair.html">Explore Cipher</a>
+
+                <div class="card-tags">
+                    <span>Digraph</span>
+                    <span>Matrix</span>
+                </div>
+
+                <a href="playfair.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
             </div>
 
             <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">04</span>
+                    <span class="card-icon">▤</span>
+                </div>
+
                 <h3>Hill Cipher</h3>
+
                 <p>
-                    A mathematical cipher that uses
-                    matrix multiplication for encryption.
+                    A mathematical encryption technique that
+                    uses matrix multiplication and modular arithmetic.
                 </p>
-                <a href="hill.html">Explore Cipher</a>
+
+                <div class="card-tags">
+                    <span>Linear Algebra</span>
+                    <span>Matrix</span>
+                </div>
+
+                <a href="hill.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
+            </div>
+
+            <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">05</span>
+                    <span class="card-icon">⊕</span>
+                </div>
+
+                <h3>XOR Cipher</h3>
+
+                <p>
+                    Demonstrates bitwise Exclusive OR encryption
+                    using binary data and a repeating key.
+                </p>
+
+                <div class="card-tags">
+                    <span>Binary</span>
+                    <span>Bitwise</span>
+                </div>
+
+                <a href="xor.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
+            </div>
+
+            <div class="cipher-card">
+                <div class="card-top">
+                    <span class="cipher-number">06</span>
+                    <span class="card-icon">〰</span>
+                </div>
+
+                <h3>Rail Fence Cipher</h3>
+
+                <p>
+                    A transposition technique that rearranges
+                    characters using a zigzag rail pattern.
+                </p>
+
+                <div class="card-tags">
+                    <span>Transposition</span>
+                    <span>Zigzag</span>
+                </div>
+
+                <a href="railfence.html" class="card-link">
+                    Explore Cipher <span>↗</span>
+                </a>
             </div>
 
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-
-        <h2>About This Project</h2>
-
-        <p>
-            Classical Cryptography Lab is an educational
-            web application designed to demonstrate the
-            working principles of classical encryption
-            techniques.
-        </p>
-
-        <p>
-            This project explains encryption algorithms,
-            decryption methods, security limitations,
-            possible attacks, countermeasures and
-            real-life applications of classical ciphers.
-        </p>
-
-        <p>
-            These ciphers are useful for learning the
-            fundamentals of cryptography, but they are
-            not secure enough for protecting modern
-            sensitive information.
-        </p>
 
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>Developed by Rahat Ullah</p>
-        <p>Classical Cryptography Lab | Information Security Project</p>
-    </footer>
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <div class="section-tag">ABOUT THE PROJECT</div>
+
+            <h2>
+                Learn. Encrypt.
+                <span class="gradient-text">Understand Security.</span>
+            </h2>
+
+            <p>
+                CryptoLab is an educational Information Security
+                project created to demonstrate the working principles
+                of classical cryptographic algorithms.
+            </p>
+
+            <p>
+                Explore encryption, decryption, mathematical
+                techniques, algorithm steps, security limitations,
+                possible attacks, and countermeasures.
+            </p>
+
+            <div class="about-features">
+                <div>✓ Interactive encryption and decryption</div>
+                <div>✓ Algorithm explanations and examples</div>
+                <div>✓ Cryptography fundamentals</div>
+                <div>✓ Security awareness and analysis</div>
+            </div>
+
+        </div>
+
+        <div class="about-visual">
+
+            <div class="security-symbol">⌘</div>
+
+            <h3>CRYPTOGRAPHY LAB</h3>
+
+            <p>Learn the science behind secret messages.</p>
+
+            <div class="security-line"></div>
+
+            <div class="security-status">
+                <span class="status-dot"></span>
+                EDUCATIONAL ENVIRONMENT
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        Crypto<span>Lab</span>
+    </div>
+
+    <p>Classical Cryptography | Information Security</p>
+
+    <div class="footer-credit">
+        Developed by <strong>Rahat Ullah</strong>
+    </div>
+
+    <p class="footer-bottom">
+        Educational Project · Classical Cryptography
+    </p>
+
+</footer>
 
 </body>
 </html>
+```
