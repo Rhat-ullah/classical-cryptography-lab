@@ -7,7 +7,107 @@
     <title>Hill Cipher | CryptoLab</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <style>
+        .hill-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .hill-tabs button {
+            padding: 11px 17px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #111827;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .hill-tabs button:hover,
+        .hill-tabs button.active {
+            background: #0891b2;
+            color: white;
+            border-color: #0891b2;
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            background: #101827;
+            line-height: 1.8;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h2 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+
+        .tab-panel li {
+            margin-bottom: 10px;
+        }
+
+        .hill-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #070b16;
+            color: white;
+            font-size: 15px;
+        }
+
+        .hill-action {
+            padding: 11px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #0891b2;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hill-action:hover {
+            background: #0e7490;
+        }
+
+        .hill-result {
+            margin-top: 20px;
+            padding: 15px;
+            min-height: 55px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #070b16;
+            overflow-wrap: anywhere;
+        }
+
+        .matrix-example {
+            text-align: center;
+            font-size: 23px;
+            margin: 20px;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 600px) {
+            .hill-tabs button {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
@@ -32,64 +132,81 @@
         uses matrix multiplication and modular arithmetic.
     </p>
 
-    <!-- Introduction -->
-    <section class="info-section">
+    <!-- Tabs -->
+    <div class="hill-tabs">
+        <button class="active" onclick="openHillTab('intro', this)">Introduction</button>
+        <button onclick="openHillTab('working', this)">Working Principle</button>
+        <button onclick="openHillTab('matrix', this)">Key Matrix</button>
+        <button onclick="openHillTab('formulas', this)">Formulas</button>
+        <button onclick="openHillTab('tool', this)">Encryption Tool</button>
+        <button onclick="openHillTab('algorithm', this)">Algorithm</button>
+        <button onclick="openHillTab('applications', this)">Applications</button>
+        <button onclick="openHillTab('limitations', this)">Limitations</button>
+        <button onclick="openHillTab('attacks', this)">Possible Attacks</button>
+        <button onclick="openHillTab('countermeasures', this)">Countermeasures</button>
+    </div>
+
+    <!-- 1 Introduction -->
+    <section class="tab-panel active" id="intro">
         <h2>1. Introduction</h2>
+
         <p>
             The Hill Cipher is a classical polygraphic
             substitution cipher developed by Lester S. Hill.
             It uses linear algebra and matrix multiplication
             to encrypt groups of letters.
         </p>
+
         <p>
             Unlike simple substitution ciphers, it encrypts
             multiple letters together using a mathematical key matrix.
         </p>
     </section>
 
-    <!-- Working Principle -->
-    <section class="info-section">
+    <!-- 2 Working Principle -->
+    <section class="tab-panel" id="working">
         <h2>2. Working Principle</h2>
+
         <p>
             The Hill Cipher converts letters into numerical
             values, where A = 0, B = 1, C = 2, and so on
             until Z = 25.
         </p>
+
         <p>
             The plaintext is divided into groups of two letters
             when using a 2×2 key matrix.
         </p>
+
         <p>
             Each group is represented as a column vector.
             The key matrix is multiplied by this vector,
             and the result is calculated modulo 26.
         </p>
+
         <p>
             During decryption, the inverse of the key matrix
             is used to recover the plaintext.
         </p>
     </section>
 
-    <!-- Key Matrix -->
-    <section class="info-section">
+    <!-- 3 Key Matrix -->
+    <section class="tab-panel" id="matrix">
         <h2>3. Key Matrix</h2>
-        <p>
-            This project uses a 2×2 key matrix:
-        </p>
 
-        <p style="text-align:center; font-size:23px; margin:20px;">
+        <p>This project uses a 2×2 key matrix:</p>
+
+        <div class="matrix-example">
             K = [ a &nbsp; b ]<br>
             &nbsp;&nbsp;&nbsp;&nbsp;[ c &nbsp; d ]
-        </p>
+        </div>
 
-        <p>
-            Example key matrix:
-        </p>
+        <p>Example key matrix:</p>
 
-        <p style="text-align:center; font-size:23px; margin:20px;">
+        <div class="matrix-example">
             K = [ 3 &nbsp; 3 ]<br>
             &nbsp;&nbsp;&nbsp;&nbsp;[ 2 &nbsp; 5 ]
-        </p>
+        </div>
 
         <p>
             A valid key matrix must have a determinant
@@ -98,8 +215,8 @@
         </p>
     </section>
 
-    <!-- Formulas -->
-    <section class="info-section">
+    <!-- 4 Formulas -->
+    <section class="tab-panel" id="formulas">
         <h2>4. Encryption and Decryption Formulas</h2>
 
         <p><strong>Encryption Formula:</strong></p>
@@ -112,6 +229,7 @@
         <p>det(K) = (a × d) - (b × c)</p>
 
         <p><strong>Inverse Matrix Formula:</strong></p>
+
         <p>
             K⁻¹ = det(K)⁻¹ ×
             [ d &nbsp; -b ]<br>
@@ -121,6 +239,7 @@
         </p>
 
         <p><strong>Where:</strong></p>
+
         <ul>
             <li>K = Key matrix</li>
             <li>K⁻¹ = Modular inverse of the key matrix</li>
@@ -131,16 +250,24 @@
         </ul>
     </section>
 
-    <!-- Interactive Tool -->
-    <section class="cipher-tool">
+    <!-- 5 Interactive Tool -->
+    <section class="tab-panel" id="tool">
         <h2>5. Try Hill Cipher</h2>
 
         <label for="hillText">Enter Your Message:</label>
-        <textarea id="hillText"
+
+        <textarea
+            id="hillText"
+            class="hill-input"
+            rows="4"
             placeholder="Enter plaintext or ciphertext"></textarea>
 
         <label for="hillKey">Enter 2×2 Key Matrix:</label>
-        <input type="text" id="hillKey"
+
+        <input
+            type="text"
+            id="hillKey"
+            class="hill-input"
             placeholder="Example: 3,3,2,5">
 
         <p style="color:#94a3b8; margin-top:8px;">
@@ -149,15 +276,17 @@
             the matrix [3 3; 2 5].
         </p>
 
-        <button onclick="runHill('encrypt')">
+        <button class="hill-action"
+            onclick="runHill('encrypt')">
             Encrypt Message
         </button>
 
-        <button onclick="runHill('decrypt')">
+        <button class="hill-action"
+            onclick="runHill('decrypt')">
             Decrypt Message
         </button>
 
-        <div class="result-box">
+        <div class="hill-result">
             <strong>Result:</strong>
             <p id="hillResult">Your result will appear here.</p>
         </div>
@@ -169,11 +298,12 @@
         </p>
     </section>
 
-    <!-- Algorithm -->
-    <section class="info-section">
+    <!-- 6 Algorithm -->
+    <section class="tab-panel" id="algorithm">
         <h2>6. Algorithm Steps</h2>
 
         <p><strong>Encryption:</strong></p>
+
         <ol>
             <li>Enter the plaintext message.</li>
             <li>Convert letters into numerical values.</li>
@@ -186,6 +316,7 @@
         </ol>
 
         <p><strong>Decryption:</strong></p>
+
         <ol>
             <li>Enter the ciphertext.</li>
             <li>Convert ciphertext letters into numbers.</li>
@@ -198,9 +329,21 @@
         </ol>
     </section>
 
-    <!-- Limitations -->
-    <section class="info-section">
-        <h2>7. Limitations</h2>
+    <!-- 7 Applications -->
+    <section class="tab-panel" id="applications">
+        <h2>7. Real-Life Applications</h2>
+
+        <ul>
+            <li>Teaching matrix-based encryption.</li>
+            <li>Understanding modular arithmetic in cryptography.</li>
+            <li>Learning the relationship between linear algebra and encryption.</li>
+            <li>Educational cryptography projects and demonstrations.</li>
+        </ul>
+    </section>
+
+    <!-- 8 Limitations -->
+    <section class="tab-panel" id="limitations">
+        <h2>8. Limitations</h2>
 
         <ul>
             <li>It requires a mathematically valid key matrix.</li>
@@ -211,9 +354,9 @@
         </ul>
     </section>
 
-    <!-- Attacks -->
-    <section class="info-section">
-        <h2>8. Possible Attacks</h2>
+    <!-- 9 Attacks -->
+    <section class="tab-panel" id="attacks">
+        <h2>9. Possible Attacks</h2>
 
         <ul>
             <li>
@@ -237,9 +380,9 @@
         </ul>
     </section>
 
-    <!-- Countermeasures -->
-    <section class="info-section">
-        <h2>9. Countermeasures</h2>
+    <!-- 10 Countermeasures -->
+    <section class="tab-panel" id="countermeasures">
+        <h2>10. Countermeasures</h2>
 
         <ul>
             <li>Use modern standardized encryption algorithms.</li>
@@ -249,22 +392,10 @@
         </ul>
 
         <p>
-            Note: These measures are recommendations for
-            modern cryptographic systems, not a way to make
+            These measures are recommendations for modern
+            cryptographic systems, not a way to make
             the Hill Cipher secure.
         </p>
-    </section>
-
-    <!-- Applications -->
-    <section class="info-section">
-        <h2>10. Real-Life Applications</h2>
-
-        <ul>
-            <li>Teaching matrix-based encryption.</li>
-            <li>Understanding modular arithmetic in cryptography.</li>
-            <li>Learning the relationship between linear algebra and encryption.</li>
-            <li>Educational cryptography projects and demonstrations.</li>
-        </ul>
     </section>
 
 </main>
@@ -275,6 +406,19 @@
 </footer>
 
 <script>
+    function openHillTab(tabId, button) {
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        document.querySelectorAll(".hill-tabs button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById(tabId).classList.add("active");
+        button.classList.add("active");
+    }
+
     function runHill(operation) {
         const text = document.getElementById("hillText").value;
         const key = document.getElementById("hillKey").value.trim();

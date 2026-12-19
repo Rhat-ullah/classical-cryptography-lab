@@ -7,7 +7,125 @@
     <title>Playfair Cipher | CryptoLab</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <style>
+        .playfair-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .playfair-tabs button {
+            padding: 11px 17px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #111827;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .playfair-tabs button:hover,
+        .playfair-tabs button.active {
+            background: #0891b2;
+            color: white;
+            border-color: #0891b2;
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            background: #101827;
+            line-height: 1.8;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h2 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+
+        .tab-panel li {
+            margin-bottom: 10px;
+        }
+
+        .playfair-matrix {
+            border-collapse: collapse;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .playfair-matrix td {
+            border: 1px solid #38bdf8;
+            padding: 13px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e0f2fe;
+        }
+
+        .playfair-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #070b16;
+            color: white;
+            font-size: 15px;
+        }
+
+        .playfair-action {
+            padding: 11px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #0891b2;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .playfair-action:hover {
+            background: #0e7490;
+        }
+
+        .playfair-result {
+            margin-top: 20px;
+            padding: 15px;
+            min-height: 55px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #070b16;
+            overflow-wrap: anywhere;
+        }
+
+        .tab-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .playfair-tabs button {
+                flex: 1 1 40%;
+            }
+
+            .playfair-matrix td {
+                padding: 10px 14px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
@@ -32,34 +150,53 @@
         letters using a 5×5 key matrix.
     </p>
 
-    <!-- Introduction -->
-    <section class="info-section">
+    <!-- Tabs -->
+    <div class="playfair-tabs">
+        <button class="active" onclick="openPlayfairTab('intro', this)">Introduction</button>
+        <button onclick="openPlayfairTab('working', this)">Working Principle</button>
+        <button onclick="openPlayfairTab('matrix', this)">Key Matrix</button>
+        <button onclick="openPlayfairTab('encryption', this)">Encryption Rules</button>
+        <button onclick="openPlayfairTab('decryption', this)">Decryption Rules</button>
+        <button onclick="openPlayfairTab('tool', this)">Encryption Tool</button>
+        <button onclick="openPlayfairTab('algorithm', this)">Algorithm</button>
+        <button onclick="openPlayfairTab('applications', this)">Applications</button>
+        <button onclick="openPlayfairTab('limitations', this)">Limitations</button>
+        <button onclick="openPlayfairTab('attacks', this)">Possible Attacks</button>
+        <button onclick="openPlayfairTab('countermeasures', this)">Countermeasures</button>
+    </div>
+
+    <!-- 1 Introduction -->
+    <section class="tab-panel active" id="intro">
         <h2>1. Introduction</h2>
+
         <p>
-            The Playfair Cipher is a classical encryption
-            technique that encrypts two letters at a time
-            instead of encrypting individual letters.
+            The Playfair Cipher is a classical encryption technique
+            that encrypts two letters at a time instead of
+            encrypting individual letters.
         </p>
+
         <p>
             It is known as a digraph substitution cipher.
             It uses a 5×5 matrix containing 25 letters of
             the English alphabet.
         </p>
+
         <p>
             The letters I and J share one position in the matrix.
         </p>
     </section>
 
-    <!-- Working Principle -->
-    <section class="info-section">
+    <!-- 2 Working Principle -->
+    <section class="tab-panel" id="working">
         <h2>2. Working Principle</h2>
+
         <p>
             The Playfair Cipher uses a secret keyword to
             generate a 5×5 matrix. The plaintext is divided
             into pairs of letters called digraphs.
         </p>
 
-        <p><strong>Example of a keyword:</strong> MONARCHY</p>
+        <p><strong>Example keyword:</strong> MONARCHY</p>
 
         <p>
             The keyword letters are placed first in the matrix,
@@ -75,58 +212,42 @@
         </p>
     </section>
 
-    <!-- Matrix -->
-    <section class="info-section">
+    <!-- 3 Matrix -->
+    <section class="tab-panel" id="matrix">
         <h2>3. Playfair Key Matrix</h2>
 
         <p>
-            The following is the 5×5 matrix generated using
+            The following 5×5 matrix is generated using
             the keyword MONARCHY:
         </p>
 
-        <div style="overflow-x:auto; margin-top:15px;">
-            <table style="border-collapse:collapse; margin:auto; text-align:center;">
+        <div style="overflow-x:auto;">
+            <table class="playfair-matrix">
                 <tr>
-                    <td style="border:1px solid #38bdf8;padding:12px;">M</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">O</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">N</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">A</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">R</td>
+                    <td>M</td><td>O</td><td>N</td><td>A</td><td>R</td>
                 </tr>
                 <tr>
-                    <td style="border:1px solid #38bdf8;padding:12px;">C</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">H</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">Y</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">B</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">D</td>
+                    <td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td>
                 </tr>
                 <tr>
-                    <td style="border:1px solid #38bdf8;padding:12px;">E</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">F</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">G</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">I</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">K</td>
+                    <td>E</td><td>F</td><td>G</td><td>I</td><td>K</td>
                 </tr>
                 <tr>
-                    <td style="border:1px solid #38bdf8;padding:12px;">L</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">P</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">Q</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">S</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">T</td>
+                    <td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td>
                 </tr>
                 <tr>
-                    <td style="border:1px solid #38bdf8;padding:12px;">U</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">V</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">W</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">X</td>
-                    <td style="border:1px solid #38bdf8;padding:12px;">Z</td>
+                    <td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td>
                 </tr>
             </table>
         </div>
+
+        <p>
+            Remember: I and J share the same position.
+        </p>
     </section>
 
-    <!-- Encryption Rules -->
-    <section class="info-section">
+    <!-- 4 Encryption -->
+    <section class="tab-panel" id="encryption">
         <h2>4. Encryption Rules</h2>
 
         <ul>
@@ -151,8 +272,8 @@
         </ul>
     </section>
 
-    <!-- Decryption Rules -->
-    <section class="info-section">
+    <!-- 5 Decryption -->
+    <section class="tab-panel" id="decryption">
         <h2>5. Decryption Rules</h2>
 
         <ul>
@@ -179,39 +300,49 @@
         </p>
     </section>
 
-    <!-- Interactive Tool -->
-    <section class="cipher-tool">
+    <!-- 6 Interactive Tool -->
+    <section class="tab-panel" id="tool">
         <h2>6. Try Playfair Cipher</h2>
 
         <label for="playfairText">Enter Your Message:</label>
-        <textarea id="playfairText"
+
+        <textarea
+            id="playfairText"
+            class="playfair-input"
+            rows="4"
             placeholder="Enter plaintext or ciphertext"></textarea>
 
         <label for="playfairKey">Enter Secret Keyword:</label>
-        <input type="text" id="playfairKey"
+
+        <input
+            type="text"
+            id="playfairKey"
+            class="playfair-input"
             placeholder="Example: MONARCHY">
 
-        <button onclick="runPlayfair('encrypt')">
+        <button class="playfair-action"
+            onclick="runPlayfair('encrypt')">
             Encrypt Message
         </button>
 
-        <button onclick="runPlayfair('decrypt')">
+        <button class="playfair-action"
+            onclick="runPlayfair('decrypt')">
             Decrypt Message
         </button>
 
-        <div class="result-box">
+        <div class="playfair-result">
             <strong>Result:</strong>
             <p id="playfairResult">Your result will appear here.</p>
         </div>
 
         <p style="margin-top:15px;color:#94a3b8;">
-            Note: The tool combines I and J and uses X or Q
-            as filler letters. Decrypted text may contain fillers.
+            Note: The tool combines I and J and uses filler
+            letters. Decrypted text may contain fillers.
         </p>
     </section>
 
-    <!-- Algorithm -->
-    <section class="info-section">
+    <!-- 7 Algorithm -->
+    <section class="tab-panel" id="algorithm">
         <h2>7. Algorithm Steps</h2>
 
         <ol>
@@ -226,9 +357,21 @@
         </ol>
     </section>
 
-    <!-- Limitations -->
-    <section class="info-section">
-        <h2>8. Limitations</h2>
+    <!-- 8 Applications -->
+    <section class="tab-panel" id="applications">
+        <h2>8. Real-Life Applications</h2>
+
+        <ul>
+            <li>Studying classical cryptography.</li>
+            <li>Understanding digraph substitution.</li>
+            <li>Educational encryption and decryption exercises.</li>
+            <li>Historical study of message protection techniques.</li>
+        </ul>
+    </section>
+
+    <!-- 9 Limitations -->
+    <section class="tab-panel" id="limitations">
+        <h2>9. Limitations</h2>
 
         <ul>
             <li>It does not provide modern cryptographic security.</li>
@@ -239,9 +382,9 @@
         </ul>
     </section>
 
-    <!-- Attacks -->
-    <section class="info-section">
-        <h2>9. Possible Attacks</h2>
+    <!-- 10 Attacks -->
+    <section class="tab-panel" id="attacks">
+        <h2>10. Possible Attacks</h2>
 
         <ul>
             <li>
@@ -264,9 +407,9 @@
         </ul>
     </section>
 
-    <!-- Countermeasures -->
-    <section class="info-section">
-        <h2>10. Countermeasures</h2>
+    <!-- 11 Countermeasures -->
+    <section class="tab-panel" id="countermeasures">
+        <h2>11. Countermeasures</h2>
 
         <ul>
             <li>Use modern standardized encryption algorithms.</li>
@@ -276,21 +419,9 @@
         </ul>
 
         <p>
-            Note: These recommendations are for modern systems;
+            These recommendations are for modern systems;
             they do not make the Playfair Cipher secure.
         </p>
-    </section>
-
-    <!-- Applications -->
-    <section class="info-section">
-        <h2>11. Real-Life Applications</h2>
-
-        <ul>
-            <li>Studying classical cryptography.</li>
-            <li>Understanding digraph substitution.</li>
-            <li>Educational encryption and decryption exercises.</li>
-            <li>Historical study of message protection techniques.</li>
-        </ul>
     </section>
 
 </main>
@@ -301,6 +432,19 @@
 </footer>
 
 <script>
+    function openPlayfairTab(tabId, button) {
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        document.querySelectorAll(".playfair-tabs button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById(tabId).classList.add("active");
+        button.classList.add("active");
+    }
+
     function runPlayfair(operation) {
         const text = document.getElementById("playfairText").value;
         const key = document.getElementById("playfairKey").value.trim();

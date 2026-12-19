@@ -4,181 +4,445 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Caesar Cipher | CryptoLab</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <style>
+        body {
+            background: #070b16 !important;
+            color: #f1f5ff !important;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 45px auto 90px;
+        }
+
+        .back-home {
+            color: #00e5ff;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(34px, 5vw, 50px);
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+            max-width: 700px;
+        }
+
+        .page-label {
+            color: #00e5ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .tabs-container {
+            background: #0d1425;
+            border: 1px solid rgba(125,160,255,.19);
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tab-button {
+            background: #131f35 !important;
+            color: #aab8d2 !important;
+            border: 1px solid transparent !important;
+            padding: 11px 16px !important;
+            border-radius: 8px !important;
+            margin: 0 !important;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .tab-button:hover {
+            border-color: #00e5ff !important;
+            color: #00e5ff !important;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(110deg,#00cfff,#6476ff) !important;
+            color: #07101c !important;
+        }
+
+        .tab-panel {
+            display: none;
+            background: linear-gradient(145deg,#111b30,#0b1221);
+            border: 1px solid rgba(125,160,255,.19);
+            border-radius: 16px;
+            padding: 35px;
+            min-height: 330px;
+            animation: appear .3s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #00e5ff;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .tab-panel h3 {
+            color: #f1f5ff;
+            margin: 22px 0 10px;
+        }
+
+        .tab-panel p,
+        .tab-panel li {
+            color: #b1bfd8;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .tab-panel ul,
+        .tab-panel ol {
+            padding-left: 24px;
+            margin-top: 15px;
+        }
+
+        .info-card {
+            background: #17243b;
+            border: 1px solid rgba(0,229,255,.18);
+            border-radius: 11px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .formula {
+            color: #00e5ff !important;
+            font-family: monospace;
+            font-size: 20px;
+            background: #080f1e;
+            border: 1px solid rgba(0,229,255,.2);
+            border-radius: 9px;
+            padding: 17px;
+            margin: 12px 0;
+        }
+
+        .cipher-tool {
+            margin-top: 20px;
+        }
+
+        .cipher-tool label {
+            display: block;
+            color: #dbe6fa;
+            margin: 17px 0 7px;
+            font-size: 14px;
+        }
+
+        .cipher-tool textarea,
+        .cipher-tool input {
+            width: 100%;
+            background: #080f1e !important;
+            color: #f1f5ff !important;
+            border: 1px solid rgba(125,160,255,.25);
+            padding: 14px;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .cipher-tool textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .cipher-tool textarea:focus,
+        .cipher-tool input:focus {
+            border-color: #00e5ff;
+        }
+
+        .tool-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .tool-buttons button {
+            margin: 0;
+        }
+
+        .result-box {
+            background: #080f1e;
+            border: 1px solid rgba(0,229,255,.25);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .result-box strong {
+            color: #00e5ff;
+        }
+
+        #caesarResult {
+            color: #f1f5ff;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .page-footer {
+            text-align: center;
+            padding: 35px 15px;
+            border-top: 1px solid rgba(125,160,255,.19);
+            color: #94a3b8;
+            background: #070b16;
+        }
+
+        .page-footer strong {
+            color: #00e5ff;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:650px) {
+            .page-container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .tab-panel {
+                padding: 22px;
+            }
+
+            .tab-button {
+                flex: 1 1 42%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <div class="logo">CryptoLab</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#ciphers">Ciphers</a></li>
-            <li><a href="#about">About</a></li>
-        </ul>
+<header class="navbar">
+    <a href="index.html" class="logo">
+        Crypto<span>Lab</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#ciphers">Ciphers</a>
+        <a href="#about">About</a>
     </nav>
+
+    <a href="index.html#ciphers" class="nav-button">Explore Lab ↗</a>
 </header>
 
 <main class="page-container">
 
     <a href="index.html" class="back-home">← Back to Home</a>
 
-    <h1 class="page-title">Caesar Cipher</h1>
+    <div class="page-heading">
+        <div class="page-label">CLASSICAL ENCRYPTION TECHNIQUE</div>
+        <h1>Caesar <span class="gradient-text">Cipher</span></h1>
+        <p>
+            Explore the history, working principle, mathematical
+            formulas, applications, and security limitations of
+            the Caesar Cipher.
+        </p>
+    </div>
 
-    <p class="page-intro">
-        Learn how the Caesar Cipher encrypts and decrypts
-        messages using a fixed alphabetic shift.
-    </p>
+    <div class="tabs-container">
 
-    <!-- Introduction -->
-    <section class="info-section">
-        <h2>1. Introduction</h2>
+        <button class="tab-button active" onclick="openTab('intro',this)">Introduction</button>
+
+        <button class="tab-button" onclick="openTab('working',this)">Working Principle</button>
+
+        <button class="tab-button" onclick="openTab('formulas',this)">Formulas</button>
+
+        <button class="tab-button" onclick="openTab('tool',this)">Encryption Tool</button>
+
+        <button class="tab-button" onclick="openTab('algorithm',this)">Algorithm</button>
+
+        <button class="tab-button" onclick="openTab('applications',this)">Applications</button>
+
+        <button class="tab-button" onclick="openTab('limitations',this)">Limitations</button>
+
+        <button class="tab-button" onclick="openTab('attacks',this)">Attacks</button>
+
+        <button class="tab-button" onclick="openTab('countermeasures',this)">Countermeasures</button>
+
+    </div>
+
+    <!-- INTRODUCTION -->
+
+    <section class="tab-panel active" id="intro">
+        <h2>01. Introduction</h2>
+
         <p>
             The Caesar Cipher is one of the oldest and simplest
             encryption techniques. It is a substitution cipher
             in which every letter in the plaintext is shifted
             by a fixed number of positions in the alphabet.
         </p>
+
         <p>
             It is named after Julius Caesar, who historically
             used a letter-shifting technique to protect messages.
         </p>
+
+        <div class="info-card">
+            <h3>Key Concept</h3>
+            <p>
+                Each letter is replaced by another letter at a
+                fixed distance in the alphabet. The distance is
+                controlled by a numerical secret key.
+            </p>
+        </div>
     </section>
 
-    <!-- Working Principle -->
-    <section class="info-section">
-        <h2>2. Working Principle</h2>
+    <!-- WORKING PRINCIPLE -->
+
+    <section class="tab-panel" id="working">
+        <h2>02. Working Principle</h2>
+
         <p>
             The Caesar Cipher replaces each letter with another
             letter according to a numerical shift key.
         </p>
-        <p>
-            For example, if the key is 3:
-        </p>
-        <p>
-            A becomes D, B becomes E, C becomes F, and so on.
-        </p>
-        <p>
-            The alphabet wraps around at the end, so X becomes A,
-            Y becomes B, and Z becomes C.
-        </p>
+
+        <div class="info-card">
+            <h3>Example: Key = 3</h3>
+            <p>A becomes D</p>
+            <p>B becomes E</p>
+            <p>C becomes F</p>
+            <p>X becomes A</p>
+            <p>Y becomes B</p>
+            <p>Z becomes C</p>
+        </div>
+
+        <h3>How it works</h3>
+        <ol>
+            <li>Select a plaintext message.</li>
+            <li>Choose a numerical shift key.</li>
+            <li>Move each letter forward by the selected key.</li>
+            <li>Wrap around when reaching the end of the alphabet.</li>
+            <li>The resulting letters form the ciphertext.</li>
+        </ol>
     </section>
 
-    <!-- Formulas -->
-    <section class="info-section">
-        <h2>3. Encryption and Decryption Formulas</h2>
+    <!-- FORMULAS -->
 
-        <p><strong>Encryption Formula:</strong></p>
-        <p>C = (P + K) mod 26</p>
+    <section class="tab-panel" id="formulas">
+        <h2>03. Encryption and Decryption Formulas</h2>
 
-        <p><strong>Decryption Formula:</strong></p>
-        <p>P = (C - K) mod 26</p>
+        <h3>Encryption Formula</h3>
+        <p class="formula">C = (P + K) mod 26</p>
 
-        <p>
-            Where:
-        </p>
-        <ul>
-            <li>P = Plaintext letter value</li>
-            <li>C = Ciphertext letter value</li>
-            <li>K = Secret shift key</li>
-            <li>mod 26 = Keeps the result within the alphabet</li>
-        </ul>
-    </section>
+        <h3>Decryption Formula</h3>
+        <p class="formula">P = (C - K) mod 26</p>
 
-    <!-- Interactive Tool -->
-    <section class="cipher-tool">
-        <h2>4. Try Caesar Cipher</h2>
-
-        <label for="caesarText">Enter Your Message:</label>
-        <textarea id="caesarText" placeholder="Enter plaintext or ciphertext"></textarea>
-
-        <label for="caesarKey">Enter Shift Key (0-25):</label>
-        <input type="number" id="caesarKey" min="0" max="25" value="3">
-
-        <button onclick="runCaesar('encrypt')">
-            Encrypt Message
-        </button>
-
-        <button onclick="runCaesar('decrypt')">
-            Decrypt Message
-        </button>
-
-        <div class="result-box">
-            <strong>Result:</strong>
-            <p id="caesarResult">Your result will appear here.</p>
+        <div class="info-card">
+            <h3>Formula Variables</h3>
+            <ul>
+                <li>P = Plaintext letter value</li>
+                <li>C = Ciphertext letter value</li>
+                <li>K = Secret shift key</li>
+                <li>mod 26 = Keeps the result within the alphabet</li>
+            </ul>
         </div>
     </section>
 
-    <!-- Algorithm -->
-    <section class="info-section">
-        <h2>5. Algorithm Steps</h2>
+    <!-- ENCRYPTION TOOL -->
+
+    <section class="tab-panel" id="tool">
+        <h2>04. Interactive Encryption Tool</h2>
+
+        <p>
+            Enter your message and choose a shift key to
+            perform encryption or decryption.
+        </p>
+
+        <div class="cipher-tool">
+
+            <label for="caesarText">Enter Your Message</label>
+            <textarea id="caesarText"
+                placeholder="Enter plaintext or ciphertext"></textarea>
+
+            <label for="caesarKey">Enter Shift Key (0-25)</label>
+            <input type="number" id="caesarKey" min="0" max="25" value="3">
+
+            <div class="tool-buttons">
+                <button onclick="runCaesar('encrypt')">Encrypt Message</button>
+                <button onclick="runCaesar('decrypt')">Decrypt Message</button>
+            </div>
+
+            <div class="result-box">
+                <strong>Result</strong>
+                <p id="caesarResult">Your result will appear here.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ALGORITHM -->
+
+    <section class="tab-panel" id="algorithm">
+        <h2>05. Algorithm Steps</h2>
+
+        <h3>Encryption Algorithm</h3>
         <ol>
             <li>Take the plaintext message from the user.</li>
             <li>Enter a numerical shift key.</li>
             <li>Convert each alphabetic letter into its numerical value.</li>
-            <li>Add the key value to each letter during encryption.</li>
+            <li>Add the key value to each letter.</li>
             <li>Apply modulo 26 to keep the result in the alphabet.</li>
-            <li>Convert the numerical values back into letters.</li>
+            <li>Convert numerical values back into letters.</li>
             <li>Display the encrypted message.</li>
         </ol>
+
+        <div class="info-card">
+            <h3>Decryption</h3>
+            <p>
+                The decryption process follows the same basic
+                steps, but subtracts the key instead of adding it.
+            </p>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+
+    <section class="tab-panel" id="applications">
+        <h2>06. Real-Life Applications</h2>
+
         <p>
-            For decryption, subtract the key instead of adding it.
+            The Caesar Cipher is not suitable for modern secure
+            communication, but it remains useful for educational
+            purposes.
         </p>
-    </section>
 
-    <!-- Limitations -->
-    <section class="info-section">
-        <h2>6. Limitations</h2>
-        <ul>
-            <li>It has only 26 possible shift keys.</li>
-            <li>It is vulnerable to brute-force attacks.</li>
-            <li>Letter frequency patterns remain visible.</li>
-            <li>It does not provide strong security for modern communication.</li>
-        </ul>
-    </section>
-
-    <!-- Attacks -->
-    <section class="info-section">
-        <h2>7. Possible Attacks</h2>
-        <ul>
-            <li>
-                <strong>Brute-Force Attack:</strong>
-                An attacker can test all possible shift keys
-                until readable text appears.
-            </li>
-            <li>
-                <strong>Frequency Analysis:</strong>
-                An attacker can study how frequently letters
-                appear in the ciphertext.
-            </li>
-            <li>
-                <strong>Known-Plaintext Attack:</strong>
-                If an attacker knows a matching plaintext
-                and ciphertext, the shift key can be identified.
-            </li>
-        </ul>
-    </section>
-
-    <!-- Countermeasures -->
-    <section class="info-section">
-        <h2>8. Countermeasures</h2>
-        <ul>
-            <li>Use modern, well-reviewed encryption algorithms.</li>
-            <li>Use strong and properly managed cryptographic keys.</li>
-            <li>Do not rely on simple substitution methods to protect sensitive data.</li>
-            <li>Use secure communication protocols for online information.</li>
-        </ul>
-        <p>
-            Note: These measures improve modern information security;
-            changing the Caesar shift key does not make this cipher secure.
-        </p>
-    </section>
-
-    <!-- Applications -->
-    <section class="info-section">
-        <h2>9. Real-Life Applications</h2>
         <ul>
             <li>Teaching the basic concept of encryption.</li>
             <li>Learning substitution ciphers in cryptography courses.</li>
@@ -187,15 +451,108 @@
         </ul>
     </section>
 
+    <!-- LIMITATIONS -->
+
+    <section class="tab-panel" id="limitations">
+        <h2>07. Limitations</h2>
+
+        <ul>
+            <li>It has only 26 possible shift keys.</li>
+            <li>It is vulnerable to brute-force attacks.</li>
+            <li>Letter frequency patterns remain visible.</li>
+            <li>It does not provide strong security for modern communication.</li>
+        </ul>
+
+        <div class="info-card">
+            <h3>Security Warning</h3>
+            <p>
+                The Caesar Cipher is a historical learning
+                technique, not a secure method for protecting
+                sensitive information.
+            </p>
+        </div>
+    </section>
+
+    <!-- ATTACKS -->
+
+    <section class="tab-panel" id="attacks">
+        <h2>08. Possible Attacks</h2>
+
+        <h3>Brute-Force Attack</h3>
+        <p>
+            An attacker can test all possible shift keys until
+            readable text appears.
+        </p>
+
+        <h3>Frequency Analysis</h3>
+        <p>
+            An attacker can study how frequently letters appear
+            in the ciphertext and compare those patterns with
+            normal language.
+        </p>
+
+        <h3>Known-Plaintext Attack</h3>
+        <p>
+            If an attacker knows a matching plaintext and
+            ciphertext, the shift key can be identified.
+        </p>
+    </section>
+
+    <!-- COUNTERMEASURES -->
+
+    <section class="tab-panel" id="countermeasures">
+        <h2>09. Countermeasures</h2>
+
+        <ul>
+            <li>Use modern, well-reviewed encryption algorithms.</li>
+            <li>Use strong and properly managed cryptographic keys.</li>
+            <li>Do not rely on simple substitution methods to protect sensitive data.</li>
+            <li>Use secure communication protocols for online information.</li>
+        </ul>
+
+        <div class="info-card">
+            <h3>Important Note</h3>
+            <p>
+                Changing the Caesar shift key does not make this
+                cipher secure. Modern cryptographic systems are
+                required to protect sensitive information.
+            </p>
+        </div>
+    </section>
+
 </main>
 
-<footer id="about">
-    <p>Developed by Rahat Ullah</p>
-    <p>Classical Cryptography Lab | Information Security Project</p>
+<footer class="page-footer" id="about">
+    <p>Developed by <strong>Rahat Ullah</strong></p>
+    <p>CryptoLab | Classical Cryptography | Information Security</p>
 </footer>
 
 <script>
+    function openTab(tabId, button) {
+
+        // Hide all content sections
+        const panels = document.querySelectorAll(".tab-panel");
+
+        panels.forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        // Remove active style from all buttons
+        const buttons = document.querySelectorAll(".tab-button");
+
+        buttons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Display selected section
+        document.getElementById(tabId).classList.add("active");
+
+        // Highlight selected button
+        button.classList.add("active");
+    }
+
     function runCaesar(operation) {
+
         const text = document.getElementById("caesarText").value;
         const keyInput = document.getElementById("caesarKey").value;
         const result = document.getElementById("caesarResult");

@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +6,136 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rail Fence Cipher | CryptoLab</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .rail-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+        }
+
+        .rail-tabs button {
+            padding: 11px 18px;
+            border: 1px solid #26364d;
+            border-radius: 8px;
+            background: #111c30;
+            color: #cbd5e1;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .rail-tabs button:hover,
+        .rail-tabs button.active {
+            background: #06b6d4;
+            color: #07111f;
+            border-color: #06b6d4;
+        }
+
+        .rail-panel {
+            display: none;
+            animation: railFade 0.3s ease;
+        }
+
+        .rail-panel.active {
+            display: block;
+        }
+
+        @keyframes railFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rail-panel h2 {
+            margin-bottom: 18px;
+        }
+
+        .rail-panel p,
+        .rail-panel li {
+            line-height: 1.8;
+        }
+
+        .rail-panel ol,
+        .rail-panel ul {
+            padding-left: 25px;
+        }
+
+        .rail-panel li {
+            margin-bottom: 10px;
+        }
+
+        .rail-panel .crypto-window {
+            margin: 20px 0;
+        }
+
+        .rail-panel pre {
+            white-space: pre-wrap;
+            overflow-x: auto;
+            line-height: 1.8;
+        }
+
+        .rail-panel label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #67e8f9;
+        }
+
+        .rail-panel textarea,
+        .rail-panel input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            background: #080f1d;
+            color: #f8fafc;
+            font: inherit;
+        }
+
+        .rail-panel button.tool-button {
+            padding: 11px 18px;
+            margin: 8px 8px 8px 0;
+            border: none;
+            border-radius: 7px;
+            background: #06b6d4;
+            color: #07111f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .rail-panel button.tool-button:hover {
+            background: #67e8f9;
+        }
+
+        .rail-note {
+            padding: 15px;
+            border-left: 3px solid #06b6d4;
+            background: #101d30;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .rail-tabs button {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="navbar">
     <a href="index.html" class="logo">⌘ Crypto<span>Lab</span></a>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="index.html#ciphers">Ciphers</a>
-        <a href="#tool">Rail Fence Tool</a>
+        <a href="#railTool" onclick="openRailTab('railTool', document.querySelector('[data-tab=railTool]'))">Rail Fence Tool</a>
     </nav>
+
     <a href="index.html#ciphers" class="nav-button">All Ciphers ↗</a>
 </header>
 
@@ -26,116 +146,276 @@
     <h1>Rail Fence <span class="gradient-text">Cipher</span></h1>
 
     <p>
-        Rail Fence is a classical transposition cipher that
-        rearranges the letters of a message by writing them
-        in a zigzag pattern across a number of rows called rails.
+        Explore the Rail Fence Cipher through its working principle,
+        zigzag pattern, encryption, decryption, and interactive tool.
     </p>
 
-    <h2>What is Rail Fence Cipher?</h2>
+    <div class="rail-tabs">
+        <button class="active" data-tab="railIntro" onclick="openRailTab('railIntro', this)">Introduction</button>
+        <button data-tab="railWorking" onclick="openRailTab('railWorking', this)">Working Principle</button>
+        <button data-tab="railPattern" onclick="openRailTab('railPattern', this)">Zigzag Pattern</button>
+        <button data-tab="railEncryption" onclick="openRailTab('railEncryption', this)">Encryption</button>
+        <button data-tab="railDecryption" onclick="openRailTab('railDecryption', this)">Decryption</button>
+        <button data-tab="railTool" onclick="openRailTab('railTool', this)">Interactive Tool</button>
+        <button data-tab="railAlgorithm" onclick="openRailTab('railAlgorithm', this)">Algorithm</button>
+        <button data-tab="railApplications" onclick="openRailTab('railApplications', this)">Applications</button>
+        <button data-tab="railLimitations" onclick="openRailTab('railLimitations', this)">Limitations</button>
+        <button data-tab="railAttacks" onclick="openRailTab('railAttacks', this)">Attacks & Countermeasures</button>
+    </div>
 
-    <p>
-        Instead of replacing letters with different letters,
-        Rail Fence changes their positions. The message is
-        written diagonally down and up across the rails.
-        The ciphertext is then created by reading each rail
-        from left to right.
-    </p>
+    <!-- INTRODUCTION -->
+    <div id="railIntro" class="rail-panel active">
 
-    <h2>Example with 3 Rails</h2>
+        <h2>What is Rail Fence Cipher?</h2>
 
-    <p>Plaintext: WEAREDISCOVERED</p>
+        <p>
+            Rail Fence is a classical transposition cipher that
+            rearranges the letters of a message by writing them
+            in a zigzag pattern across a number of rows called rails.
+        </p>
 
-    <div class="crypto-window">
-        <div class="terminal-content">
-            <pre>
+        <p>
+            Instead of replacing letters with different letters,
+            Rail Fence changes their positions. The ciphertext is
+            created by reading each rail from left to right.
+        </p>
+
+        <div class="rail-note">
+            <strong>Important:</strong> Rail Fence is a transposition
+            cipher because it changes the positions of characters,
+            not the characters themselves.
+        </div>
+
+    </div>
+
+    <!-- WORKING PRINCIPLE -->
+    <div id="railWorking" class="rail-panel">
+
+        <h2>Working Principle</h2>
+
+        <p>
+            The Rail Fence Cipher works by arranging a message
+            diagonally across a selected number of rails.
+        </p>
+
+        <ol>
+            <li>Choose the number of rails.</li>
+            <li>Start writing the message from the first rail.</li>
+            <li>Move diagonally downward through the rails.</li>
+            <li>After reaching the bottom rail, move diagonally upward.</li>
+            <li>Continue repeating this pattern.</li>
+            <li>Read the completed rows from left to right.</li>
+        </ol>
+
+        <p>
+            The number of rails acts as the key. The receiver must
+            use the same number of rails to decrypt the message.
+        </p>
+
+    </div>
+
+    <!-- ZIGZAG PATTERN -->
+    <div id="railPattern" class="rail-panel">
+
+        <h2>Example with 3 Rails</h2>
+
+        <p><strong>Plaintext:</strong> WEAREDISCOVERED</p>
+
+        <div class="crypto-window">
+            <div class="terminal-content">
+<pre>
 Rail 1: W . . . E . . . I . . . E .
 Rail 2: . E . R . D . S . O . R . D
 Rail 3: . . A . . . C . . . V . . .
-            </pre>
+</pre>
+            </div>
         </div>
+
+        <p>
+            The letters move down and then up diagonally.
+            Each dot represents an empty position.
+        </p>
+
+        <p>
+            Reading each rail from left to right gives:
+        </p>
+
+        <div class="rail-note">
+            <strong>Ciphertext:</strong> WEIEERDSORDA CV
+        </div>
+
+        <p>
+            The actual ciphertext, without spaces, is
+            <strong>WEIEERDSORDACV</strong>.
+        </p>
+
     </div>
 
-    <p>
-        In this example, letters are placed in a zigzag pattern
-        across three rails. Read each rail from left to right
-        to create the ciphertext.
-    </p>
+    <!-- ENCRYPTION -->
+    <div id="railEncryption" class="rail-panel">
 
-    <h2>Encryption</h2>
+        <h2>Encryption Process</h2>
 
-    <ol>
-        <li>Choose the number of rails.</li>
-        <li>Write the plaintext diagonally down across the rails.</li>
-        <li>Continue diagonally upward after reaching the last rail.</li>
-        <li>Repeat this down-and-up pattern until all letters are placed.</li>
-        <li>Read each rail from left to right to obtain the ciphertext.</li>
-    </ol>
+        <p>
+            Encryption converts plaintext into ciphertext by
+            arranging its characters in a zigzag pattern.
+        </p>
 
-    <h2>Decryption</h2>
+        <ol>
+            <li>Write the original message.</li>
+            <li>Choose the number of rails.</li>
+            <li>Place the first character in the first rail.</li>
+            <li>Continue diagonally downward.</li>
+            <li>After reaching the last rail, move diagonally upward.</li>
+            <li>Repeat until all characters are placed.</li>
+            <li>Read the rails row by row to get the ciphertext.</li>
+        </ol>
 
-    <ol>
-        <li>Choose the same number of rails used for encryption.</li>
-        <li>Determine the zigzag positions for the message length.</li>
-        <li>Fill the rail positions with ciphertext characters in order.</li>
-        <li>Follow the zigzag pattern to reconstruct the original message.</li>
-    </ol>
-
-    <h2>Interactive Rail Fence Lab</h2>
-
-    <div id="tool" class="crypto-window">
-        <div class="terminal-content">
-
-            <label for="railText">Enter Message</label>
-            <textarea id="railText" rows="4" placeholder="Enter your message..."></textarea>
-
-            <label for="railKey">Number of Rails</label>
-            <input id="railKey" type="number" min="2" max="20" value="3">
-
-            <button onclick="encryptRailFence()">Encrypt Message</button>
-            <button onclick="decryptRailFence()">Decrypt Message</button>
-
-            <h3>Result</h3>
-            <textarea id="railResult" rows="4" readonly placeholder="Ciphertext or plaintext will appear here..."></textarea>
-
-            <h3>Zigzag Pattern</h3>
-            <pre id="railSteps">Enter a message to view its zigzag pattern.</pre>
-
+        <div class="rail-note">
+            <strong>Remember:</strong> Encryption reads the completed
+            zigzag arrangement row by row.
         </div>
+
     </div>
 
-    <h2>Security Limitations</h2>
+    <!-- DECRYPTION -->
+    <div id="railDecryption" class="rail-panel">
 
-    <ul>
-        <li>Letters remain unchanged, only their positions are rearranged.</li>
-        <li>It does not provide strong modern confidentiality.</li>
-        <li>A small number of rails can be tested easily.</li>
-        <li>It is vulnerable to pattern analysis and brute-force rail testing.</li>
-    </ul>
+        <h2>Decryption Process</h2>
 
-    <h2>Possible Attacks</h2>
+        <p>
+            Decryption restores the original message from ciphertext
+            using the same number of rails.
+        </p>
 
-    <ul>
-        <li>Brute-force testing of possible rail counts</li>
-        <li>Pattern analysis</li>
-        <li>Known-plaintext analysis</li>
-    </ul>
+        <ol>
+            <li>Take the ciphertext.</li>
+            <li>Use the same number of rails used during encryption.</li>
+            <li>Calculate the zigzag positions for the message length.</li>
+            <li>Count how many characters belong to each rail.</li>
+            <li>Fill each rail with ciphertext characters in order.</li>
+            <li>Follow the zigzag path to reconstruct the original message.</li>
+        </ol>
 
-    <h2>Countermeasures</h2>
+        <div class="rail-note">
+            <strong>Important:</strong> During decryption, we first
+            fill the rails row by row and then read diagonally
+            following the zigzag pattern.
+        </div>
 
-    <ul>
-        <li>Combine classical techniques only for educational experimentation.</li>
-        <li>Use modern secure encryption for actual sensitive information.</li>
-        <li>Do not use Rail Fence as a standalone security system.</li>
-    </ul>
+    </div>
 
-    <h2>Educational Applications</h2>
+    <!-- INTERACTIVE TOOL -->
+    <div id="railTool" class="rail-panel">
 
-    <ul>
-        <li>Learning transposition encryption</li>
-        <li>Understanding zigzag patterns</li>
-        <li>Studying encryption and decryption procedures</li>
-        <li>Practicing algorithm tracing</li>
-    </ul>
+        <h2>Interactive Rail Fence Lab</h2>
+
+        <div id="railToolBox" class="crypto-window">
+            <div class="terminal-content">
+
+                <label for="railText">Enter Message</label>
+                <textarea id="railText" rows="4" placeholder="Enter your message..."></textarea>
+
+                <label for="railKey">Number of Rails</label>
+                <input id="railKey" type="number" min="2" max="20" value="3">
+
+                <button class="tool-button" onclick="encryptRailFence()">Encrypt Message</button>
+                <button class="tool-button" onclick="decryptRailFence()">Decrypt Message</button>
+
+                <h3>Result</h3>
+                <textarea id="railResult" rows="4" readonly placeholder="Ciphertext or plaintext will appear here..."></textarea>
+
+                <h3>Zigzag Pattern</h3>
+                <pre id="railSteps">Enter a message to view its zigzag pattern.</pre>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ALGORITHM -->
+    <div id="railAlgorithm" class="rail-panel">
+
+        <h2>Algorithm Steps</h2>
+
+        <h3>Encryption Algorithm</h3>
+
+        <ol>
+            <li>Start.</li>
+            <li>Input the plaintext and number of rails.</li>
+            <li>Create an empty row for each rail.</li>
+            <li>Place each character according to the zigzag direction.</li>
+            <li>Change direction at the top and bottom rails.</li>
+            <li>Join all rows to generate ciphertext.</li>
+            <li>Display the ciphertext.</li>
+            <li>Stop.</li>
+        </ol>
+
+        <h3>Decryption Algorithm</h3>
+
+        <ol>
+            <li>Start.</li>
+            <li>Input ciphertext and number of rails.</li>
+            <li>Generate the zigzag positions.</li>
+            <li>Count the characters required by each rail.</li>
+            <li>Fill each rail using the ciphertext.</li>
+            <li>Read characters following the zigzag path.</li>
+            <li>Display the original plaintext.</li>
+            <li>Stop.</li>
+        </ol>
+
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div id="railApplications" class="rail-panel">
+
+        <h2>Educational Applications</h2>
+
+        <ul>
+            <li>Learning classical transposition encryption.</li>
+            <li>Understanding zigzag patterns.</li>
+            <li>Studying encryption and decryption procedures.</li>
+            <li>Practicing algorithm tracing.</li>
+            <li>Understanding the role of keys in cryptography.</li>
+        </ul>
+
+    </div>
+
+    <!-- LIMITATIONS -->
+    <div id="railLimitations" class="rail-panel">
+
+        <h2>Security Limitations</h2>
+
+        <ul>
+            <li>Letters remain unchanged; only their positions are rearranged.</li>
+            <li>It does not provide strong modern confidentiality.</li>
+            <li>A small number of rails can be tested easily.</li>
+            <li>It is vulnerable to pattern analysis.</li>
+            <li>It should not be used to protect sensitive information.</li>
+        </ul>
+
+    </div>
+
+    <!-- ATTACKS AND COUNTERMEASURES -->
+    <div id="railAttacks" class="rail-panel">
+
+        <h2>Possible Attacks</h2>
+
+        <ul>
+            <li><strong>Brute-force testing:</strong> Trying possible rail counts.</li>
+            <li><strong>Pattern analysis:</strong> Studying the arrangement of characters.</li>
+            <li><strong>Known-plaintext analysis:</strong> Comparing known original text with ciphertext.</li>
+        </ul>
+
+        <h2>Countermeasures</h2>
+
+        <ul>
+            <li>Use modern secure encryption for actual sensitive information.</li>
+            <li>Do not use Rail Fence as a standalone security system.</li>
+            <li>Classical cipher combinations may be explored for educational purposes only.</li>
+        </ul>
+
+    </div>
 
 </section>
 
@@ -146,6 +426,22 @@ Rail 3: . . A . . . C . . . V . . .
 </footer>
 
 <script>
+function openRailTab(tabId, button) {
+    document.querySelectorAll(".rail-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".rail-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(tabId).classList.add("active");
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
 function getRailPositions(length, rails) {
     const positions = [];
     let row = 0;
@@ -168,6 +464,7 @@ function getRailPositions(length, rails) {
 
 function drawRailPattern(text, rails) {
     const positions = getRailPositions(text.length, rails);
+
     const grid = Array.from({length: rails}, () =>
         Array(text.length).fill("·")
     );
@@ -214,7 +511,7 @@ function decryptRailFence() {
     const rails = parseInt(document.getElementById("railKey").value);
 
     if (!text || !Number.isInteger(rails) || rails < 2 || rails > 20) {
-        alert("Encrypt first or enter ciphertext and a valid rail count.");
+        alert("Enter ciphertext in the Result box and a valid rail count.");
         return;
     }
 
@@ -255,4 +552,3 @@ function decryptRailFence() {
 
 </body>
 </html>
-```

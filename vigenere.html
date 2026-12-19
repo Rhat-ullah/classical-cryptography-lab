@@ -5,231 +5,546 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vigenère Cipher | CryptoLab</title>
+
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+
+    <style>
+        body {
+            background: #070b16 !important;
+            color: #f1f5ff !important;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 45px auto 90px;
+        }
+
+        .back-home {
+            color: #00e5ff;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .page-heading { margin-bottom: 35px; }
+
+        .page-heading h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(34px, 5vw, 50px);
+            margin-bottom: 12px;
+        }
+
+        .page-heading p { color: #94a3b8; max-width: 700px; }
+
+        .page-label {
+            color: #00e5ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .tabs-container {
+            background: #0d1425;
+            border: 1px solid rgba(125,160,255,.19);
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tab-button {
+            background: #131f35 !important;
+            color: #aab8d2 !important;
+            border: 1px solid transparent !important;
+            padding: 11px 16px !important;
+            border-radius: 8px !important;
+            margin: 0 !important;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .tab-button:hover {
+            border-color: #00e5ff !important;
+            color: #00e5ff !important;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(110deg,#00cfff,#6476ff) !important;
+            color: #07101c !important;
+        }
+
+        .tab-panel {
+            display: none;
+            background: linear-gradient(145deg,#111b30,#0b1221);
+            border: 1px solid rgba(125,160,255,.19);
+            border-radius: 16px;
+            padding: 35px;
+            min-height: 330px;
+            animation: appear .3s ease;
+        }
+
+        .tab-panel.active { display: block; }
+
+        .tab-panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #00e5ff;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .tab-panel h3 {
+            color: #f1f5ff;
+            margin: 22px 0 10px;
+        }
+
+        .tab-panel p, .tab-panel li {
+            color: #b1bfd8;
+            line-height: 1.9;
+            margin-bottom: 12px;
+        }
+
+        .tab-panel ul, .tab-panel ol {
+            padding-left: 24px;
+            margin-top: 15px;
+        }
+
+        .info-card {
+            background: #17243b;
+            border: 1px solid rgba(0,229,255,.18);
+            border-radius: 11px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .formula {
+            color: #00e5ff !important;
+            font-family: monospace;
+            font-size: 20px;
+            background: #080f1e;
+            border: 1px solid rgba(0,229,255,.2);
+            border-radius: 9px;
+            padding: 17px;
+            margin: 12px 0;
+        }
+
+        .cipher-tool { margin-top: 20px; }
+
+        .cipher-tool label {
+            display: block;
+            color: #dbe6fa;
+            margin: 17px 0 7px;
+            font-size: 14px;
+        }
+
+        .cipher-tool textarea, .cipher-tool input {
+            width: 100%;
+            background: #080f1e !important;
+            color: #f1f5ff !important;
+            border: 1px solid rgba(125,160,255,.25);
+            padding: 14px;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .cipher-tool textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .cipher-tool textarea:focus, .cipher-tool input:focus {
+            border-color: #00e5ff;
+        }
+
+        .tool-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .tool-buttons button { margin: 0; }
+
+        .result-box {
+            background: #080f1e;
+            border: 1px solid rgba(0,229,255,.25);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .result-box strong { color: #00e5ff; }
+
+        #vigenereResult {
+            color: #f1f5ff;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .page-footer {
+            text-align: center;
+            padding: 35px 15px;
+            border-top: 1px solid rgba(125,160,255,.19);
+            color: #94a3b8;
+            background: #070b16;
+        }
+
+        .page-footer strong { color: #00e5ff; }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media(max-width:650px) {
+            .page-container { width: 92%; margin-top: 25px; }
+            .tab-panel { padding: 22px; }
+            .tab-button { flex: 1 1 42%; }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <div class="logo">CryptoLab</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#ciphers">Ciphers</a></li>
-            <li><a href="#about">About</a></li>
-        </ul>
+<header class="navbar">
+    <a href="index.html" class="logo">Crypto<span>Lab</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#ciphers">Ciphers</a>
+        <a href="#about">About</a>
     </nav>
+
+    <a href="index.html#ciphers" class="nav-button">Explore Lab ↗</a>
 </header>
 
 <main class="page-container">
 
     <a href="index.html" class="back-home">← Back to Home</a>
 
-    <h1 class="page-title">Vigenère Cipher</h1>
-
-    <p class="page-intro">
-        Explore a polyalphabetic substitution cipher
-        that uses a repeating keyword to encrypt messages.
-    </p>
-
-    <!-- Introduction -->
-    <section class="info-section">
-        <h2>1. Introduction</h2>
+    <div class="page-heading">
+        <div class="page-label">CLASSICAL ENCRYPTION TECHNIQUE</div>
+        <h1>Vigenère <span class="gradient-text">Cipher</span></h1>
         <p>
-            The Vigenère Cipher is a classical encryption technique
-            that uses a keyword to encrypt a message. Unlike the
-            Caesar Cipher, which uses one fixed shift, the Vigenère
-            Cipher uses different shifts based on the letters
-            of the keyword.
+            Explore a polyalphabetic substitution cipher that uses
+            a repeating keyword to encrypt and decrypt messages.
         </p>
+    </div>
+
+    <div class="tabs-container">
+        <button class="tab-button active" onclick="openTab('intro',this)">Introduction</button>
+        <button class="tab-button" onclick="openTab('working',this)">Working Principle</button>
+        <button class="tab-button" onclick="openTab('formulas',this)">Formulas</button>
+        <button class="tab-button" onclick="openTab('tool',this)">Encryption Tool</button>
+        <button class="tab-button" onclick="openTab('algorithm',this)">Algorithm</button>
+        <button class="tab-button" onclick="openTab('applications',this)">Applications</button>
+        <button class="tab-button" onclick="openTab('limitations',this)">Limitations</button>
+        <button class="tab-button" onclick="openTab('attacks',this)">Attacks</button>
+        <button class="tab-button" onclick="openTab('countermeasures',this)">Countermeasures</button>
+    </div>
+
+    <!-- INTRODUCTION -->
+
+    <section class="tab-panel active" id="intro">
+        <h2>01. Introduction</h2>
+
         <p>
-            It is known as a polyalphabetic substitution cipher
-            because it uses multiple substitution alphabets.
+            The Vigenère Cipher is a classical polyalphabetic
+            substitution cipher. Unlike the Caesar Cipher, which
+            uses one fixed shift, the Vigenère Cipher uses a
+            keyword to determine different letter shifts.
         </p>
-    </section>
 
-    <!-- Working Principle -->
-    <section class="info-section">
-        <h2>2. Working Principle</h2>
         <p>
-            The sender chooses a plaintext message and a secret
-            alphabetic keyword. The keyword is repeated until
-            it matches the length of the message's letters.
+            It encrypts a message by combining the numerical
+            values of plaintext letters with the corresponding
+            values of keyword letters.
         </p>
-        <p>
-            Each plaintext letter is shifted according to the
-            corresponding keyword letter.
-        </p>
-        <p>
-            For example:
-        </p>
-        <ul>
-            <li>Plaintext: HELLO</li>
-            <li>Key: KEY</li>
-            <li>Repeated Key: KEYKE</li>
-        </ul>
-        <p>
-            Each letter of HELLO is encrypted using the
-            corresponding letter of KEYKE.
-        </p>
-    </section>
 
-    <!-- Formulas -->
-    <section class="info-section">
-        <h2>3. Encryption and Decryption Formulas</h2>
-
-        <p><strong>Encryption Formula:</strong></p>
-        <p>C = (P + K) mod 26</p>
-
-        <p><strong>Decryption Formula:</strong></p>
-        <p>P = (C - K) mod 26</p>
-
-        <p><strong>Where:</strong></p>
-        <ul>
-            <li>P = Numerical value of the plaintext letter</li>
-            <li>C = Numerical value of the ciphertext letter</li>
-            <li>K = Numerical value of the corresponding key letter</li>
-            <li>mod 26 = Keeps the result within the alphabet</li>
-        </ul>
-    </section>
-
-    <!-- Interactive Tool -->
-    <section class="cipher-tool">
-        <h2>4. Try Vigenère Cipher</h2>
-
-        <label for="vigenereText">Enter Your Message:</label>
-        <textarea id="vigenereText"
-            placeholder="Enter plaintext or ciphertext"></textarea>
-
-        <label for="vigenereKey">Enter Secret Keyword:</label>
-        <input type="text" id="vigenereKey"
-            placeholder="Example: KEY">
-
-        <button onclick="runVigenere('encrypt')">
-            Encrypt Message
-        </button>
-
-        <button onclick="runVigenere('decrypt')">
-            Decrypt Message
-        </button>
-
-        <div class="result-box">
-            <strong>Result:</strong>
-            <p id="vigenereResult">Your result will appear here.</p>
+        <div class="info-card">
+            <h3>Key Concept</h3>
+            <p>
+                A keyword is repeated until it matches the length
+                of the plaintext. Each keyword letter determines
+                the shift applied to its corresponding plaintext letter.
+            </p>
         </div>
     </section>
 
-    <!-- Algorithm -->
-    <section class="info-section">
-        <h2>5. Algorithm Steps</h2>
+    <!-- WORKING PRINCIPLE -->
+
+    <section class="tab-panel" id="working">
+        <h2>02. Working Principle</h2>
+
+        <p>
+            The Vigenère Cipher uses a repeating keyword to
+            encrypt a plaintext message.
+        </p>
+
+        <div class="info-card">
+            <h3>Example</h3>
+            <p><strong>Plaintext:</strong> HELLO</p>
+            <p><strong>Keyword:</strong> KEYKE</p>
+            <p><strong>Plaintext values:</strong> 7, 4, 11, 11, 14</p>
+            <p><strong>Key values:</strong> 10, 4, 24, 10, 4</p>
+            <p><strong>Ciphertext:</strong> RIJVS</p>
+        </div>
+
+        <h3>How it works</h3>
         <ol>
-            <li>Enter the plaintext message.</li>
-            <li>Enter an alphabetic secret keyword.</li>
-            <li>Repeat the keyword to match the number of message letters.</li>
-            <li>Convert plaintext and key letters into numerical values.</li>
-            <li>Add the corresponding values during encryption.</li>
-            <li>Apply modulo 26 to obtain the encrypted values.</li>
-            <li>Convert the values back into letters.</li>
-            <li>Display the ciphertext.</li>
+            <li>Enter a plaintext message.</li>
+            <li>Choose a keyword.</li>
+            <li>Repeat the keyword to match the message length.</li>
+            <li>Convert letters into numerical values from 0 to 25.</li>
+            <li>Add corresponding plaintext and key values.</li>
+            <li>Apply modulo 26.</li>
+            <li>Convert the resulting values into ciphertext letters.</li>
         </ol>
-        <p>
-            During decryption, subtract the key value from
-            each ciphertext letter instead of adding it.
-        </p>
     </section>
 
-    <!-- Limitations -->
-    <section class="info-section">
-        <h2>6. Limitations</h2>
+    <!-- FORMULAS -->
+
+    <section class="tab-panel" id="formulas">
+        <h2>03. Encryption and Decryption Formulas</h2>
+
+        <h3>Encryption Formula</h3>
+        <p class="formula">C = (P + K) mod 26</p>
+
+        <h3>Decryption Formula</h3>
+        <p class="formula">P = (C - K) mod 26</p>
+
+        <div class="info-card">
+            <h3>Formula Variables</h3>
+            <ul>
+                <li>P = Plaintext letter value</li>
+                <li>C = Ciphertext letter value</li>
+                <li>K = Corresponding keyword letter value</li>
+                <li>mod 26 = Keeps the result within the alphabet</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ENCRYPTION TOOL -->
+
+    <section class="tab-panel" id="tool">
+        <h2>04. Interactive Encryption Tool</h2>
+
+        <p>
+            Enter your message and a keyword to encrypt or
+            decrypt using the Vigenère Cipher.
+        </p>
+
+        <div class="cipher-tool">
+
+            <label for="vigenereText">Enter Your Message</label>
+            <textarea id="vigenereText"
+                placeholder="Enter plaintext or ciphertext"></textarea>
+
+            <label for="vigenereKey">Enter Keyword</label>
+            <input type="text" id="vigenereKey"
+                placeholder="Enter keyword (letters only)">
+
+            <div class="tool-buttons">
+                <button onclick="runVigenere('encrypt')">Encrypt Message</button>
+                <button onclick="runVigenere('decrypt')">Decrypt Message</button>
+            </div>
+
+            <div class="result-box">
+                <strong>Result</strong>
+                <p id="vigenereResult">Your result will appear here.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ALGORITHM -->
+
+    <section class="tab-panel" id="algorithm">
+        <h2>05. Algorithm Steps</h2>
+
+        <h3>Encryption Algorithm</h3>
+        <ol>
+            <li>Take the plaintext message from the user.</li>
+            <li>Enter a keyword containing alphabetic characters.</li>
+            <li>Repeat the keyword to match the message length, ignoring non-letter characters.</li>
+            <li>Convert plaintext and key letters into numerical values.</li>
+            <li>Add the corresponding numerical values.</li>
+            <li>Apply modulo 26.</li>
+            <li>Convert the results into ciphertext letters.</li>
+            <li>Display the encrypted message.</li>
+        </ol>
+
+        <div class="info-card">
+            <h3>Decryption</h3>
+            <p>
+                During decryption, subtract the corresponding
+                keyword value from each ciphertext value and
+                apply modulo 26.
+            </p>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+
+    <section class="tab-panel" id="applications">
+        <h2>06. Real-Life Applications</h2>
+
+        <p>
+            The Vigenère Cipher is mainly useful for understanding
+            the development of classical cryptography.
+        </p>
+
         <ul>
-            <li>Repeated keywords can reveal patterns in messages.</li>
-            <li>Short or predictable keys are easier to analyze.</li>
+            <li>Teaching polyalphabetic substitution.</li>
+            <li>Learning the relationship between plaintext and keyword values.</li>
+            <li>Educational cryptography exercises.</li>
+            <li>Demonstrating how multiple substitution alphabets work.</li>
+        </ul>
+    </section>
+
+    <!-- LIMITATIONS -->
+
+    <section class="tab-panel" id="limitations">
+        <h2>07. Limitations</h2>
+
+        <ul>
+            <li>Repeating keywords can create recognizable patterns.</li>
+            <li>Short keywords provide limited variation.</li>
             <li>It can be vulnerable to statistical analysis.</li>
-            <li>It is not suitable for protecting modern sensitive information.</li>
+            <li>It is not suitable for modern secure communication.</li>
+            <li>Key reuse can make cryptanalysis easier.</li>
         </ul>
+
+        <div class="info-card">
+            <h3>Security Warning</h3>
+            <p>
+                The Vigenère Cipher is a historical encryption
+                method and should not be used to protect sensitive
+                modern information.
+            </p>
+        </div>
     </section>
 
-    <!-- Attacks -->
-    <section class="info-section">
-        <h2>7. Possible Attacks</h2>
-        <ul>
-            <li>
-                <strong>Kasiski Examination:</strong>
-                Repeated sequences in ciphertext can help estimate
-                the length of the repeating keyword.
-            </li>
-            <li>
-                <strong>Frequency Analysis:</strong>
-                Statistical patterns can help analyze the
-                encrypted message.
-            </li>
-            <li>
-                <strong>Known-Plaintext Attack:</strong>
-                Known matching plaintext and ciphertext can
-                reveal information about the key.
-            </li>
-        </ul>
-    </section>
+    <!-- ATTACKS -->
 
-    <!-- Countermeasures -->
-    <section class="info-section">
-        <h2>8. Countermeasures</h2>
-        <ul>
-            <li>Use modern standardized encryption algorithms.</li>
-            <li>Use secure key management practices.</li>
-            <li>Avoid predictable or repeated keys in modern cryptographic systems.</li>
-            <li>Use authenticated encryption to protect confidentiality and integrity.</li>
-        </ul>
+    <section class="tab-panel" id="attacks">
+        <h2>08. Possible Attacks</h2>
+
+        <h3>Frequency Analysis</h3>
         <p>
-            Note: A longer Vigenère keyword alone does not make
-            this classical cipher suitable for modern security.
+            Statistical patterns in ciphertext can provide clues
+            about the original message, especially when the key
+            is short or repeated.
+        </p>
+
+        <h3>Kasiski Examination</h3>
+        <p>
+            This historical cryptanalysis method studies repeated
+            sequences in ciphertext to estimate the length of a
+            repeating keyword.
+        </p>
+
+        <h3>Index of Coincidence</h3>
+        <p>
+            Statistical comparison of letter distributions can
+            help identify characteristics of the encryption
+            and estimate possible key lengths.
         </p>
     </section>
 
-    <!-- Applications -->
-    <section class="info-section">
-        <h2>9. Real-Life Applications</h2>
+    <!-- COUNTERMEASURES -->
+
+    <section class="tab-panel" id="countermeasures">
+        <h2>09. Countermeasures</h2>
+
         <ul>
-            <li>Teaching polyalphabetic substitution encryption.</li>
-            <li>Understanding the history of cryptography.</li>
-            <li>Educational cryptography exercises and puzzles.</li>
-            <li>Demonstrating how keywords influence encryption.</li>
+            <li>Use modern, well-reviewed encryption algorithms.</li>
+            <li>Use properly generated and managed cryptographic keys.</li>
+            <li>Avoid reusing weak or predictable keys.</li>
+            <li>Use secure communication protocols.</li>
         </ul>
+
+        <div class="info-card">
+            <h3>Important Note</h3>
+            <p>
+                A longer keyword alone does not make the
+                Vigenère Cipher suitable for modern security.
+                Modern cryptographic algorithms should be used
+                to protect sensitive information.
+            </p>
+        </div>
     </section>
 
 </main>
 
-<footer id="about">
-    <p>Developed by Rahat Ullah</p>
-    <p>Classical Cryptography Lab | Information Security Project</p>
+<footer class="page-footer" id="about">
+    <p>Developed by <strong>Rahat Ullah</strong></p>
+    <p>CryptoLab | Classical Cryptography | Information Security</p>
 </footer>
 
 <script>
+    function openTab(tabId, button) {
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab-button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        document.getElementById(tabId).classList.add("active");
+        button.classList.add("active");
+    }
+
     function runVigenere(operation) {
-        const text = document.getElementById("vigenereText").value;
-        const key = document.getElementById("vigenereKey").value.trim();
+        const message = document.getElementById("vigenereText").value;
+        const key = document.getElementById("vigenereKey").value
+            .toUpperCase().replace(/[^A-Z]/g, "");
         const result = document.getElementById("vigenereResult");
 
-        if (text.trim() === "") {
+        if (message.trim() === "") {
             result.textContent = "Please enter a message first.";
             return;
         }
 
-        if (!/^[a-zA-Z]+$/.test(key)) {
-            result.textContent =
-                "Please enter a keyword containing English letters only.";
+        if (key.length === 0) {
+            result.textContent = "Please enter a valid keyword containing letters.";
             return;
         }
 
-        try {
-            if (operation === "encrypt") {
-                result.textContent = vigenereEncrypt(text, key);
+        let output = "";
+        let keyIndex = 0;
+
+        for (let i = 0; i < message.length; i++) {
+            const char = message[i];
+
+            if (/[a-zA-Z]/.test(char)) {
+                const isLower = char === char.toLowerCase();
+                const base = isLower ? 97 : 65;
+
+                const textValue = char.toUpperCase().charCodeAt(0) - 65;
+                const keyValue = key.charCodeAt(keyIndex % key.length) - 65;
+
+                let newValue;
+
+                if (operation === "encrypt") {
+                    newValue = (textValue + keyValue) % 26;
+                } else {
+                    newValue = (textValue - keyValue + 26) % 26;
+                }
+
+                output += String.fromCharCode(base + newValue);
+                keyIndex++;
             } else {
-                result.textContent = vigenereDecrypt(text, key);
+                output += char;
             }
-        } catch (error) {
-            result.textContent = error.message;
         }
+
+        result.textContent = output;
     }
 </script>
 
