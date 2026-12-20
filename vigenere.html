@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vigenère Cipher | CryptoLab</title>
-
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -27,7 +26,9 @@
             font-size: 14px;
         }
 
-        .page-heading { margin-bottom: 35px; }
+        .page-heading {
+            margin-bottom: 35px;
+        }
 
         .page-heading h1 {
             font-family: 'Space Grotesk', sans-serif;
@@ -35,7 +36,11 @@
             margin-bottom: 12px;
         }
 
-        .page-heading p { color: #94a3b8; max-width: 700px; }
+        .page-heading p {
+            color: #94a3b8;
+            max-width: 750px;
+            line-height: 1.8;
+        }
 
         .page-label {
             color: #00e5ff;
@@ -66,6 +71,7 @@
             font-size: 13px;
             font-weight: 600;
             transition: .25s;
+            cursor: pointer;
         }
 
         .tab-button:hover {
@@ -88,7 +94,9 @@
             animation: appear .3s ease;
         }
 
-        .tab-panel.active { display: block; }
+        .tab-panel.active {
+            display: block;
+        }
 
         .tab-panel h2 {
             font-family: 'Space Grotesk', sans-serif;
@@ -102,13 +110,15 @@
             margin: 22px 0 10px;
         }
 
-        .tab-panel p, .tab-panel li {
+        .tab-panel p,
+        .tab-panel li {
             color: #b1bfd8;
             line-height: 1.9;
             margin-bottom: 12px;
         }
 
-        .tab-panel ul, .tab-panel ol {
+        .tab-panel ul,
+        .tab-panel ol {
             padding-left: 24px;
             margin-top: 15px;
         }
@@ -121,6 +131,11 @@
             margin-top: 20px;
         }
 
+        .info-card h3 {
+            color: #00e5ff;
+            margin-top: 0;
+        }
+
         .formula {
             color: #00e5ff !important;
             font-family: monospace;
@@ -130,9 +145,47 @@
             border-radius: 9px;
             padding: 17px;
             margin: 12px 0;
+            overflow-x: auto;
         }
 
-        .cipher-tool { margin-top: 20px; }
+        /* Lab operation tabs */
+
+        .operation-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .operation-button {
+            background: #131f35;
+            color: #aab8d2;
+            border: 1px solid rgba(125,160,255,.2);
+            border-radius: 9px;
+            padding: 13px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .operation-button.active {
+            background: linear-gradient(110deg,#00cfff,#6476ff);
+            color: #07101c;
+            border-color: transparent;
+        }
+
+        .operation-panel {
+            display: none;
+        }
+
+        .operation-panel.active {
+            display: block;
+            animation: appear .3s ease;
+        }
+
+        .cipher-tool {
+            margin-top: 20px;
+        }
 
         .cipher-tool label {
             display: block;
@@ -141,7 +194,8 @@
             font-size: 14px;
         }
 
-        .cipher-tool textarea, .cipher-tool input {
+        .cipher-tool textarea,
+        .cipher-tool input {
             width: 100%;
             background: #080f1e !important;
             color: #f1f5ff !important;
@@ -149,6 +203,8 @@
             padding: 14px;
             border-radius: 9px;
             outline: none;
+            font-family: inherit;
+            font-size: 15px;
         }
 
         .cipher-tool textarea {
@@ -156,7 +212,8 @@
             resize: vertical;
         }
 
-        .cipher-tool textarea:focus, .cipher-tool input:focus {
+        .cipher-tool textarea:focus,
+        .cipher-tool input:focus {
             border-color: #00e5ff;
         }
 
@@ -167,7 +224,20 @@
             margin-top: 20px;
         }
 
-        .tool-buttons button { margin: 0; }
+        .tool-buttons button {
+            background: linear-gradient(110deg,#00cfff,#6476ff);
+            color: #07101c;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .tool-buttons button:hover {
+            opacity: .85;
+        }
 
         .result-box {
             background: #080f1e;
@@ -177,12 +247,168 @@
             margin-top: 25px;
         }
 
-        .result-box strong { color: #00e5ff; }
+        .result-box strong {
+            color: #00e5ff;
+        }
 
-        #vigenereResult {
+        .result-text {
             color: #f1f5ff;
             margin-top: 10px;
             overflow-wrap: anywhere;
+            font-size: 18px;
+        }
+
+        /* Visualization */
+
+        .visualization {
+            margin-top: 30px;
+            background: #080f1e;
+            border: 1px solid rgba(0,229,255,.22);
+            border-radius: 13px;
+            padding: 22px;
+            overflow: hidden;
+        }
+
+        .visualization h3 {
+            color: #00e5ff;
+            margin-top: 0;
+        }
+
+        .visualization p {
+            font-size: 13px;
+        }
+
+        .visualization-scroll {
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+
+        .mapping-table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 550px;
+            margin-top: 15px;
+        }
+
+        .mapping-table th,
+        .mapping-table td {
+            border: 1px solid rgba(125,160,255,.18);
+            padding: 12px 10px;
+            text-align: center;
+            min-width: 42px;
+        }
+
+        .mapping-table th {
+            background: #17243b;
+            color: #00e5ff;
+            font-size: 12px;
+        }
+
+        .mapping-table td {
+            color: #dbe6fa;
+            font-family: monospace;
+            font-size: 16px;
+        }
+
+        .mapping-table .plain-cell {
+            background: rgba(0,207,255,.12);
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .mapping-table .key-cell {
+            background: rgba(100,118,255,.16);
+            color: #9baaff;
+            font-weight: bold;
+        }
+
+        .mapping-table .output-cell {
+            background: rgba(0,255,170,.10);
+            color: #65ffca;
+            font-weight: bold;
+        }
+
+        .mapping-table .number-cell {
+            color: #8193b5;
+            font-size: 12px;
+        }
+
+        .alphabet-visual {
+            margin-top: 25px;
+        }
+
+        .alphabet-row {
+            display: flex;
+            min-width: 650px;
+            gap: 5px;
+            margin: 8px 0;
+        }
+
+        .alphabet-label {
+            width: 85px;
+            flex-shrink: 0;
+            color: #94a3b8;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .alphabet-letter {
+            flex: 1;
+            min-width: 20px;
+            text-align: center;
+            padding: 9px 2px;
+            border-radius: 5px;
+            background: #17243b;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-family: monospace;
+        }
+
+        .alphabet-letter.highlight {
+            background: #00cfff;
+            color: #07101c;
+            font-weight: bold;
+        }
+
+        .graph-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .graph-step {
+            background: #17243b;
+            border: 1px solid rgba(0,229,255,.16);
+            border-radius: 9px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .graph-step .letter {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00e5ff;
+            font-family: monospace;
+        }
+
+        .graph-step .arrow {
+            color: #6476ff;
+            font-size: 22px;
+            margin: 5px;
+        }
+
+        .graph-step small {
+            color: #94a3b8;
+            display: block;
+            line-height: 1.7;
+        }
+
+        .status-message {
+            color: #ffb86b;
+            margin-top: 12px;
+            font-size: 14px;
         }
 
         .page-footer {
@@ -193,17 +419,42 @@
             background: #070b16;
         }
 
-        .page-footer strong { color: #00e5ff; }
+        .page-footer strong {
+            color: #00e5ff;
+        }
 
         @keyframes appear {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media(max-width:650px) {
-            .page-container { width: 92%; margin-top: 25px; }
-            .tab-panel { padding: 22px; }
-            .tab-button { flex: 1 1 42%; }
+            .page-container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .tab-panel {
+                padding: 22px;
+            }
+
+            .tab-button {
+                flex: 1 1 42%;
+            }
+
+            .operation-button {
+                flex: 1;
+            }
+
+            .visualization {
+                padding: 15px;
+            }
         }
     </style>
 </head>
@@ -232,14 +483,18 @@
         <p>
             Explore a polyalphabetic substitution cipher that uses
             a repeating keyword to encrypt and decrypt messages.
+            Learn its formulas and observe every letter transformation
+            through an interactive graphical demonstration.
         </p>
     </div>
+
+    <!-- MAIN TOPIC TABS -->
 
     <div class="tabs-container">
         <button class="tab-button active" onclick="openTab('intro',this)">Introduction</button>
         <button class="tab-button" onclick="openTab('working',this)">Working Principle</button>
         <button class="tab-button" onclick="openTab('formulas',this)">Formulas</button>
-        <button class="tab-button" onclick="openTab('tool',this)">Encryption Tool</button>
+        <button class="tab-button" onclick="openTab('tool',this)">Encryption & Decryption Lab</button>
         <button class="tab-button" onclick="openTab('algorithm',this)">Algorithm</button>
         <button class="tab-button" onclick="openTab('applications',this)">Applications</button>
         <button class="tab-button" onclick="openTab('limitations',this)">Limitations</button>
@@ -268,10 +523,18 @@
         <div class="info-card">
             <h3>Key Concept</h3>
             <p>
-                A keyword is repeated until it matches the length
-                of the plaintext. Each keyword letter determines
-                the shift applied to its corresponding plaintext letter.
+                A keyword is repeated to provide a key letter
+                for every alphabetic message character.
+                Each keyword letter determines the shift applied
+                to its corresponding plaintext letter.
             </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Example</h3>
+            <p><strong>Plaintext:</strong> HELLO</p>
+            <p><strong>Keyword:</strong> KEYKE</p>
+            <p><strong>Ciphertext:</strong> RIJVS</p>
         </div>
     </section>
 
@@ -282,28 +545,38 @@
 
         <p>
             The Vigenère Cipher uses a repeating keyword to
-            encrypt a plaintext message.
+            encrypt a plaintext message. Each letter of the
+            keyword is converted into a numerical shift.
         </p>
 
+        <h3>Example: Encrypt HELLO using KEY</h3>
+
         <div class="info-card">
-            <h3>Example</h3>
-            <p><strong>Plaintext:</strong> HELLO</p>
-            <p><strong>Keyword:</strong> KEYKE</p>
+            <p><strong>Plaintext:</strong> H E L L O</p>
+            <p><strong>Keyword:</strong> K E Y K E</p>
             <p><strong>Plaintext values:</strong> 7, 4, 11, 11, 14</p>
             <p><strong>Key values:</strong> 10, 4, 24, 10, 4</p>
-            <p><strong>Ciphertext:</strong> RIJVS</p>
+            <p><strong>Calculation:</strong> (P + K) mod 26</p>
+            <p><strong>Result values:</strong> 17, 8, 9, 21, 18</p>
+            <p><strong>Ciphertext:</strong> R I J V S</p>
         </div>
 
         <h3>How it works</h3>
         <ol>
             <li>Enter a plaintext message.</li>
             <li>Choose a keyword.</li>
-            <li>Repeat the keyword to match the message length.</li>
-            <li>Convert letters into numerical values from 0 to 25.</li>
+            <li>Repeat the keyword to match the number of message letters.</li>
+            <li>Convert plaintext and key letters into numerical values from 0 to 25.</li>
             <li>Add corresponding plaintext and key values.</li>
             <li>Apply modulo 26.</li>
             <li>Convert the resulting values into ciphertext letters.</li>
         </ol>
+
+        <p>
+            Spaces and punctuation are kept in their original
+            positions. The keyword advances only when a letter
+            is processed.
+        </p>
     </section>
 
     <!-- FORMULAS -->
@@ -315,7 +588,7 @@
         <p class="formula">C = (P + K) mod 26</p>
 
         <h3>Decryption Formula</h3>
-        <p class="formula">P = (C - K) mod 26</p>
+        <p class="formula">P = (C - K + 26) mod 26</p>
 
         <div class="info-card">
             <h3>Formula Variables</h3>
@@ -324,41 +597,144 @@
                 <li>C = Ciphertext letter value</li>
                 <li>K = Corresponding keyword letter value</li>
                 <li>mod 26 = Keeps the result within the alphabet</li>
+                <li>A = 0, B = 1, C = 2, ... Z = 25</li>
             </ul>
         </div>
+
+        <h3>Example Encryption</h3>
+        <p class="formula">H = 7, K = 10</p>
+        <p class="formula">C = (7 + 10) mod 26 = 17</p>
+        <p class="formula">17 = R</p>
+
+        <h3>Example Decryption</h3>
+        <p class="formula">R = 17, K = 10</p>
+        <p class="formula">P = (17 - 10 + 26) mod 26 = 7</p>
+        <p class="formula">7 = H</p>
     </section>
 
-    <!-- ENCRYPTION TOOL -->
+    <!-- INTERACTIVE LAB -->
 
     <section class="tab-panel" id="tool">
-        <h2>04. Interactive Encryption Tool</h2>
+        <h2>04. Interactive Encryption & Decryption Lab</h2>
 
         <p>
-            Enter your message and a keyword to encrypt or
-            decrypt using the Vigenère Cipher.
+            Select an operation, enter your message and keyword,
+            and explore the graphical letter-by-letter transformation.
         </p>
 
-        <div class="cipher-tool">
+        <div class="operation-tabs">
+            <button class="operation-button active"
+                onclick="openOperation('encryptPanel',this)">
+                Encryption
+            </button>
 
-            <label for="vigenereText">Enter Your Message</label>
-            <textarea id="vigenereText"
-                placeholder="Enter plaintext or ciphertext"></textarea>
-
-            <label for="vigenereKey">Enter Keyword</label>
-            <input type="text" id="vigenereKey"
-                placeholder="Enter keyword (letters only)">
-
-            <div class="tool-buttons">
-                <button onclick="runVigenere('encrypt')">Encrypt Message</button>
-                <button onclick="runVigenere('decrypt')">Decrypt Message</button>
-            </div>
-
-            <div class="result-box">
-                <strong>Result</strong>
-                <p id="vigenereResult">Your result will appear here.</p>
-            </div>
-
+            <button class="operation-button"
+                onclick="openOperation('decryptPanel',this)">
+                Decryption
+            </button>
         </div>
+
+        <!-- ENCRYPTION -->
+
+        <div class="operation-panel active" id="encryptPanel">
+
+            <h3>Encryption Interface</h3>
+            <p>
+                Convert plaintext into ciphertext using the repeating keyword.
+            </p>
+
+            <div class="cipher-tool">
+
+                <label for="encryptText">Enter Plaintext</label>
+                <textarea id="encryptText"
+                    placeholder="Example: HELLO WORLD"></textarea>
+
+                <label for="encryptKey">Enter Keyword</label>
+                <input type="text" id="encryptKey"
+                    placeholder="Example: KEY">
+
+                <div class="tool-buttons">
+                    <button onclick="runVigenere('encrypt')">
+                        Encrypt Message
+                    </button>
+                </div>
+
+                <div class="result-box">
+                    <strong>Encrypted Result</strong>
+                    <p class="result-text" id="encryptResult">
+                        Your encrypted message will appear here.
+                    </p>
+                </div>
+
+                <div class="visualization">
+                    <h3>Encryption Graphical Visualization</h3>
+                    <p>
+                        The graph shows each plaintext letter,
+                        its repeated keyword letter, numerical values,
+                        shift calculation, and resulting ciphertext.
+                    </p>
+
+                    <div class="visualization-scroll">
+                        <div id="encryptMapping">
+                            Enter a message and keyword, then click Encrypt Message.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DECRYPTION -->
+
+        <div class="operation-panel" id="decryptPanel">
+
+            <h3>Decryption Interface</h3>
+            <p>
+                Recover the original plaintext by subtracting the
+                corresponding keyword values from ciphertext values.
+            </p>
+
+            <div class="cipher-tool">
+
+                <label for="decryptText">Enter Ciphertext</label>
+                <textarea id="decryptText"
+                    placeholder="Example: RIJVS"></textarea>
+
+                <label for="decryptKey">Enter Keyword</label>
+                <input type="text" id="decryptKey"
+                    placeholder="Example: KEY">
+
+                <div class="tool-buttons">
+                    <button onclick="runVigenere('decrypt')">
+                        Decrypt Message
+                    </button>
+                </div>
+
+                <div class="result-box">
+                    <strong>Decrypted Result</strong>
+                    <p class="result-text" id="decryptResult">
+                        Your decrypted message will appear here.
+                    </p>
+                </div>
+
+                <div class="visualization">
+                    <h3>Decryption Graphical Visualization</h3>
+                    <p>
+                        The graph shows each ciphertext letter,
+                        its repeated keyword letter, numerical values,
+                        reverse shift calculation, and recovered plaintext.
+                    </p>
+
+                    <div class="visualization-scroll">
+                        <div id="decryptMapping">
+                            Enter a message and keyword, then click Decrypt Message.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
     </section>
 
     <!-- ALGORITHM -->
@@ -370,7 +746,8 @@
         <ol>
             <li>Take the plaintext message from the user.</li>
             <li>Enter a keyword containing alphabetic characters.</li>
-            <li>Repeat the keyword to match the message length, ignoring non-letter characters.</li>
+            <li>Convert the keyword to uppercase letters.</li>
+            <li>Repeat the keyword as letters are processed.</li>
             <li>Convert plaintext and key letters into numerical values.</li>
             <li>Add the corresponding numerical values.</li>
             <li>Apply modulo 26.</li>
@@ -379,12 +756,17 @@
         </ol>
 
         <div class="info-card">
-            <h3>Decryption</h3>
-            <p>
-                During decryption, subtract the corresponding
-                keyword value from each ciphertext value and
-                apply modulo 26.
-            </p>
+            <h3>Decryption Algorithm</h3>
+            <ol>
+                <li>Take the ciphertext message from the user.</li>
+                <li>Enter the original keyword.</li>
+                <li>Convert ciphertext and key letters into numerical values.</li>
+                <li>Subtract the key value from the ciphertext value.</li>
+                <li>Add 26 before modulo to avoid a negative value.</li>
+                <li>Apply modulo 26.</li>
+                <li>Convert the result into plaintext letters.</li>
+                <li>Display the decrypted message.</li>
+            </ol>
         </div>
     </section>
 
@@ -403,6 +785,7 @@
             <li>Learning the relationship between plaintext and keyword values.</li>
             <li>Educational cryptography exercises.</li>
             <li>Demonstrating how multiple substitution alphabets work.</li>
+            <li>Studying the history of encryption techniques.</li>
         </ul>
     </section>
 
@@ -487,12 +870,14 @@
 </footer>
 
 <script>
+    // MAIN TOPIC TABS
+
     function openTab(tabId, button) {
         document.querySelectorAll(".tab-panel").forEach(panel => {
             panel.classList.remove("active");
         });
 
-        document.querySelectorAll(".tab-button").forEach(btn => {
+        document.querySelectorAll(".tabs-container .tab-button").forEach(btn => {
             btn.classList.remove("active");
         });
 
@@ -500,24 +885,33 @@
         button.classList.add("active");
     }
 
-    function runVigenere(operation) {
-        const message = document.getElementById("vigenereText").value;
-        const key = document.getElementById("vigenereKey").value
-            .toUpperCase().replace(/[^A-Z]/g, "");
-        const result = document.getElementById("vigenereResult");
+    // ENCRYPTION AND DECRYPTION TABS
 
-        if (message.trim() === "") {
-            result.textContent = "Please enter a message first.";
-            return;
-        }
+    function openOperation(panelId, button) {
+        document.querySelectorAll(".operation-panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
 
-        if (key.length === 0) {
-            result.textContent = "Please enter a valid keyword containing letters.";
-            return;
-        }
+        document.querySelectorAll(".operation-button").forEach(btn => {
+            btn.classList.remove("active");
+        });
 
+        document.getElementById(panelId).classList.add("active");
+        button.classList.add("active");
+    }
+
+    // REMOVE NON-LETTER CHARACTERS FROM KEY
+
+    function cleanKey(key) {
+        return key.toUpperCase().replace(/[^A-Z]/g, "");
+    }
+
+    // VIGENERE ENCRYPTION / DECRYPTION
+
+    function processVigenere(message, key, operation) {
         let output = "";
         let keyIndex = 0;
+        let mappings = [];
 
         for (let i = 0; i < message.length; i++) {
             const char = message[i];
@@ -527,24 +921,347 @@
                 const base = isLower ? 97 : 65;
 
                 const textValue = char.toUpperCase().charCodeAt(0) - 65;
-                const keyValue = key.charCodeAt(keyIndex % key.length) - 65;
+                const keyChar = key[keyIndex % key.length];
+                const keyValue = keyChar.charCodeAt(0) - 65;
 
-                let newValue;
+                let resultValue;
 
                 if (operation === "encrypt") {
-                    newValue = (textValue + keyValue) % 26;
+                    resultValue = (textValue + keyValue) % 26;
                 } else {
-                    newValue = (textValue - keyValue + 26) % 26;
+                    resultValue = (textValue - keyValue + 26) % 26;
                 }
 
-                output += String.fromCharCode(base + newValue);
+                const resultChar = String.fromCharCode(base + resultValue);
+
+                output += resultChar;
+
+                mappings.push({
+                    position: i + 1,
+                    input: char,
+                    inputValue: textValue,
+                    keyChar: keyChar,
+                    keyValue: keyValue,
+                    resultValue: resultValue,
+                    resultChar: resultChar,
+                    formula: operation === "encrypt"
+                        ? `(${textValue} + ${keyValue}) mod 26`
+                        : `(${textValue} - ${keyValue} + 26) mod 26`
+                });
+
                 keyIndex++;
             } else {
                 output += char;
+
+                mappings.push({
+                    position: i + 1,
+                    input: char,
+                    keyChar: "—",
+                    keyValue: "—",
+                    resultChar: char,
+                    resultValue: "—",
+                    formula: "Non-letter character preserved"
+                });
             }
         }
 
-        result.textContent = output;
+        return {
+            output: output,
+            mappings: mappings
+        };
+    }
+
+    // RUN THE SELECTED OPERATION
+
+    function runVigenere(operation) {
+        const isEncrypt = operation === "encrypt";
+
+        const message = document.getElementById(
+            isEncrypt ? "encryptText" : "decryptText"
+        ).value;
+
+        const key = cleanKey(document.getElementById(
+            isEncrypt ? "encryptKey" : "decryptKey"
+        ).value);
+
+        const resultElement = document.getElementById(
+            isEncrypt ? "encryptResult" : "decryptResult"
+        );
+
+        const mappingElement = document.getElementById(
+            isEncrypt ? "encryptMapping" : "decryptMapping"
+        );
+
+        if (message.trim() === "") {
+            resultElement.textContent = "Please enter a message first.";
+            mappingElement.innerHTML = "";
+            return;
+        }
+
+        if (key.length === 0) {
+            resultElement.textContent =
+                "Please enter a valid keyword containing letters.";
+            mappingElement.innerHTML = "";
+            return;
+        }
+
+        const processed = processVigenere(message, key, operation);
+
+        resultElement.textContent = processed.output;
+
+        drawMapping(
+            processed.mappings,
+            operation,
+            mappingElement
+        );
+    }
+
+    // GRAPHICAL LETTER MAPPING TABLE
+
+    function drawMapping(mappings, operation, container) {
+        let html = `
+            <h3>${operation === "encrypt" ? "Plaintext to Ciphertext" : "Ciphertext to Plaintext"} Mapping</h3>
+
+            <p>
+                Each column represents one message character.
+                The keyword repeats after its last letter.
+                Non-letter characters remain unchanged and do not
+                consume a keyword character.
+            </p>
+
+            <table class="mapping-table">
+                <tr>
+                    <th>Position</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<th>${item.position}</th>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>${operation === "encrypt" ? "Plaintext" : "Ciphertext"}</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="plain-cell">${escapeHTML(item.input)}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>Key Letter</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="key-cell">${escapeHTML(String(item.keyChar))}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>Message Value</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="number-cell">${item.inputValue === undefined ? "—" : item.inputValue}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>Key Value</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="number-cell">${item.keyValue}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>Calculation</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="number-cell">${escapeHTML(item.formula)}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>${operation === "encrypt" ? "Ciphertext" : "Plaintext"}</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="output-cell">${escapeHTML(item.resultChar)}</td>`;
+        });
+
+        html += `
+                </tr>
+                <tr>
+                    <th>Result Value</th>
+        `;
+
+        mappings.forEach(item => {
+            html += `<td class="number-cell">${item.resultValue}</td>`;
+        });
+
+        html += `
+                </tr>
+            </table>
+
+            <h3>Letter Shift Visualization</h3>
+
+            <p>
+                Alphabet values: A = 0, B = 1, C = 2, ... Z = 25.
+                The highlighted input and output letters show the
+                transformation for each character.
+            </p>
+
+            <div class="alphabet-visual">
+        `;
+
+        mappings.forEach((item, index) => {
+            if (!/[a-zA-Z]/.test(item.input)) {
+                html += `
+                    <div class="info-card">
+                        <strong>Position ${item.position}</strong>
+                        <p>Character "${escapeHTML(item.input)}" is preserved.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const inputUpper = item.input.toUpperCase();
+            const outputUpper = item.resultChar.toUpperCase();
+
+            const inputIndex = inputUpper.charCodeAt(0) - 65;
+            const outputIndex = outputUpper.charCodeAt(0) - 65;
+
+            html += `
+                <div class="info-card">
+                    <h3>Character ${item.position}</h3>
+
+                    <p>
+                        Message letter:
+                        <strong>${escapeHTML(inputUpper)}</strong>
+                        (value ${inputIndex})
+                    </p>
+
+                    <p>
+                        Key letter:
+                        <strong>${escapeHTML(item.keyChar)}</strong>
+                        (shift ${item.keyValue})
+                    </p>
+
+                    <p>
+                        ${operation === "encrypt"
+                            ? "Move forward by the key shift."
+                            : "Move backward by the key shift."}
+                    </p>
+
+                    <div class="alphabet-row">
+                        <div class="alphabet-label">Alphabet</div>
+                        ${createAlphabet(inputIndex)}
+                    </div>
+
+                    <div class="alphabet-row">
+                        <div class="alphabet-label">Shifted</div>
+                        ${createShiftedAlphabet(item.keyValue, outputIndex)}
+                    </div>
+
+                    <div class="graph-steps">
+                        <div class="graph-step">
+                            <small>${operation === "encrypt" ? "Input Letter" : "Cipher Letter"}</small>
+                            <div class="letter">${escapeHTML(inputUpper)}</div>
+                            <small>Value: ${inputIndex}</small>
+                        </div>
+
+                        <div class="graph-step">
+                            <small>Key Letter / Shift</small>
+                            <div class="letter">${escapeHTML(item.keyChar)}</div>
+                            <small>Value: ${item.keyValue}</small>
+                        </div>
+
+                        <div class="graph-step">
+                            <small>Calculation</small>
+                            <div class="letter" style="font-size:18px">
+                                ${operation === "encrypt"
+                                    ? `${inputIndex} + ${item.keyValue}`
+                                    : `${inputIndex} - ${item.keyValue}`}
+                            </div>
+                            <small>${escapeHTML(item.formula)}</small>
+                        </div>
+
+                        <div class="graph-step">
+                            <small>${operation === "encrypt" ? "Output Cipher" : "Recovered Plaintext"}</small>
+                            <div class="letter">${escapeHTML(outputUpper)}</div>
+                            <small>Value: ${outputIndex}</small>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `
+            </div>
+        `;
+
+        container.innerHTML = html;
+    }
+
+    // CREATE A TO Z ALPHABET ROW
+
+    function createAlphabet(highlightIndex) {
+        let html = "";
+
+        for (let i = 0; i < 26; i++) {
+            const letter = String.fromCharCode(65 + i);
+
+            html += `
+                <div class="alphabet-letter ${i === highlightIndex ? "highlight" : ""}">
+                    ${letter}
+                </div>
+            `;
+        }
+
+        return html;
+    }
+
+    // CREATE SHIFTED ALPHABET ROW
+
+    function createShiftedAlphabet(shift, highlightIndex) {
+        let html = "";
+
+        for (let i = 0; i < 26; i++) {
+            const letter = String.fromCharCode(65 + ((i + shift) % 26));
+
+            html += `
+                <div class="alphabet-letter ${letter.charCodeAt(0) - 65 === highlightIndex ? "highlight" : ""}">
+                    ${letter}
+                </div>
+            `;
+        }
+
+        return html;
+    }
+
+    // ESCAPE HTML SPECIAL CHARACTERS
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+            const replacements = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return replacements[char];
+        });
     }
 </script>
 

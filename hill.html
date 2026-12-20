@@ -2,110 +2,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hill Cipher | CryptoLab</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hill Cipher | CryptoLab</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .hill-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 25px 0;
-        }
+<style>
+:root {
+    --cyan: #06b6d4;
+    --blue: #38bdf8;
+    --bg: #070b16;
+    --panel: #101827;
+    --border: #263449;
+    --muted: #94a3b8;
+    --white: #e2e8f0;
+}
 
-        .hill-tabs button {
-            padding: 11px 17px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #111827;
-            color: #cbd5e1;
-            cursor: pointer;
-            font-size: 14px;
-            transition: 0.2s;
-        }
+body {
+    background: var(--bg);
+    color: var(--white);
+}
 
-        .hill-tabs button:hover,
-        .hill-tabs button.active {
-            background: #0891b2;
-            color: white;
-            border-color: #0891b2;
-        }
+.page-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 60px;
+}
 
-        .tab-panel {
-            display: none;
-            padding: 25px;
-            margin-bottom: 25px;
-            border: 1px solid #263449;
-            border-radius: 12px;
-            background: #101827;
-            line-height: 1.8;
-        }
+.back-home {
+    color: var(--blue);
+    text-decoration: none;
+}
 
-        .tab-panel.active {
-            display: block;
-        }
+.page-title {
+    margin-top: 25px;
+    color: var(--blue);
+}
 
-        .tab-panel h2 {
-            color: #38bdf8;
-            margin-bottom: 18px;
-        }
+.page-intro {
+    color: var(--muted);
+    line-height: 1.8;
+}
 
-        .tab-panel li {
-            margin-bottom: 10px;
-        }
+.topic-tabs,
+.operation-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px 0;
+}
 
-        .hill-input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0 18px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-            color: white;
-            font-size: 15px;
-        }
+.topic-tabs button,
+.operation-tabs button {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #111827;
+    color: var(--white);
+    cursor: pointer;
+    transition: .2s;
+}
 
-        .hill-action {
-            padding: 11px 20px;
-            margin: 5px;
-            border: none;
-            border-radius: 8px;
-            background: #0891b2;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
-        }
+.topic-tabs button:hover,
+.topic-tabs button.active,
+.operation-tabs button:hover,
+.operation-tabs button.active {
+    background: #0891b2;
+    border-color: var(--cyan);
+    color: white;
+}
 
-        .hill-action:hover {
-            background: #0e7490;
-        }
+.topic-panel,
+.operation-panel {
+    display: none;
+}
 
-        .hill-result {
-            margin-top: 20px;
-            padding: 15px;
-            min-height: 55px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-            overflow-wrap: anywhere;
-        }
+.topic-panel.active,
+.operation-panel.active {
+    display: block;
+}
 
-        .matrix-example {
-            text-align: center;
-            font-size: 23px;
-            margin: 20px;
-            line-height: 1.5;
-        }
+.topic-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    line-height: 1.8;
+}
 
-        @media(max-width: 600px) {
-            .hill-tabs button {
-                flex: 1 1 40%;
-            }
-        }
-    </style>
+.topic-panel h2 {
+    color: var(--blue);
+    margin-bottom: 18px;
+}
+
+.topic-panel li {
+    margin-bottom: 10px;
+}
+
+.lab-card {
+    padding: 22px;
+    margin: 20px 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.lab-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.lab-input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 18px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #070b16;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.lab-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0891b2;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px 5px 5px 0;
+}
+
+.lab-button:hover {
+    background: #0e7490;
+}
+
+.result-box {
+    margin-top: 18px;
+    padding: 17px;
+    min-height: 55px;
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.result-text {
+    color: #67e8f9;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 75px);
+    gap: 8px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.matrix-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 65px;
+    background: #172438;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #e0f2fe;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.matrix-cell.highlight {
+    background: #0e7490;
+    border: 2px solid #67e8f9;
+}
+
+.vector-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    min-width: 75px;
+    padding: 12px;
+    background: #172438;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.vector-value {
+    text-align: center;
+    padding: 9px;
+    border-radius: 5px;
+    background: #0e7490;
+    color: white;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.math-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.math-symbol {
+    font-size: 27px;
+    color: #67e8f9;
+    font-weight: bold;
+}
+
+.math-label {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.step-card {
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 17px;
+    margin: 13px 0;
+    overflow-wrap: anywhere;
+}
+
+.step-card strong {
+    color: var(--blue);
+}
+
+.calculation {
+    color: #67e8f9;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend i {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.matrix-example {
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-size: 21px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #070b16;
+    border-left: 3px solid var(--cyan);
+    padding: 15px;
+    margin: 12px 0;
+    color: #67e8f9;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 600px) {
+    .topic-tabs button,
+    .operation-tabs button {
+        flex: 1 1 40%;
+    }
+
+    .topic-panel {
+        padding: 17px;
+    }
+
+    .math-layout {
+        gap: 10px;
+    }
+
+    .matrix-grid {
+        grid-template-columns: repeat(2, 60px);
+    }
+
+    .matrix-cell {
+        height: 55px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -123,327 +338,1265 @@
 
 <main class="page-container">
 
-    <a href="index.html" class="back-home">← Back to Home</a>
+<a href="index.html" class="back-home">← Back to Home</a>
 
-    <h1 class="page-title">Hill Cipher</h1>
+<h1 class="page-title">Hill Cipher</h1>
 
-    <p class="page-intro">
-        Explore a mathematical encryption technique that
-        uses matrix multiplication and modular arithmetic.
+<p class="page-intro">
+    Explore a mathematical encryption technique that uses
+    matrix multiplication and modular arithmetic. Visualize
+    how plaintext letters are transformed into ciphertext.
+</p>
+
+<!-- MAIN TOPIC TABS -->
+
+<div class="topic-tabs">
+
+    <button class="active" onclick="openTopic('intro',this)">
+        Introduction
+    </button>
+
+    <button onclick="openTopic('working',this)">
+        Working Principle
+    </button>
+
+    <button onclick="openTopic('matrix',this)">
+        Key Matrix
+    </button>
+
+    <button onclick="openTopic('formulas',this)">
+        Formulas
+    </button>
+
+    <button onclick="openTopic('lab',this)">
+        Encryption & Decryption Lab
+    </button>
+
+    <button onclick="openTopic('algorithm',this)">
+        Algorithm
+    </button>
+
+    <button onclick="openTopic('applications',this)">
+        Applications
+    </button>
+
+    <button onclick="openTopic('limitations',this)">
+        Limitations
+    </button>
+
+    <button onclick="openTopic('attacks',this)">
+        Possible Attacks
+    </button>
+
+    <button onclick="openTopic('countermeasures',this)">
+        Countermeasures
+    </button>
+
+</div>
+
+
+<!-- 1 INTRODUCTION -->
+
+<section class="topic-panel active" id="intro">
+
+    <h2>1. Introduction</h2>
+
+    <p>
+        The Hill Cipher is a classical polygraphic substitution
+        cipher developed by Lester S. Hill. It uses linear algebra
+        and matrix multiplication to encrypt groups of letters.
     </p>
 
-    <!-- Tabs -->
-    <div class="hill-tabs">
-        <button class="active" onclick="openHillTab('intro', this)">Introduction</button>
-        <button onclick="openHillTab('working', this)">Working Principle</button>
-        <button onclick="openHillTab('matrix', this)">Key Matrix</button>
-        <button onclick="openHillTab('formulas', this)">Formulas</button>
-        <button onclick="openHillTab('tool', this)">Encryption Tool</button>
-        <button onclick="openHillTab('algorithm', this)">Algorithm</button>
-        <button onclick="openHillTab('applications', this)">Applications</button>
-        <button onclick="openHillTab('limitations', this)">Limitations</button>
-        <button onclick="openHillTab('attacks', this)">Possible Attacks</button>
-        <button onclick="openHillTab('countermeasures', this)">Countermeasures</button>
-    </div>
+    <p>
+        Unlike simple substitution ciphers, it encrypts
+        multiple letters together using a mathematical key matrix.
+    </p>
 
-    <!-- 1 Introduction -->
-    <section class="tab-panel active" id="intro">
-        <h2>1. Introduction</h2>
+    <div class="lab-card">
 
-        <p>
-            The Hill Cipher is a classical polygraphic
-            substitution cipher developed by Lester S. Hill.
-            It uses linear algebra and matrix multiplication
-            to encrypt groups of letters.
-        </p>
-
-        <p>
-            Unlike simple substitution ciphers, it encrypts
-            multiple letters together using a mathematical key matrix.
-        </p>
-    </section>
-
-    <!-- 2 Working Principle -->
-    <section class="tab-panel" id="working">
-        <h2>2. Working Principle</h2>
-
-        <p>
-            The Hill Cipher converts letters into numerical
-            values, where A = 0, B = 1, C = 2, and so on
-            until Z = 25.
-        </p>
-
-        <p>
-            The plaintext is divided into groups of two letters
-            when using a 2×2 key matrix.
-        </p>
-
-        <p>
-            Each group is represented as a column vector.
-            The key matrix is multiplied by this vector,
-            and the result is calculated modulo 26.
-        </p>
-
-        <p>
-            During decryption, the inverse of the key matrix
-            is used to recover the plaintext.
-        </p>
-    </section>
-
-    <!-- 3 Key Matrix -->
-    <section class="tab-panel" id="matrix">
-        <h2>3. Key Matrix</h2>
-
-        <p>This project uses a 2×2 key matrix:</p>
-
-        <div class="matrix-example">
-            K = [ a &nbsp; b ]<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;[ c &nbsp; d ]
-        </div>
-
-        <p>Example key matrix:</p>
-
-        <div class="matrix-example">
-            K = [ 3 &nbsp; 3 ]<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;[ 2 &nbsp; 5 ]
-        </div>
-
-        <p>
-            A valid key matrix must have a determinant
-            that is relatively prime to 26. This ensures
-            that its modular inverse exists.
-        </p>
-    </section>
-
-    <!-- 4 Formulas -->
-    <section class="tab-panel" id="formulas">
-        <h2>4. Encryption and Decryption Formulas</h2>
-
-        <p><strong>Encryption Formula:</strong></p>
-        <p>C = K × P mod 26</p>
-
-        <p><strong>Decryption Formula:</strong></p>
-        <p>P = K⁻¹ × C mod 26</p>
-
-        <p><strong>Determinant Formula:</strong></p>
-        <p>det(K) = (a × d) - (b × c)</p>
-
-        <p><strong>Inverse Matrix Formula:</strong></p>
-
-        <p>
-            K⁻¹ = det(K)⁻¹ ×
-            [ d &nbsp; -b ]<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            [ -c &nbsp; a ]
-            mod 26
-        </p>
-
-        <p><strong>Where:</strong></p>
+        <h3>Important Characteristics</h3>
 
         <ul>
-            <li>K = Key matrix</li>
-            <li>K⁻¹ = Modular inverse of the key matrix</li>
-            <li>P = Plaintext vector</li>
-            <li>C = Ciphertext vector</li>
-            <li>det(K) = Determinant of the key matrix</li>
-            <li>mod 26 = Arithmetic within the alphabet</li>
+            <li>It is a polygraphic substitution cipher.</li>
+            <li>It uses matrix multiplication.</li>
+            <li>It converts letters into numerical values.</li>
+            <li>It uses modular arithmetic with modulo 26.</li>
+            <li>It requires an invertible key matrix for decryption.</li>
         </ul>
-    </section>
 
-    <!-- 5 Interactive Tool -->
-    <section class="tab-panel" id="tool">
-        <h2>5. Try Hill Cipher</h2>
+    </div>
 
-        <label for="hillText">Enter Your Message:</label>
+</section>
 
-        <textarea
-            id="hillText"
-            class="hill-input"
-            rows="4"
-            placeholder="Enter plaintext or ciphertext"></textarea>
 
-        <label for="hillKey">Enter 2×2 Key Matrix:</label>
+<!-- 2 WORKING PRINCIPLE -->
+
+<section class="topic-panel" id="working">
+
+    <h2>2. Working Principle</h2>
+
+    <p>
+        The Hill Cipher converts letters into numerical values,
+        where A = 0, B = 1, C = 2, and so on until Z = 25.
+    </p>
+
+    <p>
+        The plaintext is divided into groups of two letters
+        when using a 2×2 key matrix.
+    </p>
+
+    <p>
+        Each group is represented as a column vector.
+        The key matrix is multiplied by this vector,
+        and the result is calculated modulo 26.
+    </p>
+
+    <p>
+        During decryption, the inverse of the key matrix
+        is used to recover the plaintext.
+    </p>
+
+    <div class="lab-card">
+
+        <h3>Example: HELLO</h3>
+
+        <p><strong>Plaintext:</strong> HELLO</p>
+        <p><strong>Numerical values:</strong> 7, 4, 11, 11, 14</p>
+        <p><strong>Pairs:</strong> HE | LL | OX</p>
+
+        <p class="note">
+            An X is added at the end if the number of letters
+            is odd. Each pair becomes a separate numerical vector.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- 3 KEY MATRIX -->
+
+<section class="topic-panel" id="matrix">
+
+    <h2>3. Key Matrix</h2>
+
+    <p>
+        This project uses a 2×2 key matrix:
+    </p>
+
+    <div class="matrix-example">
+        K = [ a &nbsp; b ]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;[ c &nbsp; d ]
+    </div>
+
+    <p><strong>Example key matrix:</strong></p>
+
+    <div class="matrix-grid">
+        <div class="matrix-cell">3</div>
+        <div class="matrix-cell">3</div>
+        <div class="matrix-cell">2</div>
+        <div class="matrix-cell">5</div>
+    </div>
+
+    <p>
+        A valid key matrix must have a determinant
+        that is relatively prime to 26. This ensures
+        that its modular inverse exists.
+    </p>
+
+    <div class="formula">
+        det(K) = (a × d) - (b × c)
+    </div>
+
+    <p>
+        For the example matrix:
+    </p>
+
+    <p>det(K) = (3 × 5) - (3 × 2)</p>
+    <p>det(K) = 15 - 6 = 9</p>
+
+    <p>
+        Since 9 and 26 are relatively prime, the matrix
+        has a modular inverse.
+    </p>
+
+</section>
+
+
+<!-- 4 FORMULAS -->
+
+<section class="topic-panel" id="formulas">
+
+    <h2>4. Encryption and Decryption Formulas</h2>
+
+    <h3>Encryption Formula</h3>
+
+    <div class="formula">
+        C = K × P mod 26
+    </div>
+
+    <h3>Decryption Formula</h3>
+
+    <div class="formula">
+        P = K⁻¹ × C mod 26
+    </div>
+
+    <h3>Determinant Formula</h3>
+
+    <div class="formula">
+        det(K) = (a × d) - (b × c)
+    </div>
+
+    <h3>Inverse Matrix Formula</h3>
+
+    <div class="formula">
+        K⁻¹ = det(K)⁻¹ × [ d &nbsp; -b ]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        [ -c &nbsp; a ] mod 26
+    </div>
+
+    <h3>Where:</h3>
+
+    <ul>
+        <li>K = Key matrix</li>
+        <li>K⁻¹ = Modular inverse of the key matrix</li>
+        <li>P = Plaintext vector</li>
+        <li>C = Ciphertext vector</li>
+        <li>det(K) = Determinant of the key matrix</li>
+        <li>mod 26 = Arithmetic within the alphabet</li>
+    </ul>
+
+    <div class="lab-card">
+
+        <h3>Alphabet Numbering</h3>
+
+        <p>
+            A = 0, B = 1, C = 2, D = 3, E = 4,
+            F = 5, G = 6, H = 7, I = 8, J = 9,
+            K = 10, L = 11, M = 12, N = 13,
+            O = 14, P = 15, Q = 16, R = 17,
+            S = 18, T = 19, U = 20, V = 21,
+            W = 22, X = 23, Y = 24, Z = 25.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- 5 INTERACTIVE LAB -->
+
+<section class="topic-panel" id="lab">
+
+    <h2>5. Interactive Hill Cipher Lab</h2>
+
+    <p>
+        Enter your message and four numerical key values.
+        The system will generate the key matrix and show
+        each matrix multiplication step.
+    </p>
+
+    <!-- KEY MATRIX -->
+
+    <div class="lab-card">
+
+        <h3>Secret Key Matrix</h3>
+
+        <label for="hillKey">Enter Four Key Numbers:</label>
 
         <input
             type="text"
             id="hillKey"
-            class="hill-input"
-            placeholder="Example: 3,3,2,5">
+            class="lab-input"
+            value="3,3,2,5"
+            placeholder="Example: 3,3,2,5"
+            oninput="updateKeyMatrix()">
 
-        <p style="color:#94a3b8; margin-top:8px;">
-            Enter four numbers in row order:
-            a,b,c,d. For example, 3,3,2,5 represents
-            the matrix [3 3; 2 5].
+        <p class="note">
+            Enter four numbers in row order: a,b,c,d.
+            For example, 3,3,2,5 represents:
         </p>
 
-        <button class="hill-action"
-            onclick="runHill('encrypt')">
-            Encrypt Message
+        <div class="matrix-grid" id="keyMatrix"></div>
+
+        <p class="note" id="keyStatus">
+            Matrix status will appear here.
+        </p>
+
+    </div>
+
+
+    <!-- OPERATION TABS -->
+
+    <div class="operation-tabs">
+
+        <button class="active"
+            onclick="openOperation('encryptPanel',this)">
+            Encryption
         </button>
 
-        <button class="hill-action"
-            onclick="runHill('decrypt')">
-            Decrypt Message
+        <button
+            onclick="openOperation('decryptPanel',this)">
+            Decryption
         </button>
 
-        <div class="hill-result">
-            <strong>Result:</strong>
-            <p id="hillResult">Your result will appear here.</p>
+    </div>
+
+
+    <!-- ENCRYPTION INTERFACE -->
+
+    <div class="operation-panel active" id="encryptPanel">
+
+        <div class="lab-card">
+
+            <h3>Encryption Interface</h3>
+
+            <label for="plainText">Enter Plaintext:</label>
+
+            <textarea
+                id="plainText"
+                class="lab-input"
+                rows="3"
+                placeholder="Example: HELP"></textarea>
+
+            <button class="lab-button" onclick="encryptHill()">
+                Encrypt Message
+            </button>
+
+            <button class="lab-button" onclick="clearEncryption()">
+                Clear
+            </button>
+
+            <div class="result-box">
+
+                <strong>Encrypted Ciphertext:</strong>
+
+                <div class="result-text" id="encryptResult">
+                    Your result will appear here.
+                </div>
+
+            </div>
+
         </div>
 
-        <p style="margin-top:15px;color:#94a3b8;">
-            Note: The tool removes spaces and punctuation.
-            If plaintext has an odd number of letters,
-            X is added at the end. Decryption may retain this X.
-        </p>
-    </section>
+        <div class="lab-card">
 
-    <!-- 6 Algorithm -->
-    <section class="tab-panel" id="algorithm">
-        <h2>6. Algorithm Steps</h2>
+            <h3>Encryption Visualization</h3>
 
-        <p><strong>Encryption:</strong></p>
+            <p class="note">
+                Each pair of plaintext letters is converted
+                into a numerical vector and multiplied by
+                the key matrix.
+            </p>
 
-        <ol>
-            <li>Enter the plaintext message.</li>
-            <li>Convert letters into numerical values.</li>
-            <li>Divide the plaintext into pairs.</li>
-            <li>Add X if the number of letters is odd.</li>
-            <li>Enter a valid 2×2 key matrix.</li>
-            <li>Multiply the key matrix by each plaintext vector.</li>
-            <li>Apply modulo 26 to the results.</li>
-            <li>Convert the numerical results into letters.</li>
-        </ol>
+            <div id="encryptVisualization">
+                Enter plaintext and click Encrypt Message
+                to see the mathematical visualization.
+            </div>
 
-        <p><strong>Decryption:</strong></p>
+        </div>
 
-        <ol>
-            <li>Enter the ciphertext.</li>
-            <li>Convert ciphertext letters into numbers.</li>
-            <li>Calculate the determinant of the key matrix.</li>
-            <li>Find the modular inverse of the determinant.</li>
-            <li>Calculate the inverse key matrix modulo 26.</li>
-            <li>Multiply the inverse matrix by each ciphertext vector.</li>
-            <li>Apply modulo 26.</li>
-            <li>Convert the results back into plaintext letters.</li>
-        </ol>
-    </section>
+    </div>
 
-    <!-- 7 Applications -->
-    <section class="tab-panel" id="applications">
-        <h2>7. Real-Life Applications</h2>
 
-        <ul>
-            <li>Teaching matrix-based encryption.</li>
-            <li>Understanding modular arithmetic in cryptography.</li>
-            <li>Learning the relationship between linear algebra and encryption.</li>
-            <li>Educational cryptography projects and demonstrations.</li>
-        </ul>
-    </section>
+    <!-- DECRYPTION INTERFACE -->
 
-    <!-- 8 Limitations -->
-    <section class="tab-panel" id="limitations">
-        <h2>8. Limitations</h2>
+    <div class="operation-panel" id="decryptPanel">
 
-        <ul>
-            <li>It requires a mathematically valid key matrix.</li>
-            <li>It is vulnerable to known-plaintext attacks.</li>
-            <li>It does not provide modern cryptographic security.</li>
-            <li>Its mathematical structure can reveal information about the key.</li>
-            <li>It requires additional handling for incomplete letter groups.</li>
-        </ul>
-    </section>
+        <div class="lab-card">
 
-    <!-- 9 Attacks -->
-    <section class="tab-panel" id="attacks">
-        <h2>9. Possible Attacks</h2>
+            <h3>Decryption Interface</h3>
 
-        <ul>
-            <li>
-                <strong>Known-Plaintext Attack:</strong>
-                Known plaintext and corresponding ciphertext
-                can provide equations that reveal the key matrix.
-            </li>
+            <label for="cipherText">Enter Ciphertext:</label>
 
-            <li>
-                <strong>Chosen-Plaintext Attack:</strong>
-                Carefully selected plaintext inputs can
-                expose the mathematical relationship between
-                plaintext and ciphertext.
-            </li>
+            <textarea
+                id="cipherText"
+                class="lab-input"
+                rows="3"
+                placeholder="Example: HIAT"></textarea>
 
-            <li>
-                <strong>Statistical Analysis:</strong>
-                Patterns and properties of the encrypted
-                message can help analyze the cipher.
-            </li>
-        </ul>
-    </section>
+            <button class="lab-button" onclick="decryptHill()">
+                Decrypt Message
+            </button>
 
-    <!-- 10 Countermeasures -->
-    <section class="tab-panel" id="countermeasures">
-        <h2>10. Countermeasures</h2>
+            <button class="lab-button" onclick="clearDecryption()">
+                Clear
+            </button>
 
-        <ul>
-            <li>Use modern standardized encryption algorithms.</li>
-            <li>Use secure and properly managed cryptographic keys.</li>
-            <li>Use authenticated encryption for sensitive information.</li>
-            <li>Do not depend on classical matrix ciphers for modern data protection.</li>
-        </ul>
+            <div class="result-box">
 
-        <p>
-            These measures are recommendations for modern
-            cryptographic systems, not a way to make
-            the Hill Cipher secure.
-        </p>
-    </section>
+                <strong>Decrypted Plaintext:</strong>
+
+                <div class="result-text" id="decryptResult">
+                    Your result will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="lab-card">
+
+            <h3>Decryption Visualization</h3>
+
+            <p class="note">
+                The inverse key matrix is calculated and
+                multiplied by each ciphertext vector to
+                recover the plaintext.
+            </p>
+
+            <div id="decryptVisualization">
+                Enter ciphertext and click Decrypt Message
+                to see the mathematical visualization.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 6 ALGORITHM -->
+
+<section class="topic-panel" id="algorithm">
+
+    <h2>6. Algorithm Steps</h2>
+
+    <h3>Encryption</h3>
+
+    <ol>
+        <li>Enter the plaintext message.</li>
+        <li>Convert letters into numerical values.</li>
+        <li>Divide the plaintext into pairs.</li>
+        <li>Add X if the number of letters is odd.</li>
+        <li>Enter a valid 2×2 key matrix.</li>
+        <li>Multiply the key matrix by each plaintext vector.</li>
+        <li>Apply modulo 26 to the results.</li>
+        <li>Convert the numerical results into letters.</li>
+    </ol>
+
+    <h3>Decryption</h3>
+
+    <ol>
+        <li>Enter the ciphertext.</li>
+        <li>Convert ciphertext letters into numbers.</li>
+        <li>Calculate the determinant of the key matrix.</li>
+        <li>Find the modular inverse of the determinant.</li>
+        <li>Calculate the inverse key matrix modulo 26.</li>
+        <li>Multiply the inverse matrix by each ciphertext vector.</li>
+        <li>Apply modulo 26.</li>
+        <li>Convert the results back into plaintext letters.</li>
+    </ol>
+
+</section>
+
+
+<!-- 7 APPLICATIONS -->
+
+<section class="topic-panel" id="applications">
+
+    <h2>7. Real-Life Applications</h2>
+
+    <ul>
+        <li>Teaching matrix-based encryption.</li>
+        <li>Understanding modular arithmetic in cryptography.</li>
+        <li>Learning the relationship between linear algebra and encryption.</li>
+        <li>Educational cryptography projects and demonstrations.</li>
+    </ul>
+
+</section>
+
+
+<!-- 8 LIMITATIONS -->
+
+<section class="topic-panel" id="limitations">
+
+    <h2>8. Limitations</h2>
+
+    <ul>
+        <li>It requires a mathematically valid key matrix.</li>
+        <li>It is vulnerable to known-plaintext attacks.</li>
+        <li>It does not provide modern cryptographic security.</li>
+        <li>Its mathematical structure can reveal information about the key.</li>
+        <li>It requires additional handling for incomplete letter groups.</li>
+    </ul>
+
+</section>
+
+
+<!-- 9 ATTACKS -->
+
+<section class="topic-panel" id="attacks">
+
+    <h2>9. Possible Attacks</h2>
+
+    <ul>
+
+        <li>
+            <strong>Known-Plaintext Attack:</strong>
+            Known plaintext and corresponding ciphertext
+            can provide equations that reveal information
+            about the key matrix.
+        </li>
+
+        <li>
+            <strong>Chosen-Plaintext Attack:</strong>
+            Carefully selected plaintext inputs can
+            expose the mathematical relationship between
+            plaintext and ciphertext.
+        </li>
+
+        <li>
+            <strong>Statistical Analysis:</strong>
+            Patterns and properties of the encrypted
+            message can help analyze the cipher.
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- 10 COUNTERMEASURES -->
+
+<section class="topic-panel" id="countermeasures">
+
+    <h2>10. Countermeasures</h2>
+
+    <ul>
+        <li>Use modern standardized encryption algorithms.</li>
+        <li>Use secure and properly managed cryptographic keys.</li>
+        <li>Use authenticated encryption for sensitive information.</li>
+        <li>Do not depend on classical matrix ciphers for modern data protection.</li>
+    </ul>
+
+    <p>
+        These measures are recommendations for modern
+        cryptographic systems, not a way to make
+        the Hill Cipher secure.
+    </p>
+
+</section>
 
 </main>
+
 
 <footer id="about">
     <p>Developed by Rahat Ullah</p>
     <p>Classical Cryptography Lab | Information Security Project</p>
 </footer>
 
+
 <script>
-    function openHillTab(tabId, button) {
-        document.querySelectorAll(".tab-panel").forEach(panel => {
-            panel.classList.remove("active");
-        });
 
-        document.querySelectorAll(".hill-tabs button").forEach(btn => {
-            btn.classList.remove("active");
-        });
+// ========================================
+// 1. TOPIC TAB NAVIGATION
+// ========================================
 
-        document.getElementById(tabId).classList.add("active");
-        button.classList.add("active");
+function openTopic(id, button) {
+
+    document.querySelectorAll(".topic-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".topic-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 2. ENCRYPTION / DECRYPTION TABS
+// ========================================
+
+function openOperation(id, button) {
+
+    document.querySelectorAll(".operation-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".operation-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 3. KEY MATRIX VALIDATION
+// ========================================
+
+function getKey() {
+
+    const value = document.getElementById("hillKey").value.trim();
+
+    const parts = value.split(",").map(item => item.trim());
+
+    if (parts.length !== 4 || parts.some(item => !/^-?\d+$/.test(item))) {
+        throw new Error("Enter exactly four integers, separated by commas. Example: 3,3,2,5");
     }
 
-    function runHill(operation) {
-        const text = document.getElementById("hillText").value;
-        const key = document.getElementById("hillKey").value.trim();
-        const result = document.getElementById("hillResult");
+    return parts.map(Number).map(number => ((number % 26) + 26) % 26);
+}
 
-        if (text.trim() === "") {
-            result.textContent = "Please enter a message first.";
-            return;
-        }
 
-        if (key === "") {
-            result.textContent = "Please enter the key matrix.";
-            return;
-        }
+// ========================================
+// 4. MODULO FUNCTION
+// ========================================
 
-        try {
-            if (operation === "encrypt") {
-                result.textContent = hillEncrypt(text, key);
-            } else {
-                result.textContent = hillDecrypt(text, key);
-            }
-        } catch (error) {
-            result.textContent = error.message;
+function mod26(number) {
+    return ((number % 26) + 26) % 26;
+}
+
+
+// ========================================
+// 5. GREATEST COMMON DIVISOR
+// ========================================
+
+function gcd(a, b) {
+
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    return a;
+}
+
+
+// ========================================
+// 6. MODULAR MULTIPLICATIVE INVERSE
+// ========================================
+
+function modularInverse(number, modulus = 26) {
+
+    number = mod26(number);
+
+    for (let i = 1; i < modulus; i++) {
+
+        if ((number * i) % modulus === 1) {
+            return i;
         }
     }
+
+    throw new Error(
+        "The determinant has no modular inverse. Choose a valid key matrix."
+    );
+}
+
+
+// ========================================
+// 7. CREATE KEY MATRIX
+// ========================================
+
+function createKeyMatrix() {
+
+    const values = getKey();
+
+    const a = values[0];
+    const b = values[1];
+    const c = values[2];
+    const d = values[3];
+
+    const determinant = a * d - b * c;
+
+    if (gcd(determinant, 26) !== 1) {
+        throw new Error(
+            "Invalid key matrix. Its determinant must be relatively prime to 26."
+        );
+    }
+
+    return {
+        values: values,
+        matrix: [
+            [a, b],
+            [c, d]
+        ],
+        determinant: determinant
+    };
+}
+
+
+// ========================================
+// 8. CREATE INVERSE MATRIX
+// ========================================
+
+function createInverseMatrix(keyData) {
+
+    const [a, b, c, d] = keyData.values;
+
+    const determinant = keyData.determinant;
+
+    const inverseDeterminant = modularInverse(determinant);
+
+    const inverse = [
+
+        [
+            mod26(inverseDeterminant * d),
+            mod26(inverseDeterminant * -b)
+        ],
+
+        [
+            mod26(inverseDeterminant * -c),
+            mod26(inverseDeterminant * a)
+        ]
+
+    ];
+
+    return {
+        matrix: inverse,
+        inverseDeterminant: inverseDeterminant
+    };
+}
+
+
+// ========================================
+// 9. CONVERT LETTER TO NUMBER
+// ========================================
+
+function letterToNumber(letter) {
+    return letter.charCodeAt(0) - 65;
+}
+
+
+// ========================================
+// 10. CONVERT NUMBER TO LETTER
+// ========================================
+
+function numberToLetter(number) {
+    return String.fromCharCode(mod26(number) + 65);
+}
+
+
+// ========================================
+// 11. PREPARE MESSAGE
+// ========================================
+
+function prepareMessage(text, operation) {
+
+    let clean = text.toUpperCase().replace(/[^A-Z]/g, "");
+
+    if (!clean.length) {
+        throw new Error("Please enter a message containing English letters.");
+    }
+
+    if (operation === "encrypt" && clean.length % 2 !== 0) {
+        clean += "X";
+    }
+
+    if (clean.length % 2 !== 0) {
+        throw new Error("The message must contain an even number of letters.");
+    }
+
+    return clean;
+}
+
+
+// ========================================
+// 12. MATRIX MULTIPLICATION
+// ========================================
+
+function multiplyMatrixVector(matrix, vector) {
+
+    const first =
+        mod26(matrix[0][0] * vector[0] + matrix[0][1] * vector[1]);
+
+    const second =
+        mod26(matrix[1][0] * vector[0] + matrix[1][1] * vector[1]);
+
+    return [first, second];
+}
+
+
+// ========================================
+// 13. DISPLAY MATRIX
+// ========================================
+
+function renderMatrix(matrix, containerId, highlighted = false) {
+
+    let html = "";
+
+    matrix.forEach((row, rowIndex) => {
+
+        row.forEach((value, colIndex) => {
+
+            const className = highlighted
+                ? "matrix-cell highlight"
+                : "matrix-cell";
+
+            html += `
+                <div class="${className}">
+                    ${value}
+                </div>
+            `;
+
+        });
+
+    });
+
+    document.getElementById(containerId).innerHTML = html;
+}
+
+
+// ========================================
+// 14. UPDATE KEY MATRIX VISUAL
+// ========================================
+
+function updateKeyMatrix() {
+
+    const status = document.getElementById("keyStatus");
+
+    try {
+
+        const keyData = createKeyMatrix();
+
+        renderMatrix(keyData.matrix, "keyMatrix", true);
+
+        status.innerHTML =
+            "Valid key matrix. Determinant = " +
+            keyData.determinant +
+            ". Modular inverse exists.";
+
+        status.style.color = "#67e8f9";
+
+    } catch (error) {
+
+        document.getElementById("keyMatrix").innerHTML = "";
+
+        status.textContent = error.message;
+        status.style.color = "#fca5a5";
+
+    }
+}
+
+
+// ========================================
+// 15. DISPLAY VECTOR
+// ========================================
+
+function vectorHTML(vector) {
+
+    return `
+        <div class="vector-box">
+            <div class="vector-value">${vector[0]}</div>
+            <div class="vector-value">${vector[1]}</div>
+        </div>
+    `;
+}
+
+
+// ========================================
+// 16. MATRIX HTML
+// ========================================
+
+function matrixHTML(matrix) {
+
+    return `
+        <div class="matrix-grid">
+            <div class="matrix-cell">${matrix[0][0]}</div>
+            <div class="matrix-cell">${matrix[0][1]}</div>
+            <div class="matrix-cell">${matrix[1][0]}</div>
+            <div class="matrix-cell">${matrix[1][1]}</div>
+        </div>
+    `;
+}
+
+
+// ========================================
+// 17. GENERATE STEP-BY-STEP VISUALIZATION
+// ========================================
+
+function generateVisualization(
+    matrix,
+    pairs,
+    transformations,
+    containerId,
+    operation,
+    inverseDetails = null
+) {
+
+    let html = "";
+
+    if (inverseDetails) {
+
+        html += `
+            <div class="step-card">
+
+                <strong>Step 1: Calculate Determinant</strong>
+
+                <p class="calculation">
+                    det(K) = (a × d) - (b × c)
+                </p>
+
+                <p class="calculation">
+                    det(K) = ${matrix[0][0]} × ${matrix[1][1]}
+                    - ${matrix[0][1]} × ${matrix[1][0]}
+                </p>
+
+                <p class="calculation">
+                    det(K) = ${inverseDetails.determinant}
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <strong>Step 2: Find Modular Inverse of Determinant</strong>
+
+                <p>
+                    ${inverseDetails.determinant}
+                    × ${inverseDetails.inverseDeterminant}
+                    mod 26 = 1
+                </p>
+
+                <p class="calculation">
+                    Inverse determinant =
+                    ${inverseDetails.inverseDeterminant}
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <strong>Step 3: Calculate Inverse Key Matrix</strong>
+
+                <p class="note">
+                    K⁻¹ = det(K)⁻¹ × adj(K) mod 26
+                </p>
+
+                ${matrixHTML(matrix)}
+
+                <p class="calculation">
+                    Inverse Key Matrix:
+                </p>
+
+                ${matrixHTML(inverseDetails.inverseMatrix)}
+
+            </div>
+        `;
+    }
+
+    transformations.forEach((item, index) => {
+
+        const operationLabel =
+            operation === "encrypt"
+            ? "Plaintext Vector"
+            : "Ciphertext Vector";
+
+        const outputLabel =
+            operation === "encrypt"
+            ? "Ciphertext Vector"
+            : "Plaintext Vector";
+
+        const firstCalculation =
+            `${matrix[0][0]} × ${item.inputVector[0]} + ` +
+            `${matrix[0][1]} × ${item.inputVector[1]}`;
+
+        const secondCalculation =
+            `${matrix[1][0]} × ${item.inputVector[0]} + ` +
+            `${matrix[1][1]} × ${item.inputVector[1]}`;
+
+        html += `
+
+            <div class="step-card">
+
+                <h3 style="color:#38bdf8;">
+                    Pair ${index + 1}: ${item.inputLetters}
+                    → ${item.outputLetters}
+                </h3>
+
+                <p>
+                    <strong>${operationLabel}:</strong>
+                    ${item.inputLetters}
+                </p>
+
+                <div class="math-layout">
+
+                    <div>
+                        <div class="math-label">Key Matrix</div>
+                        ${matrixHTML(matrix)}
+                    </div>
+
+                    <div class="math-symbol">×</div>
+
+                    <div>
+                        <div class="math-label">${operationLabel}</div>
+                        ${vectorHTML(item.inputVector)}
+                    </div>
+
+                    <div class="math-symbol">=</div>
+
+                    <div>
+                        <div class="math-label">${outputLabel}</div>
+                        ${vectorHTML(item.outputVector)}
+                    </div>
+
+                </div>
+
+                <div class="step-card">
+
+                    <strong>Matrix Multiplication</strong>
+
+                    <p class="calculation">
+                        First row:
+                        ${firstCalculation}
+                        = ${item.rawFirst}
+                    </p>
+
+                    <p class="calculation">
+                        Second row:
+                        ${secondCalculation}
+                        = ${item.rawSecond}
+                    </p>
+
+                </div>
+
+                <div class="step-card">
+
+                    <strong>Apply Modulo 26</strong>
+
+                    <p class="calculation">
+                        ${item.rawFirst} mod 26
+                        = ${item.outputVector[0]}
+                    </p>
+
+                    <p class="calculation">
+                        ${item.rawSecond} mod 26
+                        = ${item.outputVector[1]}
+                    </p>
+
+                </div>
+
+                <div class="step-card">
+
+                    <strong>Convert Numbers into Letters</strong>
+
+                    <p class="calculation">
+                        ${item.outputVector[0]} → ${item.outputLetters[0]}
+                    </p>
+
+                    <p class="calculation">
+                        ${item.outputVector[1]} → ${item.outputLetters[1]}
+                    </p>
+
+                    <p class="result-text">
+                        ${item.inputLetters} → ${item.outputLetters}
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById(containerId).innerHTML = html;
+}
+
+
+// ========================================
+// 18. PROCESS HILL CIPHER
+// ========================================
+
+function processHill(text, operation) {
+
+    const keyData = createKeyMatrix();
+
+    let matrix = keyData.matrix;
+
+    let inverseDetails = null;
+
+    if (operation === "decrypt") {
+
+        inverseDetails = createInverseMatrix(keyData);
+
+        matrix = inverseDetails.matrix;
+
+        inverseDetails = {
+            determinant: keyData.determinant,
+            inverseDeterminant: inverseDetails.inverseDeterminant,
+            inverseMatrix: matrix
+        };
+    }
+
+    const clean = prepareMessage(text, operation);
+
+    let pairs = [];
+
+    let transformations = [];
+
+    let output = "";
+
+    for (let i = 0; i < clean.length; i += 2) {
+
+        const pair = clean.slice(i, i + 2);
+
+        const inputVector = [
+            letterToNumber(pair[0]),
+            letterToNumber(pair[1])
+        ];
+
+        const rawFirst =
+            matrix[0][0] * inputVector[0] +
+            matrix[0][1] * inputVector[1];
+
+        const rawSecond =
+            matrix[1][0] * inputVector[0] +
+            matrix[1][1] * inputVector[1];
+
+        const outputVector = multiplyMatrixVector(
+            matrix,
+            inputVector
+        );
+
+        const outputLetters =
+            numberToLetter(outputVector[0]) +
+            numberToLetter(outputVector[1]);
+
+        transformations.push({
+
+            inputLetters: pair,
+            outputLetters: outputLetters,
+            inputVector: inputVector,
+            outputVector: outputVector,
+            rawFirst: rawFirst,
+            rawSecond: rawSecond
+
+        });
+
+        output += outputLetters;
+
+    }
+
+    return {
+        output: output,
+        matrix: matrix,
+        transformations: transformations,
+        inverseDetails: inverseDetails
+    };
+}
+
+
+// ========================================
+// 19. ENCRYPT MESSAGE
+// ========================================
+
+function encryptHill() {
+
+    const text = document.getElementById("plainText").value;
+
+    const result = document.getElementById("encryptResult");
+
+    try {
+
+        const data = processHill(text, "encrypt");
+
+        result.textContent = data.output;
+
+        generateVisualization(
+            data.matrix,
+            null,
+            data.transformations,
+            "encryptVisualization",
+            "encrypt"
+        );
+
+        updateKeyMatrix();
+
+    } catch (error) {
+
+        result.textContent = error.message;
+
+        document.getElementById("encryptVisualization").textContent =
+            error.message;
+
+    }
+}
+
+
+// ========================================
+// 20. DECRYPT MESSAGE
+// ========================================
+
+function decryptHill() {
+
+    const text = document.getElementById("cipherText").value;
+
+    const result = document.getElementById("decryptResult");
+
+    try {
+
+        const data = processHill(text, "decrypt");
+
+        result.textContent = data.output;
+
+        generateVisualization(
+            data.matrix,
+            null,
+            data.transformations,
+            "decryptVisualization",
+            "decrypt",
+            data.inverseDetails
+        );
+
+        updateKeyMatrix();
+
+    } catch (error) {
+
+        result.textContent = error.message;
+
+        document.getElementById("decryptVisualization").textContent =
+            error.message;
+
+    }
+}
+
+
+// ========================================
+// 21. CLEAR BUTTONS
+// ========================================
+
+function clearEncryption() {
+
+    document.getElementById("plainText").value = "";
+
+    document.getElementById("encryptResult").textContent =
+        "Your result will appear here.";
+
+    document.getElementById("encryptVisualization").textContent =
+        "Enter plaintext and click Encrypt Message to see the mathematical visualization.";
+}
+
+
+function clearDecryption() {
+
+    document.getElementById("cipherText").value = "";
+
+    document.getElementById("decryptResult").textContent =
+        "Your result will appear here.";
+
+    document.getElementById("decryptVisualization").textContent =
+        "Enter ciphertext and click Decrypt Message to see the mathematical visualization.";
+}
+
+
+// ========================================
+// 22. INITIALIZE PAGE
+// ========================================
+
+updateKeyMatrix();
+
 </script>
 
 </body>

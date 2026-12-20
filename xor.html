@@ -2,152 +2,403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XOR Cipher | CryptoLab</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOR Cipher | CryptoLab</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .xor-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 25px 0;
-        }
+<style>
+:root {
+    --cyan: #06b6d4;
+    --blue: #38bdf8;
+    --bg: #070b16;
+    --panel: #101827;
+    --border: #263449;
+    --muted: #94a3b8;
+    --white: #e2e8f0;
+}
 
-        .xor-tabs button {
-            padding: 11px 17px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #111827;
-            color: #cbd5e1;
-            cursor: pointer;
-            font-size: 14px;
-            transition: 0.2s;
-        }
+body {
+    background: var(--bg);
+    color: var(--white);
+}
 
-        .xor-tabs button:hover,
-        .xor-tabs button.active {
-            background: #0891b2;
-            color: white;
-            border-color: #0891b2;
-        }
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 60px;
+}
 
-        .tab-panel {
-            display: none;
-            padding: 25px;
-            margin-bottom: 25px;
-            border: 1px solid #263449;
-            border-radius: 12px;
-            background: #101827;
-            line-height: 1.8;
-        }
+.back-home {
+    color: var(--blue);
+    text-decoration: none;
+}
 
-        .tab-panel.active {
-            display: block;
-        }
+.section-tag {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 6px 12px;
+    background: #164e63;
+    color: #a5f3fc;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
 
-        .tab-panel h2 {
-            color: #38bdf8;
-            margin-bottom: 18px;
-        }
+h1 {
+    margin-top: 15px;
+    color: var(--blue);
+}
 
-        .tab-panel h3 {
-            margin: 20px 0 12px;
-            color: #e2e8f0;
-        }
+.gradient-text {
+    color: #67e8f9;
+}
 
-        .tab-panel li {
-            margin-bottom: 10px;
-        }
+.page-intro {
+    color: var(--muted);
+    line-height: 1.8;
+}
 
-        .xor-table {
-            width: 100%;
-            max-width: 450px;
-            border-collapse: collapse;
-            margin: 20px auto;
-            text-align: center;
-        }
+.xor-tabs,
+.operation-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
 
-        .xor-table th,
-        .xor-table td {
-            border: 1px solid #334155;
-            padding: 12px;
-        }
+.xor-tabs button,
+.operation-tabs button {
+    padding: 11px 17px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #111827;
+    color: #cbd5e1;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
 
-        .xor-table th {
-            background: #164e63;
-            color: white;
-        }
+.xor-tabs button:hover,
+.xor-tabs button.active,
+.operation-tabs button:hover,
+.operation-tabs button.active {
+    background: #0891b2;
+    color: white;
+    border-color: #0891b2;
+}
 
-        .xor-table td {
-            background: #070b16;
-        }
+.tab-panel,
+.operation-panel {
+    display: none;
+}
 
-        .xor-input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0 18px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-            color: white;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
+.tab-panel.active,
+.operation-panel.active {
+    display: block;
+}
 
-        .xor-action {
-            padding: 11px 20px;
-            margin: 5px;
-            border: none;
-            border-radius: 8px;
-            background: #0891b2;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
-        }
+.tab-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    line-height: 1.8;
+}
 
-        .xor-action:hover {
-            background: #0e7490;
-        }
+.tab-panel h2 {
+    color: var(--blue);
+    margin-bottom: 18px;
+}
 
-        .xor-result {
-            margin-top: 20px;
-            padding: 15px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-        }
+.tab-panel h3 {
+    margin: 20px 0 12px;
+    color: #e2e8f0;
+}
 
-        .xor-result textarea {
-            width: 100%;
-            box-sizing: border-box;
-            background: #101827;
-            color: #e2e8f0;
-            border: 1px solid #334155;
-            border-radius: 7px;
-            padding: 12px;
-            margin-top: 10px;
-        }
+.tab-panel li {
+    margin-bottom: 10px;
+}
 
-        .xor-binary {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            background: #070b16;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 15px;
-            color: #67e8f9;
-            overflow-x: auto;
-            margin-top: 12px;
-        }
+.lab-card {
+    padding: 22px;
+    margin: 20px 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
 
-        @media(max-width: 600px) {
-            .xor-tabs button {
-                flex: 1 1 40%;
-            }
-        }
-    </style>
+.lab-card h3 {
+    color: var(--blue);
+    margin: 0 0 15px;
+}
+
+.xor-input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #070b16;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.xor-input:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+}
+
+.xor-action {
+    padding: 11px 20px;
+    margin: 5px 5px 5px 0;
+    border: none;
+    border-radius: 8px;
+    background: #0891b2;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.xor-action:hover {
+    background: #0e7490;
+}
+
+.xor-result {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #070b16;
+}
+
+.xor-result textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #101827;
+    color: #67e8f9;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 12px;
+    margin-top: 10px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
+
+.xor-binary {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    color: #67e8f9;
+    overflow-x: auto;
+    margin-top: 12px;
+    line-height: 1.8;
+    font-family: monospace;
+}
+
+.xor-table {
+    width: 100%;
+    max-width: 450px;
+    border-collapse: collapse;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.xor-table th,
+.xor-table td {
+    border: 1px solid #334155;
+    padding: 12px;
+}
+
+.xor-table th {
+    background: #164e63;
+    color: white;
+}
+
+.xor-table td {
+    background: #070b16;
+}
+
+.formula-box {
+    background: #070b16;
+    border: 1px solid #334155;
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    color: #67e8f9;
+    overflow-wrap: anywhere;
+}
+
+.binary-visual {
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #070b16;
+    overflow-x: auto;
+}
+
+.binary-visual table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-family: monospace;
+    min-width: 320px;
+}
+
+.binary-visual th,
+.binary-visual td {
+    padding: 10px 5px;
+    border: 1px solid #334155;
+}
+
+.binary-visual th {
+    background: #164e63;
+    color: white;
+}
+
+.bit-cell {
+    color: #67e8f9;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.bit-result {
+    color: #facc15;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.byte-card {
+    padding: 16px;
+    margin: 15px 0;
+    background: #111827;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.byte-card h4 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.byte-row {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 8px;
+    margin: 9px 0;
+    align-items: center;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.byte-row strong {
+    color: #94a3b8;
+}
+
+.byte-row code {
+    color: #67e8f9;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.error-message {
+    color: #fca5a5;
+    font-size: 14px;
+}
+
+.success-message {
+    color: #86efac;
+    font-size: 14px;
+}
+
+.step-card {
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.step-card strong {
+    color: var(--blue);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.footer-logo span {
+    color: var(--cyan);
+}
+
+.footer-credit {
+    margin-top: 12px;
+}
+
+@media(max-width: 600px) {
+    .xor-tabs button,
+    .operation-tabs button {
+        flex: 1 1 40%;
+    }
+
+    .tab-panel {
+        padding: 17px;
+    }
+
+    .lab-card {
+        padding: 15px;
+    }
+
+    .byte-row {
+        grid-template-columns: 85px 1fr;
+        font-size: 11px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -166,140 +417,223 @@
 
 <main class="container">
 
-    <a href="index.html" class="back-home">← Back to Home</a>
+<a href="index.html" class="back-home">← Back to Home</a>
 
-    <div class="section-tag">CIPHER MODULE 05</div>
+<div class="section-tag">CIPHER MODULE 05</div>
 
-    <h1>XOR <span class="gradient-text">Cipher</span></h1>
+<h1>XOR <span class="gradient-text">Cipher</span></h1>
+
+<p class="page-intro">
+    Explore XOR encryption, a technique that uses
+    bitwise operations to transform plaintext into ciphertext.
+    Understand how binary bits are combined and how the same
+    operation can recover the original message.
+</p>
+
+<!-- MAIN TOPIC TABS -->
+
+<div class="xor-tabs">
+    <button class="active" onclick="openXorTab('intro',this)">Introduction</button>
+    <button onclick="openXorTab('working',this)">Working Principle</button>
+    <button onclick="openXorTab('truth',this)">Truth Table</button>
+    <button onclick="openXorTab('formulas',this)">Formulas</button>
+    <button onclick="openXorTab('tool',this)">Interactive Lab</button>
+    <button onclick="openXorTab('algorithm',this)">Algorithm</button>
+    <button onclick="openXorTab('applications',this)">Applications</button>
+    <button onclick="openXorTab('limitations',this)">Limitations</button>
+    <button onclick="openXorTab('attacks',this)">Possible Attacks</button>
+    <button onclick="openXorTab('countermeasures',this)">Countermeasures</button>
+</div>
+
+
+<!-- 1 INTRODUCTION -->
+
+<section class="tab-panel active" id="intro">
+
+    <h2>1. Introduction</h2>
 
     <p>
-        Explore XOR encryption, a technique that uses
-        bitwise operations to transform plaintext into ciphertext.
+        XOR (Exclusive OR) is a bitwise operation that compares
+        two bits and produces 1 when they are different and 0
+        when they are the same.
     </p>
 
-    <!-- Tabs -->
-    <div class="xor-tabs">
-        <button class="active" onclick="openXorTab('intro', this)">Introduction</button>
-        <button onclick="openXorTab('working', this)">Working Principle</button>
-        <button onclick="openXorTab('truth', this)">Truth Table</button>
-        <button onclick="openXorTab('formulas', this)">Formulas</button>
-        <button onclick="openXorTab('tool', this)">Interactive Tool</button>
-        <button onclick="openXorTab('algorithm', this)">Algorithm</button>
-        <button onclick="openXorTab('applications', this)">Applications</button>
-        <button onclick="openXorTab('limitations', this)">Limitations</button>
-        <button onclick="openXorTab('attacks', this)">Possible Attacks</button>
-        <button onclick="openXorTab('countermeasures', this)">Countermeasures</button>
+    <p>
+        XOR encryption combines each plaintext byte with a key byte
+        using the Exclusive OR operation. The same operation can
+        decrypt the result when the same key is used.
+    </p>
+
+    <div class="lab-card">
+        <h3>Important Characteristics</h3>
+
+        <ul>
+            <li>XOR stands for Exclusive OR.</li>
+            <li>It works on binary bits.</li>
+            <li>It produces 1 when bits are different.</li>
+            <li>It produces 0 when bits are identical.</li>
+            <li>The same XOR operation can encrypt and decrypt.</li>
+            <li>It is commonly used as a building block in cryptography.</li>
+        </ul>
     </div>
 
-    <!-- 1 Introduction -->
-    <section class="tab-panel active" id="intro">
-        <h2>1. Introduction</h2>
+</section>
 
-        <p>
-            XOR (Exclusive OR) is a bitwise operation that compares
-            two bits and produces 1 when they are different and 0
-            when they are the same.
-        </p>
 
-        <p>
-            XOR encryption combines each plaintext byte with a key byte
-            using the Exclusive OR operation. The same operation can
-            decrypt the result when the same key is used.
-        </p>
-    </section>
+<!-- 2 WORKING PRINCIPLE -->
 
-    <!-- 2 Working Principle -->
-    <section class="tab-panel" id="working">
-        <h2>2. Working Principle</h2>
+<section class="tab-panel" id="working">
 
-        <p>
-            XOR encryption works by comparing the binary
-            representation of plaintext with the binary
-            representation of a key.
-        </p>
+    <h2>2. Working Principle</h2>
 
-        <ol>
-            <li>Convert the plaintext into UTF-8 bytes.</li>
-            <li>Convert the key into UTF-8 bytes.</li>
-            <li>Repeat the key bytes until they cover the plaintext.</li>
-            <li>Apply XOR to each plaintext byte and key byte.</li>
-            <li>Convert the resulting bytes into hexadecimal ciphertext.</li>
-            <li>To decrypt, XOR the ciphertext bytes with the same key again.</li>
-        </ol>
+    <p>
+        XOR encryption works by comparing the binary
+        representation of plaintext with the binary
+        representation of a key.
+    </p>
 
-        <p>
-            The same XOR operation performs both encryption
-            and decryption when the same key is used.
-        </p>
-    </section>
+    <h3>Encryption Process</h3>
 
-    <!-- 3 Truth Table -->
-    <section class="tab-panel" id="truth">
-        <h2>3. XOR Truth Table</h2>
+    <ol>
+        <li>Convert the plaintext into UTF-8 bytes.</li>
+        <li>Convert the key into UTF-8 bytes.</li>
+        <li>Repeat the key bytes until they cover the plaintext.</li>
+        <li>Apply XOR to each plaintext byte and key byte.</li>
+        <li>Convert the resulting bytes into hexadecimal ciphertext.</li>
+    </ol>
 
-        <p>
-            The truth table explains how XOR compares two binary bits.
-        </p>
+    <h3>Decryption Process</h3>
 
-        <table class="xor-table">
-            <tr>
-                <th>A</th>
-                <th>B</th>
-                <th>A XOR B</th>
-            </tr>
-            <tr><td>0</td><td>0</td><td>0</td></tr>
-            <tr><td>0</td><td>1</td><td>1</td></tr>
-            <tr><td>1</td><td>0</td><td>1</td></tr>
-            <tr><td>1</td><td>1</td><td>0</td></tr>
-        </table>
+    <ol>
+        <li>Enter the hexadecimal ciphertext.</li>
+        <li>Convert the hexadecimal values into bytes.</li>
+        <li>Convert the same key into bytes.</li>
+        <li>Apply XOR again using the same repeating key.</li>
+        <li>Convert the resulting bytes back into readable text.</li>
+    </ol>
 
-        <p>
-            Remember: XOR produces 1 when the two bits are different
-            and 0 when they are the same.
-        </p>
-    </section>
+    <div class="formula-box">
+        Encryption: Plaintext XOR Key = Ciphertext<br>
+        Decryption: Ciphertext XOR Key = Plaintext
+    </div>
 
-    <!-- 4 Formulas -->
-    <section class="tab-panel" id="formulas">
-        <h2>4. Encryption and Decryption Formulas</h2>
+    <p>
+        The same XOR operation performs both encryption
+        and decryption when the same key is used.
+    </p>
 
-        <h3>Encryption Formula</h3>
-        <p style="font-size:22px;">C = P XOR K</p>
+</section>
 
-        <h3>Decryption Formula</h3>
-        <p style="font-size:22px;">P = C XOR K</p>
 
-        <h3>Where:</h3>
-        <ul>
-            <li>C = Ciphertext</li>
-            <li>P = Plaintext</li>
-            <li>K = Key</li>
-            <li>XOR = Exclusive OR operation</li>
-        </ul>
+<!-- 3 TRUTH TABLE -->
 
-        <p>
-            XOR has a special property: applying the same key twice
-            recovers the original value.
-        </p>
+<section class="tab-panel" id="truth">
 
-        <p style="font-size:20px;">
-            (P XOR K) XOR K = P
-        </p>
-    </section>
+    <h2>3. XOR Truth Table</h2>
 
-    <!-- 5 Interactive Tool -->
-    <section class="tab-panel" id="tool">
-        <h2>5. Interactive XOR Lab</h2>
+    <p>
+        The truth table explains how XOR compares two binary bits.
+    </p>
 
-        <label for="plainText">Enter Plaintext</label>
+    <table class="xor-table">
+        <tr>
+            <th>A</th>
+            <th>B</th>
+            <th>A XOR B</th>
+        </tr>
 
-        <textarea
-            id="plainText"
-            class="xor-input"
-            rows="4"
-            placeholder="Enter your message..."></textarea>
+        <tr><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td></tr>
+    </table>
 
-        <label for="xorKey">Enter Text Key</label>
+    <p>
+        Remember: XOR produces 1 when the two bits are different
+        and 0 when they are the same.
+    </p>
+
+    <div class="lab-card">
+        <h3>Simple Examples</h3>
+
+        <div class="formula-box">0 XOR 0 = 0</div>
+        <div class="formula-box">0 XOR 1 = 1</div>
+        <div class="formula-box">1 XOR 0 = 1</div>
+        <div class="formula-box">1 XOR 1 = 0</div>
+    </div>
+
+</section>
+
+
+<!-- 4 FORMULAS -->
+
+<section class="tab-panel" id="formulas">
+
+    <h2>4. Encryption and Decryption Formulas</h2>
+
+    <h3>Encryption Formula</h3>
+
+    <div class="formula-box">
+        C = P XOR K
+    </div>
+
+    <h3>Decryption Formula</h3>
+
+    <div class="formula-box">
+        P = C XOR K
+    </div>
+
+    <h3>Where:</h3>
+
+    <ul>
+        <li>C = Ciphertext</li>
+        <li>P = Plaintext</li>
+        <li>K = Key</li>
+        <li>XOR = Exclusive OR operation</li>
+    </ul>
+
+    <h3>Important XOR Property</h3>
+
+    <p>
+        Applying the same key twice recovers the original value.
+    </p>
+
+    <div class="formula-box">
+        (P XOR K) XOR K = P
+    </div>
+
+    <p>
+        This works because a bit XORed with itself produces zero,
+        and a bit XORed with zero remains unchanged.
+    </p>
+
+    <div class="formula-box">
+        K XOR K = 0<br>
+        P XOR 0 = P
+    </div>
+
+</section>
+
+
+<!-- 5 INTERACTIVE LAB -->
+
+<section class="tab-panel" id="tool">
+
+    <h2>5. Interactive XOR Lab</h2>
+
+    <p>
+        Use this tool to encrypt and decrypt messages.
+        The binary visualization explains the XOR operation
+        for each byte.
+    </p>
+
+    <!-- SHARED KEY -->
+
+    <div class="lab-card">
+
+        <h3>Secret Key</h3>
+
+        <label for="xorKey">Enter Text Key:</label>
 
         <input
             id="xorKey"
@@ -308,223 +642,731 @@
             placeholder="Enter a key..."
             value="KEY">
 
-        <button class="xor-action" onclick="encryptXOR()">
-            Encrypt Message
+        <p class="note">
+            The key is repeated when necessary to cover all
+            plaintext bytes. Use the same key for decryption.
+        </p>
+
+    </div>
+
+
+    <!-- OPERATION TABS -->
+
+    <div class="operation-tabs">
+
+        <button
+            class="active"
+            onclick="openXorOperation('encryptPanel',this)">
+            Encryption
         </button>
 
-        <button class="xor-action" onclick="decryptXOR()">
-            Decrypt Message
+        <button
+            onclick="openXorOperation('decryptPanel',this)">
+            Decryption
         </button>
 
-        <div class="xor-result">
-            <h3>Result</h3>
+    </div>
+
+
+    <!-- ENCRYPTION INTERFACE -->
+
+    <div class="operation-panel active" id="encryptPanel">
+
+        <div class="lab-card">
+
+            <h3>Encryption Interface</h3>
+
+            <label for="plainText">Enter Plaintext:</label>
 
             <textarea
-                id="xorResult"
+                id="plainText"
+                class="xor-input"
                 rows="4"
-                readonly
-                placeholder="Encrypted hexadecimal result will appear here..."></textarea>
+                placeholder="Enter your message..."></textarea>
+
+            <button class="xor-action" onclick="encryptXOR()">
+                Encrypt Message
+            </button>
+
+            <button class="xor-action" onclick="clearEncryption()">
+                Clear
+            </button>
+
+            <div class="xor-result">
+
+                <h3>Encrypted Ciphertext (Hexadecimal)</h3>
+
+                <textarea
+                    id="encryptResult"
+                    rows="4"
+                    readonly
+                    placeholder="Encrypted hexadecimal result will appear here..."></textarea>
+
+                <p class="note">
+                    Copy this hexadecimal ciphertext into the
+                    decryption interface to recover the original message.
+                </p>
+
+            </div>
+
+            <p id="encryptStatus"></p>
+
         </div>
 
-        <h3>Binary Demonstration</h3>
+        <div class="lab-card">
 
-        <pre id="xorSteps" class="xor-binary">Enter text and key to see the binary process.</pre>
+            <h3>Encryption Binary Visualization</h3>
 
-        <p style="color:#94a3b8; margin-top:15px;">
-            Note: This educational implementation uses a repeating
-            text key. It is not suitable for protecting real sensitive data.
+            <p class="note">
+                Each row represents one byte. Compare the plaintext
+                byte with the corresponding key byte to see the XOR result.
+            </p>
+
+            <div id="encryptVisualization">
+                Encrypt a message to see its binary visualization.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DECRYPTION INTERFACE -->
+
+    <div class="operation-panel" id="decryptPanel">
+
+        <div class="lab-card">
+
+            <h3>Decryption Interface</h3>
+
+            <label for="cipherText">Enter Ciphertext (Hexadecimal):</label>
+
+            <textarea
+                id="cipherText"
+                class="xor-input"
+                rows="4"
+                placeholder="Example: 03 00 15 07 0A"></textarea>
+
+            <p class="note">
+                You can enter hexadecimal bytes separated by spaces
+                or as one continuous hexadecimal string.
+            </p>
+
+            <button class="xor-action" onclick="decryptXOR()">
+                Decrypt Message
+            </button>
+
+            <button class="xor-action" onclick="clearDecryption()">
+                Clear
+            </button>
+
+            <div class="xor-result">
+
+                <h3>Decrypted Plaintext</h3>
+
+                <textarea
+                    id="decryptResult"
+                    rows="4"
+                    readonly
+                    placeholder="Decrypted message will appear here..."></textarea>
+
+            </div>
+
+            <p id="decryptStatus"></p>
+
+        </div>
+
+        <div class="lab-card">
+
+            <h3>Decryption Binary Visualization</h3>
+
+            <p class="note">
+                Observe how the ciphertext bytes are XORed with
+                the same key to recover the original plaintext.
+            </p>
+
+            <div id="decryptVisualization">
+                Decrypt a message to see its binary visualization.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="lab-card">
+
+        <h3>Important Security Note</h3>
+
+        <p class="note">
+            This is an educational repeating-key XOR demonstration.
+            It is not suitable for protecting sensitive information.
+            Modern secure systems use established encryption algorithms
+            and proper key management.
         </p>
-    </section>
 
-    <!-- 6 Algorithm -->
-    <section class="tab-panel" id="algorithm">
-        <h2>6. Algorithm Steps</h2>
+    </div>
 
-        <ol>
-            <li>Accept the plaintext message from the user.</li>
-            <li>Accept a text key from the user.</li>
-            <li>Convert plaintext into UTF-8 bytes.</li>
-            <li>Convert the key into UTF-8 bytes.</li>
-            <li>Repeat the key bytes to match the plaintext length.</li>
-            <li>Apply XOR between corresponding bytes.</li>
-            <li>Convert the encrypted bytes into hexadecimal format.</li>
-            <li>Display the ciphertext.</li>
-        </ol>
+</section>
 
-        <p><strong>Decryption:</strong></p>
 
-        <ol>
-            <li>Accept the hexadecimal ciphertext.</li>
-            <li>Convert the ciphertext into bytes.</li>
-            <li>Convert the same key into bytes.</li>
-            <li>Apply XOR between ciphertext bytes and key bytes.</li>
-            <li>Convert the result back into readable text.</li>
-        </ol>
-    </section>
+<!-- 6 ALGORITHM -->
 
-    <!-- 7 Applications -->
-    <section class="tab-panel" id="applications">
-        <h2>7. Educational Applications</h2>
+<section class="tab-panel" id="algorithm">
 
-        <ul>
-            <li>Understanding binary operations.</li>
-            <li>Learning symmetric encryption principles.</li>
-            <li>Demonstrating how encryption and decryption can use the same operation.</li>
-            <li>Understanding how XOR is used as a building block in cryptographic algorithms.</li>
-        </ul>
-    </section>
+    <h2>6. Algorithm Steps</h2>
 
-    <!-- 8 Limitations -->
-    <section class="tab-panel" id="limitations">
-        <h2>8. Security Limitations</h2>
+    <h3>Encryption Algorithm</h3>
 
-        <ul>
-            <li>A repeating key can reveal patterns in the plaintext.</li>
-            <li>Short keys provide weak protection.</li>
-            <li>Reusing a key can make messages vulnerable to analysis.</li>
-            <li>This educational implementation is not modern secure encryption.</li>
-        </ul>
-    </section>
+    <ol>
+        <li>Accept the plaintext message from the user.</li>
+        <li>Accept a text key from the user.</li>
+        <li>Convert plaintext into UTF-8 bytes.</li>
+        <li>Convert the key into UTF-8 bytes.</li>
+        <li>Repeat the key bytes to match the plaintext length.</li>
+        <li>Apply XOR between corresponding bytes.</li>
+        <li>Convert the encrypted bytes into hexadecimal format.</li>
+        <li>Display the ciphertext.</li>
+    </ol>
 
-    <!-- 9 Attacks -->
-    <section class="tab-panel" id="attacks">
-        <h2>9. Possible Attacks</h2>
+    <h3>Decryption Algorithm</h3>
 
-        <ul>
-            <li>
-                <strong>Known-Plaintext Analysis:</strong>
-                Information about known messages can help reveal
-                weaknesses in a repeating-key XOR system.
-            </li>
+    <ol>
+        <li>Accept the hexadecimal ciphertext.</li>
+        <li>Convert the ciphertext into bytes.</li>
+        <li>Convert the same key into UTF-8 bytes.</li>
+        <li>Apply XOR between ciphertext bytes and key bytes.</li>
+        <li>Convert the result back into readable text.</li>
+    </ol>
 
-            <li>
-                <strong>Frequency and Pattern Analysis:</strong>
-                Repeated key patterns can produce recognizable
-                patterns in ciphertext.
-            </li>
+</section>
 
-            <li>
-                <strong>Key Reuse Analysis:</strong>
-                Reusing the same key across messages can weaken
-                confidentiality.
-            </li>
-        </ul>
-    </section>
 
-    <!-- 10 Countermeasures -->
-    <section class="tab-panel" id="countermeasures">
-        <h2>10. Countermeasures</h2>
+<!-- 7 APPLICATIONS -->
 
-        <ul>
-            <li>Use modern standardized encryption algorithms.</li>
-            <li>Use secure cryptographic key management.</li>
-            <li>Avoid repeating keys in actual encryption systems.</li>
-            <li>Use authenticated encryption to protect confidentiality and integrity.</li>
-            <li>Never rely on classical XOR demonstrations for sensitive data.</li>
-        </ul>
-    </section>
+<section class="tab-panel" id="applications">
+
+    <h2>7. Educational Applications</h2>
+
+    <ul>
+        <li>Understanding binary operations.</li>
+        <li>Learning symmetric encryption principles.</li>
+        <li>Demonstrating how encryption and decryption can use the same operation.</li>
+        <li>Understanding how XOR is used as a building block in cryptographic algorithms.</li>
+        <li>Learning bitwise operations in computer science.</li>
+    </ul>
+
+</section>
+
+
+<!-- 8 LIMITATIONS -->
+
+<section class="tab-panel" id="limitations">
+
+    <h2>8. Security Limitations</h2>
+
+    <ul>
+        <li>A repeating key can reveal patterns in the plaintext.</li>
+        <li>Short keys provide weak protection.</li>
+        <li>Reusing a key can make messages vulnerable to analysis.</li>
+        <li>This educational implementation is not modern secure encryption.</li>
+        <li>It does not provide authentication or integrity protection.</li>
+    </ul>
+
+</section>
+
+
+<!-- 9 ATTACKS -->
+
+<section class="tab-panel" id="attacks">
+
+    <h2>9. Possible Attacks</h2>
+
+    <ul>
+        <li>
+            <strong>Known-Plaintext Analysis:</strong>
+            Information about known messages can help reveal
+            weaknesses in a repeating-key XOR system.
+        </li>
+
+        <li>
+            <strong>Frequency and Pattern Analysis:</strong>
+            Repeated key patterns can produce recognizable
+            patterns in ciphertext.
+        </li>
+
+        <li>
+            <strong>Key Reuse Analysis:</strong>
+            Reusing the same key across messages can weaken
+            confidentiality.
+        </li>
+    </ul>
+
+</section>
+
+
+<!-- 10 COUNTERMEASURES -->
+
+<section class="tab-panel" id="countermeasures">
+
+    <h2>10. Countermeasures</h2>
+
+    <ul>
+        <li>Use modern standardized encryption algorithms.</li>
+        <li>Use secure cryptographic key management.</li>
+        <li>Avoid repeating keys in actual encryption systems.</li>
+        <li>Use authenticated encryption to protect confidentiality and integrity.</li>
+        <li>Never rely on classical XOR demonstrations for sensitive data.</li>
+    </ul>
+
+</section>
 
 </main>
 
+
 <footer class="footer" id="about">
+
     <div class="footer-logo">Crypto<span>Lab</span></div>
+
     <p>XOR Cipher | Information Security</p>
+
     <div class="footer-credit">
         Developed by <strong>Rahat Ullah</strong>
     </div>
+
 </footer>
 
+
 <script>
-    function openXorTab(tabId, button) {
-        document.querySelectorAll(".tab-panel").forEach(panel => {
-            panel.classList.remove("active");
-        });
 
-        document.querySelectorAll(".xor-tabs button").forEach(btn => {
-            btn.classList.remove("active");
-        });
+// ========================================
+// 1. MAIN TOPIC TAB NAVIGATION
+// ========================================
 
-        document.getElementById(tabId).classList.add("active");
-        button.classList.add("active");
+function openXorTab(tabId, button) {
+
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".xor-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(tabId).classList.add("active");
+
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 2. ENCRYPTION / DECRYPTION TAB NAVIGATION
+// ========================================
+
+function openXorOperation(panelId, button) {
+
+    document.querySelectorAll(".operation-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".operation-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(panelId).classList.add("active");
+
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 3. CONVERT TEXT INTO UTF-8 BYTES
+// ========================================
+
+function textToBytes(text) {
+
+    return Array.from(
+        new TextEncoder().encode(text)
+    );
+
+}
+
+
+// ========================================
+// 4. XOR BYTE OPERATION
+// ========================================
+
+function xorBytes(data, key) {
+
+    return data.map((byte, index) => {
+
+        let keyByte = key[index % key.length];
+
+        return byte ^ keyByte;
+
+    });
+
+}
+
+
+// ========================================
+// 5. CONVERT BYTE INTO BINARY
+// ========================================
+
+function toBinary(byte) {
+
+    return byte.toString(2).padStart(8, "0");
+
+}
+
+
+// ========================================
+// 6. CONVERT BYTES INTO HEXADECIMAL
+// ========================================
+
+function bytesToHex(bytes) {
+
+    return bytes
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join(" ");
+
+}
+
+
+// ========================================
+// 7. READ HEXADECIMAL CIPHERTEXT
+// ========================================
+
+function hexToBytes(hexText) {
+
+    let clean = hexText.replace(/\s+/g, "");
+
+    if (!clean) {
+        throw new Error("Please enter hexadecimal ciphertext.");
     }
 
-    function xorBytes(data, key) {
-        return data.map((byte, i) => byte ^ key[i % key.length]);
+    if (!/^[0-9a-fA-F]+$/.test(clean)) {
+        throw new Error("Invalid hexadecimal characters.");
     }
 
-    function encryptXOR() {
-        const text = document.getElementById("plainText").value;
-        const keyText = document.getElementById("xorKey").value;
+    if (clean.length % 2 !== 0) {
+        throw new Error("Hexadecimal ciphertext must contain complete byte pairs.");
+    }
 
-        const resultBox = document.getElementById("xorResult");
-        const stepsBox = document.getElementById("xorSteps");
+    let bytes = [];
 
-        if (!text || !keyText) {
-            resultBox.value = "Please enter plaintext and key.";
-            return;
+    for (let i = 0; i < clean.length; i += 2) {
+
+        bytes.push(
+            parseInt(clean.slice(i, i + 2), 16)
+        );
+
+    }
+
+    return bytes;
+
+}
+
+
+// ========================================
+// 8. GENERATE BIT-BY-BIT VISUALIZATION
+// ========================================
+
+function generateBinaryVisualization(data, key, result, operation) {
+
+    let container = document.getElementById(
+        operation === "encrypt"
+            ? "encryptVisualization"
+            : "decryptVisualization"
+    );
+
+    let html = "";
+
+    html += `
+        <div class="legend">
+            <span><i style="background:#0891b2"></i> Input data</span>
+            <span><i style="background:#7c3aed"></i> Key byte</span>
+            <span><i style="background:#eab308"></i> XOR result</span>
+        </div>
+    `;
+
+    let displayLimit = Math.min(data.length, 12);
+
+    for (let i = 0; i < displayLimit; i++) {
+
+        let dataBinary = toBinary(data[i]);
+
+        let keyByte = key[i % key.length];
+
+        let keyBinary = toBinary(keyByte);
+
+        let resultBinary = toBinary(result[i]);
+
+        html += `
+            <div class="byte-card">
+
+                <h4>Byte ${i + 1}</h4>
+
+                <div class="binary-visual">
+
+                    <table>
+
+                        <tr>
+                            <th>Bit</th>
+                            ${[7,6,5,4,3,2,1,0].map(bit =>
+                                `<th>${bit}</th>`
+                            ).join("")}
+                        </tr>
+
+                        <tr>
+                            <th>${operation === "encrypt" ? "Plain" : "Cipher"}</th>
+                            ${dataBinary.split("").map(bit =>
+                                `<td class="bit-cell">${bit}</td>`
+                            ).join("")}
+                        </tr>
+
+                        <tr>
+                            <th>Key</th>
+                            ${keyBinary.split("").map(bit =>
+                                `<td class="bit-cell">${bit}</td>`
+                            ).join("")}
+                        </tr>
+
+                        <tr>
+                            <th>XOR</th>
+                            ${resultBinary.split("").map(bit =>
+                                `<td class="bit-result">${bit}</td>`
+                            ).join("")}
+                        </tr>
+
+                    </table>
+
+                </div>
+
+                <div class="byte-row">
+                    <strong>Input byte:</strong>
+                    <code>${dataBinary} (${data[i]})</code>
+                </div>
+
+                <div class="byte-row">
+                    <strong>Key byte:</strong>
+                    <code>${keyBinary} (${keyByte})</code>
+                </div>
+
+                <div class="byte-row">
+                    <strong>XOR result:</strong>
+                    <code>${resultBinary} (${result[i]})</code>
+                </div>
+
+                <div class="formula-box">
+                    ${dataBinary}<br>
+                    XOR ${keyBinary}<br>
+                    = ${resultBinary}
+                </div>
+
+            </div>
+        `;
+
+    }
+
+    if (data.length > 12) {
+
+        html += `
+            <p class="note">
+                Showing the first 12 bytes of ${data.length} total bytes.
+                All bytes were processed during encryption/decryption.
+            </p>
+        `;
+
+    }
+
+    container.innerHTML = html;
+
+}
+
+
+// ========================================
+// 9. ENCRYPT MESSAGE
+// ========================================
+
+function encryptXOR() {
+
+    const text = document.getElementById("plainText").value;
+
+    const keyText = document.getElementById("xorKey").value;
+
+    const resultBox = document.getElementById("encryptResult");
+
+    const status = document.getElementById("encryptStatus");
+
+    const visualization = document.getElementById("encryptVisualization");
+
+    try {
+
+        if (!text) {
+            throw new Error("Please enter a plaintext message.");
         }
 
-        const encoder = new TextEncoder();
-        const data = Array.from(encoder.encode(text));
-        const key = Array.from(encoder.encode(keyText));
+        if (!keyText) {
+            throw new Error("Please enter an encryption key.");
+        }
+
+        const data = textToBytes(text);
+
+        const key = textToBytes(keyText);
+
+        if (!key.length) {
+            throw new Error("Key cannot be empty.");
+        }
 
         const result = xorBytes(data, key);
 
-        const hex = result
-            .map(b => b.toString(16).padStart(2, "0"))
-            .join(" ");
+        const hex = bytesToHex(result);
 
         resultBox.value = hex;
 
-        const steps = data.map((b, i) => {
-            const k = key[i % key.length];
+        status.textContent = "Encryption completed successfully.";
 
-            return "Plain: " + b.toString(2).padStart(8, "0") +
-                " | Key: " + k.toString(2).padStart(8, "0") +
-                " | XOR: " + result[i].toString(2).padStart(8, "0");
-        });
+        status.className = "success-message";
 
-        stepsBox.textContent = steps.join("\n");
+        generateBinaryVisualization(
+            data,
+            key,
+            result,
+            "encrypt"
+        );
+
+    } catch (error) {
+
+        resultBox.value = "";
+
+        visualization.textContent = error.message;
+
+        status.textContent = error.message;
+
+        status.className = "error-message";
+
     }
 
-    function decryptXOR() {
-        const hexText = document.getElementById("xorResult").value.trim();
-        const keyText = document.getElementById("xorKey").value;
+}
 
-        const resultBox = document.getElementById("xorResult");
-        const stepsBox = document.getElementById("xorSteps");
 
-        if (!hexText || !keyText) {
-            resultBox.value = "Please encrypt a message first and enter the same key.";
-            return;
+// ========================================
+// 10. DECRYPT MESSAGE
+// ========================================
+
+function decryptXOR() {
+
+    const hexText = document.getElementById("cipherText").value;
+
+    const keyText = document.getElementById("xorKey").value;
+
+    const resultBox = document.getElementById("decryptResult");
+
+    const status = document.getElementById("decryptStatus");
+
+    const visualization = document.getElementById("decryptVisualization");
+
+    try {
+
+        if (!hexText.trim()) {
+            throw new Error("Please enter hexadecimal ciphertext.");
         }
 
-        try {
-            const hex = hexText.split(/\s+/);
-            const data = hex.map(h => parseInt(h, 16));
-
-            if (data.some(b => !Number.isInteger(b) || b < 0 || b > 255)) {
-                throw new Error("Invalid hexadecimal data");
-            }
-
-            const key = Array.from(new TextEncoder().encode(keyText));
-
-            const result = xorBytes(data, key);
-
-            const decryptedText = new TextDecoder(
-                "utf-8",
-                { fatal: true }
-            ).decode(new Uint8Array(result));
-
-            document.getElementById("plainText").value = decryptedText;
-
-            stepsBox.textContent =
-                "Ciphertext bytes XORed with the same key to recover plaintext.";
-
-        } catch (error) {
-            resultBox.value = "Invalid ciphertext or key.";
+        if (!keyText) {
+            throw new Error("Please enter the same encryption key.");
         }
+
+        const data = hexToBytes(hexText);
+
+        const key = textToBytes(keyText);
+
+        if (!key.length) {
+            throw new Error("Key cannot be empty.");
+        }
+
+        const result = xorBytes(data, key);
+
+        // Decode the recovered bytes as UTF-8.
+        // Fatal mode rejects invalid UTF-8 instead of silently replacing bytes.
+
+        const decryptedText = new TextDecoder(
+            "utf-8",
+            { fatal: true }
+        ).decode(new Uint8Array(result));
+
+        resultBox.value = decryptedText;
+
+        status.textContent = "Decryption completed successfully.";
+
+        status.className = "success-message";
+
+        generateBinaryVisualization(
+            data,
+            key,
+            result,
+            "decrypt"
+        );
+
+        // Put recovered text into encryption input as well.
+        document.getElementById("plainText").value = decryptedText;
+
+    } catch (error) {
+
+        resultBox.value = "";
+
+        visualization.textContent = error.message;
+
+        status.textContent = error.message;
+
+        status.className = "error-message";
+
     }
+
+}
+
+
+// ========================================
+// 11. CLEAR ENCRYPTION
+// ========================================
+
+function clearEncryption() {
+
+    document.getElementById("plainText").value = "";
+
+    document.getElementById("encryptResult").value = "";
+
+    document.getElementById("encryptStatus").textContent = "";
+
+    document.getElementById("encryptVisualization").textContent =
+        "Encrypt a message to see its binary visualization.";
+
+}
+
+
+// ========================================
+// 12. CLEAR DECRYPTION
+// ========================================
+
+function clearDecryption() {
+
+    document.getElementById("cipherText").value = "";
+
+    document.getElementById("decryptResult").value = "";
+
+    document.getElementById("decryptStatus").textContent = "";
+
+    document.getElementById("decryptVisualization").textContent =
+        "Decrypt a message to see its binary visualization.";
+
+}
+
+
+// ========================================
+// 13. INITIALIZE PAGE
+// ========================================
+
+document.getElementById("xorKey").value = "KEY";
+
 </script>
 
 </body>

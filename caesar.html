@@ -2,254 +2,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caesar Cipher | CryptoLab</title>
+<link rel="stylesheet" href="style.css">
 
-    <title>Caesar Cipher | CryptoLab</title>
+<style>
+body {
+    background:#070b16 !important;
+    color:#f1f5ff !important;
+}
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+.page-container {
+    width:90%;
+    max-width:1150px;
+    margin:45px auto 90px;
+}
 
-    <style>
-        body {
-            background: #070b16 !important;
-            color: #f1f5ff !important;
-        }
+.back-home {
+    color:#00e5ff;
+    display:inline-block;
+    margin-bottom:25px;
+}
 
-        .page-container {
-            width: 90%;
-            max-width: 1150px;
-            margin: 45px auto 90px;
-        }
+.page-heading {
+    margin-bottom:35px;
+}
 
-        .back-home {
-            color: #00e5ff;
-            display: inline-block;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
+.page-heading h1 {
+    font-size:clamp(34px,5vw,50px);
+    margin-bottom:12px;
+}
 
-        .page-heading {
-            margin-bottom: 35px;
-        }
+.page-heading p {
+    color:#94a3b8;
+    max-width:700px;
+    line-height:1.8;
+}
 
-        .page-heading h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(34px, 5vw, 50px);
-            margin-bottom: 12px;
-        }
+.page-label {
+    color:#00e5ff;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
 
-        .page-heading p {
-            color: #94a3b8;
-            max-width: 700px;
-        }
+.tabs-container {
+    background:#0d1425;
+    border:1px solid rgba(125,160,255,.19);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:25px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+}
 
-        .page-label {
-            color: #00e5ff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
+.tab-button {
+    background:#131f35 !important;
+    color:#aab8d2 !important;
+    border:1px solid transparent !important;
+    padding:11px 16px !important;
+    border-radius:8px !important;
+    margin:0 !important;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+}
 
-        .tabs-container {
-            background: #0d1425;
-            border: 1px solid rgba(125,160,255,.19);
-            border-radius: 15px;
-            padding: 12px;
-            margin-bottom: 25px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
+.tab-button:hover {
+    border-color:#00e5ff !important;
+    color:#00e5ff !important;
+}
 
-        .tab-button {
-            background: #131f35 !important;
-            color: #aab8d2 !important;
-            border: 1px solid transparent !important;
-            padding: 11px 16px !important;
-            border-radius: 8px !important;
-            margin: 0 !important;
-            font-size: 13px;
-            font-weight: 600;
-            transition: .25s;
-        }
+.tab-button.active {
+    background:linear-gradient(110deg,#00cfff,#6476ff) !important;
+    color:#07101c !important;
+}
 
-        .tab-button:hover {
-            border-color: #00e5ff !important;
-            color: #00e5ff !important;
-        }
+.tab-panel {
+    display:none;
+    background:linear-gradient(145deg,#111b30,#0b1221);
+    border:1px solid rgba(125,160,255,.19);
+    border-radius:16px;
+    padding:35px;
+    min-height:330px;
+    animation:appear .3s ease;
+}
 
-        .tab-button.active {
-            background: linear-gradient(110deg,#00cfff,#6476ff) !important;
-            color: #07101c !important;
-        }
+.tab-panel.active {
+    display:block;
+}
 
-        .tab-panel {
-            display: none;
-            background: linear-gradient(145deg,#111b30,#0b1221);
-            border: 1px solid rgba(125,160,255,.19);
-            border-radius: 16px;
-            padding: 35px;
-            min-height: 330px;
-            animation: appear .3s ease;
-        }
+.tab-panel h2 {
+    color:#00e5ff;
+    font-size:27px;
+    margin-bottom:20px;
+}
 
-        .tab-panel.active {
-            display: block;
-        }
+.tab-panel h3 {
+    color:#f1f5ff;
+    margin:22px 0 10px;
+}
 
-        .tab-panel h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            color: #00e5ff;
-            font-size: 27px;
-            margin-bottom: 20px;
-        }
+.tab-panel p,
+.tab-panel li {
+    color:#b1bfd8;
+    line-height:1.9;
+    margin-bottom:12px;
+}
 
-        .tab-panel h3 {
-            color: #f1f5ff;
-            margin: 22px 0 10px;
-        }
+.tab-panel ul,
+.tab-panel ol {
+    padding-left:24px;
+    margin-top:15px;
+}
 
-        .tab-panel p,
-        .tab-panel li {
-            color: #b1bfd8;
-            line-height: 1.9;
-            margin-bottom: 12px;
-        }
+.info-card {
+    background:#17243b;
+    border:1px solid rgba(0,229,255,.18);
+    border-radius:11px;
+    padding:20px;
+    margin-top:20px;
+}
 
-        .tab-panel ul,
-        .tab-panel ol {
-            padding-left: 24px;
-            margin-top: 15px;
-        }
+.formula {
+    color:#00e5ff !important;
+    font-family:monospace;
+    font-size:20px;
+    background:#080f1e;
+    border:1px solid rgba(0,229,255,.2);
+    border-radius:9px;
+    padding:17px;
+    margin:12px 0;
+}
 
-        .info-card {
-            background: #17243b;
-            border: 1px solid rgba(0,229,255,.18);
-            border-radius: 11px;
-            padding: 20px;
-            margin-top: 20px;
-        }
+.cipher-tool label {
+    display:block;
+    color:#dbe6fa;
+    margin:17px 0 7px;
+    font-size:14px;
+}
 
-        .formula {
-            color: #00e5ff !important;
-            font-family: monospace;
-            font-size: 20px;
-            background: #080f1e;
-            border: 1px solid rgba(0,229,255,.2);
-            border-radius: 9px;
-            padding: 17px;
-            margin: 12px 0;
-        }
+.cipher-tool textarea,
+.cipher-tool input {
+    width:100%;
+    box-sizing:border-box;
+    background:#080f1e !important;
+    color:#f1f5ff !important;
+    border:1px solid rgba(125,160,255,.25);
+    padding:14px;
+    border-radius:9px;
+    outline:none;
+    font:inherit;
+}
 
-        .cipher-tool {
-            margin-top: 20px;
-        }
+.cipher-tool textarea {
+    min-height:125px;
+    resize:vertical;
+}
 
-        .cipher-tool label {
-            display: block;
-            color: #dbe6fa;
-            margin: 17px 0 7px;
-            font-size: 14px;
-        }
+.cipher-tool textarea:focus,
+.cipher-tool input:focus {
+    border-color:#00e5ff;
+}
 
-        .cipher-tool textarea,
-        .cipher-tool input {
-            width: 100%;
-            background: #080f1e !important;
-            color: #f1f5ff !important;
-            border: 1px solid rgba(125,160,255,.25);
-            padding: 14px;
-            border-radius: 9px;
-            outline: none;
-        }
+.operation-tabs {
+    display:flex;
+    gap:12px;
+    margin:25px 0;
+}
 
-        .cipher-tool textarea {
-            min-height: 125px;
-            resize: vertical;
-        }
+.operation-tabs button {
+    flex:1;
+    background:#131f35;
+    color:#aab8d2;
+    border:1px solid #334155;
+    padding:15px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
 
-        .cipher-tool textarea:focus,
-        .cipher-tool input:focus {
-            border-color: #00e5ff;
-        }
+.operation-tabs button.active {
+    background:linear-gradient(110deg,#00cfff,#6476ff);
+    color:#07101c;
+}
 
-        .tool-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
+.operation-panel {
+    display:none;
+}
 
-        .tool-buttons button {
-            margin: 0;
-        }
+.operation-panel.active {
+    display:block;
+}
 
-        .result-box {
-            background: #080f1e;
-            border: 1px solid rgba(0,229,255,.25);
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 25px;
-        }
+.tool-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+}
 
-        .result-box strong {
-            color: #00e5ff;
-        }
+.tool-buttons button {
+    background:#06b6d4;
+    color:#07111f;
+    border:none;
+    border-radius:8px;
+    padding:12px 20px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
-        #caesarResult {
-            color: #f1f5ff;
-            margin-top: 10px;
-            overflow-wrap: anywhere;
-        }
+.tool-buttons button:hover {
+    background:#67e8f9;
+}
 
-        .page-footer {
-            text-align: center;
-            padding: 35px 15px;
-            border-top: 1px solid rgba(125,160,255,.19);
-            color: #94a3b8;
-            background: #070b16;
-        }
+.result-box {
+    background:#080f1e;
+    border:1px solid rgba(0,229,255,.25);
+    border-radius:10px;
+    padding:20px;
+    margin-top:25px;
+}
 
-        .page-footer strong {
-            color: #00e5ff;
-        }
+.result-box strong {
+    color:#00e5ff;
+}
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.result-text {
+    color:#f1f5ff;
+    margin-top:10px;
+    overflow-wrap:anywhere;
+    font-size:20px;
+    min-height:30px;
+}
 
-        @media(max-width:650px) {
-            .page-container {
-                width: 92%;
-                margin-top: 25px;
-            }
+.graph-wrapper {
+    width:100%;
+    overflow-x:auto;
+    background:#080f1e;
+    border:1px solid #26364d;
+    border-radius:10px;
+    margin-top:20px;
+    padding:10px 0;
+}
 
-            .tab-panel {
-                padding: 22px;
-            }
+.graph-svg {
+    display:block;
+    min-width:100%;
+}
 
-            .tab-button {
-                flex: 1 1 42%;
-            }
-        }
-    </style>
+.graph-caption {
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:12px;
+}
+
+.graph-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    color:#b1bfd8;
+    margin:15px 0;
+    font-size:13px;
+}
+
+.graph-legend span {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.legend-dot {
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    display:inline-block;
+    background:#06b6d4;
+}
+
+.page-footer {
+    text-align:center;
+    padding:35px 15px;
+    border-top:1px solid rgba(125,160,255,.19);
+    color:#94a3b8;
+    background:#070b16;
+}
+
+.page-footer strong {
+    color:#00e5ff;
+}
+
+@keyframes appear {
+    from {
+        opacity:0;
+        transform:translateY(8px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:650px) {
+    .page-container {
+        width:92%;
+        margin-top:25px;
+    }
+
+    .tab-panel {
+        padding:22px;
+    }
+
+    .tab-button {
+        flex:1 1 42%;
+    }
+
+    .operation-tabs {
+        flex-direction:column;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">
-        Crypto<span>Lab</span>
-    </a>
+    <a href="index.html" class="logo">Crypto<span>Lab</span></a>
 
     <nav>
         <a href="index.html">Home</a>
@@ -262,324 +344,659 @@
 
 <main class="page-container">
 
-    <a href="index.html" class="back-home">← Back to Home</a>
+<a href="index.html" class="back-home">← Back to Home</a>
 
-    <div class="page-heading">
-        <div class="page-label">CLASSICAL ENCRYPTION TECHNIQUE</div>
-        <h1>Caesar <span class="gradient-text">Cipher</span></h1>
-        <p>
-            Explore the history, working principle, mathematical
-            formulas, applications, and security limitations of
-            the Caesar Cipher.
-        </p>
-    </div>
+<div class="page-heading">
+    <div class="page-label">CLASSICAL ENCRYPTION TECHNIQUE</div>
 
-    <div class="tabs-container">
+    <h1>Caesar <span class="gradient-text">Cipher</span></h1>
 
-        <button class="tab-button active" onclick="openTab('intro',this)">Introduction</button>
+    <p>
+        Explore the Caesar Cipher through its working principle,
+        mathematical formulas, interactive encryption and decryption,
+        and graphical alphabet-shift visualization.
+    </p>
+</div>
 
-        <button class="tab-button" onclick="openTab('working',this)">Working Principle</button>
+<div class="tabs-container">
+    <button class="tab-button active" onclick="openTab('intro',this)">Introduction</button>
+    <button class="tab-button" onclick="openTab('working',this)">Working Principle</button>
+    <button class="tab-button" onclick="openTab('formulas',this)">Formulas</button>
+    <button class="tab-button" onclick="openTab('tool',this)">Encryption & Decryption Lab</button>
+    <button class="tab-button" onclick="openTab('algorithm',this)">Algorithm</button>
+    <button class="tab-button" onclick="openTab('applications',this)">Applications</button>
+    <button class="tab-button" onclick="openTab('limitations',this)">Limitations</button>
+    <button class="tab-button" onclick="openTab('attacks',this)">Attacks</button>
+    <button class="tab-button" onclick="openTab('countermeasures',this)">Countermeasures</button>
+</div>
 
-        <button class="tab-button" onclick="openTab('formulas',this)">Formulas</button>
+<!-- INTRODUCTION -->
 
-        <button class="tab-button" onclick="openTab('tool',this)">Encryption Tool</button>
+<section class="tab-panel active" id="intro">
 
-        <button class="tab-button" onclick="openTab('algorithm',this)">Algorithm</button>
+<h2>01. Introduction</h2>
 
-        <button class="tab-button" onclick="openTab('applications',this)">Applications</button>
+<p>
+The Caesar Cipher is one of the oldest and simplest encryption
+techniques. It is a substitution cipher in which every letter in
+the plaintext is shifted by a fixed number of positions in the alphabet.
+</p>
 
-        <button class="tab-button" onclick="openTab('limitations',this)">Limitations</button>
+<p>
+It is named after Julius Caesar, who historically used a
+letter-shifting technique to protect messages.
+</p>
 
-        <button class="tab-button" onclick="openTab('attacks',this)">Attacks</button>
+<div class="info-card">
+<h3>Key Concept</h3>
+<p>
+Each letter is replaced by another letter at a fixed distance
+in the alphabet. The distance is controlled by a numerical key.
+</p>
+</div>
 
-        <button class="tab-button" onclick="openTab('countermeasures',this)">Countermeasures</button>
+</section>
 
-    </div>
+<!-- WORKING PRINCIPLE -->
 
-    <!-- INTRODUCTION -->
+<section class="tab-panel" id="working">
 
-    <section class="tab-panel active" id="intro">
-        <h2>01. Introduction</h2>
+<h2>02. Working Principle</h2>
 
-        <p>
-            The Caesar Cipher is one of the oldest and simplest
-            encryption techniques. It is a substitution cipher
-            in which every letter in the plaintext is shifted
-            by a fixed number of positions in the alphabet.
-        </p>
+<p>
+The Caesar Cipher replaces each letter with another letter
+according to a numerical shift key.
+</p>
 
-        <p>
-            It is named after Julius Caesar, who historically
-            used a letter-shifting technique to protect messages.
-        </p>
+<div class="info-card">
+<h3>Example: Key = 3</h3>
+<p>A becomes D</p>
+<p>B becomes E</p>
+<p>C becomes F</p>
+<p>X becomes A</p>
+<p>Y becomes B</p>
+<p>Z becomes C</p>
+</div>
 
-        <div class="info-card">
-            <h3>Key Concept</h3>
-            <p>
-                Each letter is replaced by another letter at a
-                fixed distance in the alphabet. The distance is
-                controlled by a numerical secret key.
-            </p>
-        </div>
-    </section>
+<h3>How it works</h3>
 
-    <!-- WORKING PRINCIPLE -->
+<ol>
+<li>Select a plaintext message.</li>
+<li>Choose a numerical shift key.</li>
+<li>Move each letter forward by the selected key.</li>
+<li>Wrap around when reaching the end of the alphabet.</li>
+<li>The resulting letters form the ciphertext.</li>
+</ol>
 
-    <section class="tab-panel" id="working">
-        <h2>02. Working Principle</h2>
+<div class="info-card">
+<h3>Graphical Example</h3>
+<p>
+With key 3, the alphabet shifts three positions forward.
+The letters ABC become DEF, while XYZ wrap around to ABC.
+</p>
+</div>
 
-        <p>
-            The Caesar Cipher replaces each letter with another
-            letter according to a numerical shift key.
-        </p>
+<div class="graph-wrapper">
+<svg id="workingGraph" class="graph-svg"></svg>
+</div>
 
-        <div class="info-card">
-            <h3>Example: Key = 3</h3>
-            <p>A becomes D</p>
-            <p>B becomes E</p>
-            <p>C becomes F</p>
-            <p>X becomes A</p>
-            <p>Y becomes B</p>
-            <p>Z becomes C</p>
-        </div>
+</section>
 
-        <h3>How it works</h3>
-        <ol>
-            <li>Select a plaintext message.</li>
-            <li>Choose a numerical shift key.</li>
-            <li>Move each letter forward by the selected key.</li>
-            <li>Wrap around when reaching the end of the alphabet.</li>
-            <li>The resulting letters form the ciphertext.</li>
-        </ol>
-    </section>
+<!-- FORMULAS -->
 
-    <!-- FORMULAS -->
+<section class="tab-panel" id="formulas">
 
-    <section class="tab-panel" id="formulas">
-        <h2>03. Encryption and Decryption Formulas</h2>
+<h2>03. Encryption and Decryption Formulas</h2>
 
-        <h3>Encryption Formula</h3>
-        <p class="formula">C = (P + K) mod 26</p>
+<h3>Encryption Formula</h3>
+<p class="formula">C = (P + K) mod 26</p>
 
-        <h3>Decryption Formula</h3>
-        <p class="formula">P = (C - K) mod 26</p>
+<h3>Decryption Formula</h3>
+<p class="formula">P = (C - K) mod 26</p>
 
-        <div class="info-card">
-            <h3>Formula Variables</h3>
-            <ul>
-                <li>P = Plaintext letter value</li>
-                <li>C = Ciphertext letter value</li>
-                <li>K = Secret shift key</li>
-                <li>mod 26 = Keeps the result within the alphabet</li>
-            </ul>
-        </div>
-    </section>
+<div class="info-card">
+<h3>Formula Variables</h3>
+<ul>
+<li>P = Plaintext letter value</li>
+<li>C = Ciphertext letter value</li>
+<li>K = Secret shift key</li>
+<li>mod 26 = Keeps the result within the alphabet</li>
+</ul>
+</div>
 
-    <!-- ENCRYPTION TOOL -->
+</section>
 
-    <section class="tab-panel" id="tool">
-        <h2>04. Interactive Encryption Tool</h2>
+<!-- INTERACTIVE LAB -->
 
-        <p>
-            Enter your message and choose a shift key to
-            perform encryption or decryption.
-        </p>
+<section class="tab-panel" id="tool">
 
-        <div class="cipher-tool">
+<h2>04. Interactive Caesar Cipher Lab</h2>
 
-            <label for="caesarText">Enter Your Message</label>
-            <textarea id="caesarText"
-                placeholder="Enter plaintext or ciphertext"></textarea>
+<p>
+Encryption and decryption are now separated into two different
+interfaces. Each operation displays a graphical alphabet shift
+and the mapping of every character in your message.
+</p>
 
-            <label for="caesarKey">Enter Shift Key (0-25)</label>
-            <input type="number" id="caesarKey" min="0" max="25" value="3">
+<div class="operation-tabs">
+<button id="encryptTabBtn" class="active" onclick="openOperation('encrypt')">
+Encryption
+</button>
 
-            <div class="tool-buttons">
-                <button onclick="runCaesar('encrypt')">Encrypt Message</button>
-                <button onclick="runCaesar('decrypt')">Decrypt Message</button>
-            </div>
+<button id="decryptTabBtn" onclick="openOperation('decrypt')">
+Decryption
+</button>
+</div>
 
-            <div class="result-box">
-                <strong>Result</strong>
-                <p id="caesarResult">Your result will appear here.</p>
-            </div>
+<!-- ENCRYPTION -->
 
-        </div>
-    </section>
+<div id="encryptPanel" class="operation-panel active">
 
-    <!-- ALGORITHM -->
+<div class="cipher-tool">
 
-    <section class="tab-panel" id="algorithm">
-        <h2>05. Algorithm Steps</h2>
+<h3>Caesar Encryption</h3>
 
-        <h3>Encryption Algorithm</h3>
-        <ol>
-            <li>Take the plaintext message from the user.</li>
-            <li>Enter a numerical shift key.</li>
-            <li>Convert each alphabetic letter into its numerical value.</li>
-            <li>Add the key value to each letter.</li>
-            <li>Apply modulo 26 to keep the result in the alphabet.</li>
-            <li>Convert numerical values back into letters.</li>
-            <li>Display the encrypted message.</li>
-        </ol>
+<label for="encryptText">Plaintext</label>
+<textarea id="encryptText" placeholder="Enter your plaintext...">HELLO WORLD</textarea>
 
-        <div class="info-card">
-            <h3>Decryption</h3>
-            <p>
-                The decryption process follows the same basic
-                steps, but subtracts the key instead of adding it.
-            </p>
-        </div>
-    </section>
+<label for="encryptKey">Shift Key (0-25)</label>
+<input type="number" id="encryptKey" min="0" max="25" value="3">
 
-    <!-- APPLICATIONS -->
+<div class="tool-buttons">
+<button onclick="encryptCaesar()">Encrypt & Show Graph</button>
+</div>
 
-    <section class="tab-panel" id="applications">
-        <h2>06. Real-Life Applications</h2>
+<div class="result-box">
+<strong>Encrypted Ciphertext</strong>
+<div id="encryptResult" class="result-text">Your ciphertext will appear here.</div>
+</div>
 
-        <p>
-            The Caesar Cipher is not suitable for modern secure
-            communication, but it remains useful for educational
-            purposes.
-        </p>
+<h3>Graphical Alphabet Shift</h3>
 
-        <ul>
-            <li>Teaching the basic concept of encryption.</li>
-            <li>Learning substitution ciphers in cryptography courses.</li>
-            <li>Simple educational puzzles and games.</li>
-            <li>Demonstrating how plaintext becomes ciphertext.</li>
-        </ul>
-    </section>
+<div class="graph-legend">
+<span><i class="legend-dot"></i> Original letter</span>
+<span><i class="legend-dot" style="background:#8b5cf6"></i> Shifted letter</span>
+</div>
 
-    <!-- LIMITATIONS -->
+<div class="graph-wrapper">
+<svg id="encryptWheel" class="graph-svg"></svg>
+</div>
 
-    <section class="tab-panel" id="limitations">
-        <h2>07. Limitations</h2>
+<p class="graph-caption">
+The top alphabet represents plaintext letters. The bottom alphabet
+represents their shifted ciphertext equivalents.
+</p>
 
-        <ul>
-            <li>It has only 26 possible shift keys.</li>
-            <li>It is vulnerable to brute-force attacks.</li>
-            <li>Letter frequency patterns remain visible.</li>
-            <li>It does not provide strong security for modern communication.</li>
-        </ul>
+<h3>Character-by-Character Mapping</h3>
 
-        <div class="info-card">
-            <h3>Security Warning</h3>
-            <p>
-                The Caesar Cipher is a historical learning
-                technique, not a secure method for protecting
-                sensitive information.
-            </p>
-        </div>
-    </section>
+<div class="graph-wrapper">
+<svg id="encryptGraph" class="graph-svg"></svg>
+</div>
 
-    <!-- ATTACKS -->
+<p id="encryptInfo" class="graph-caption"></p>
 
-    <section class="tab-panel" id="attacks">
-        <h2>08. Possible Attacks</h2>
+</div>
+</div>
 
-        <h3>Brute-Force Attack</h3>
-        <p>
-            An attacker can test all possible shift keys until
-            readable text appears.
-        </p>
+<!-- DECRYPTION -->
 
-        <h3>Frequency Analysis</h3>
-        <p>
-            An attacker can study how frequently letters appear
-            in the ciphertext and compare those patterns with
-            normal language.
-        </p>
+<div id="decryptPanel" class="operation-panel">
 
-        <h3>Known-Plaintext Attack</h3>
-        <p>
-            If an attacker knows a matching plaintext and
-            ciphertext, the shift key can be identified.
-        </p>
-    </section>
+<div class="cipher-tool">
 
-    <!-- COUNTERMEASURES -->
+<h3>Caesar Decryption</h3>
 
-    <section class="tab-panel" id="countermeasures">
-        <h2>09. Countermeasures</h2>
+<label for="decryptText">Ciphertext</label>
+<textarea id="decryptText" placeholder="Enter your ciphertext...">KHOOR ZRUOG</textarea>
 
-        <ul>
-            <li>Use modern, well-reviewed encryption algorithms.</li>
-            <li>Use strong and properly managed cryptographic keys.</li>
-            <li>Do not rely on simple substitution methods to protect sensitive data.</li>
-            <li>Use secure communication protocols for online information.</li>
-        </ul>
+<label for="decryptKey">Shift Key (0-25)</label>
+<input type="number" id="decryptKey" min="0" max="25" value="3">
 
-        <div class="info-card">
-            <h3>Important Note</h3>
-            <p>
-                Changing the Caesar shift key does not make this
-                cipher secure. Modern cryptographic systems are
-                required to protect sensitive information.
-            </p>
-        </div>
-    </section>
+<div class="tool-buttons">
+<button onclick="decryptCaesar()">Decrypt & Show Graph</button>
+</div>
+
+<div class="result-box">
+<strong>Recovered Plaintext</strong>
+<div id="decryptResult" class="result-text">Your plaintext will appear here.</div>
+</div>
+
+<h3>Graphical Alphabet Shift</h3>
+
+<div class="graph-legend">
+<span><i class="legend-dot" style="background:#8b5cf6"></i> Ciphertext letter</span>
+<span><i class="legend-dot"></i> Recovered plaintext</span>
+</div>
+
+<div class="graph-wrapper">
+<svg id="decryptWheel" class="graph-svg"></svg>
+</div>
+
+<p class="graph-caption">
+The ciphertext letters are shifted backward to recover the original alphabet.
+</p>
+
+<h3>Character-by-Character Mapping</h3>
+
+<div class="graph-wrapper">
+<svg id="decryptGraph" class="graph-svg"></svg>
+</div>
+
+<p id="decryptInfo" class="graph-caption"></p>
+
+</div>
+</div>
+
+</section>
+
+<!-- ALGORITHM -->
+
+<section class="tab-panel" id="algorithm">
+
+<h2>05. Algorithm Steps</h2>
+
+<h3>Encryption Algorithm</h3>
+
+<ol>
+<li>Take plaintext from the user.</li>
+<li>Enter a numerical shift key.</li>
+<li>Convert each alphabetic letter into its numerical value.</li>
+<li>Add the key value to each letter.</li>
+<li>Apply modulo 26 to keep the result in the alphabet.</li>
+<li>Convert numerical values back into letters.</li>
+<li>Display the ciphertext and graphical mapping.</li>
+</ol>
+
+<div class="info-card">
+<h3>Decryption</h3>
+<p>
+The decryption process follows the same basic steps,
+but subtracts the key instead of adding it.
+</p>
+</div>
+
+</section>
+
+<!-- APPLICATIONS -->
+
+<section class="tab-panel" id="applications">
+
+<h2>06. Real-Life Applications</h2>
+
+<p>
+The Caesar Cipher is not suitable for modern secure communication,
+but it remains useful for educational purposes.
+</p>
+
+<ul>
+<li>Teaching the basic concept of encryption.</li>
+<li>Learning substitution ciphers in cryptography courses.</li>
+<li>Simple educational puzzles and games.</li>
+<li>Demonstrating how plaintext becomes ciphertext.</li>
+</ul>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section class="tab-panel" id="limitations">
+
+<h2>07. Limitations</h2>
+
+<ul>
+<li>It has only 26 possible shift keys.</li>
+<li>It is vulnerable to brute-force attacks.</li>
+<li>Letter frequency patterns remain visible.</li>
+<li>It does not provide strong security for modern communication.</li>
+</ul>
+
+<div class="info-card">
+<h3>Security Warning</h3>
+<p>
+The Caesar Cipher is a historical learning technique,
+not a secure method for protecting sensitive information.
+</p>
+</div>
+
+</section>
+
+<!-- ATTACKS -->
+
+<section class="tab-panel" id="attacks">
+
+<h2>08. Possible Attacks</h2>
+
+<h3>Brute-Force Attack</h3>
+<p>
+An attacker can test all possible shift keys until readable text appears.
+</p>
+
+<h3>Frequency Analysis</h3>
+<p>
+An attacker can study how frequently letters appear in the ciphertext
+and compare those patterns with normal language.
+</p>
+
+<h3>Known-Plaintext Attack</h3>
+<p>
+If an attacker knows a matching plaintext and ciphertext,
+the shift key can be identified.
+</p>
+
+</section>
+
+<!-- COUNTERMEASURES -->
+
+<section class="tab-panel" id="countermeasures">
+
+<h2>09. Countermeasures</h2>
+
+<ul>
+<li>Use modern, well-reviewed encryption algorithms.</li>
+<li>Use strong and properly managed cryptographic keys.</li>
+<li>Do not rely on simple substitution methods to protect sensitive data.</li>
+<li>Use secure communication protocols for online information.</li>
+</ul>
+
+<div class="info-card">
+<h3>Important Note</h3>
+<p>
+Changing the Caesar shift key does not make this cipher secure.
+Modern cryptographic systems are required to protect sensitive information.
+</p>
+</div>
+
+</section>
 
 </main>
 
 <footer class="page-footer" id="about">
-    <p>Developed by <strong>Rahat Ullah</strong></p>
-    <p>CryptoLab | Classical Cryptography | Information Security</p>
+<p>Developed by <strong>Rahat Ullah</strong></p>
+<p>CryptoLab | Classical Cryptography | Information Security</p>
 </footer>
 
 <script>
-    function openTab(tabId, button) {
 
-        // Hide all content sections
-        const panels = document.querySelectorAll(".tab-panel");
+// MAIN TOPIC TABS
 
-        panels.forEach(panel => {
-            panel.classList.remove("active");
-        });
+function openTab(tabId, button) {
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
 
-        // Remove active style from all buttons
-        const buttons = document.querySelectorAll(".tab-button");
+    document.querySelectorAll(".tab-button").forEach(btn => {
+        btn.classList.remove("active");
+    });
 
-        buttons.forEach(btn => {
-            btn.classList.remove("active");
-        });
+    document.getElementById(tabId).classList.add("active");
+    button.classList.add("active");
+}
 
-        // Display selected section
-        document.getElementById(tabId).classList.add("active");
+// ENCRYPTION / DECRYPTION TABS
 
-        // Highlight selected button
-        button.classList.add("active");
+function openOperation(operation) {
+    const encryptPanel = document.getElementById("encryptPanel");
+    const decryptPanel = document.getElementById("decryptPanel");
+
+    const encryptBtn = document.getElementById("encryptTabBtn");
+    const decryptBtn = document.getElementById("decryptTabBtn");
+
+    if (operation === "encrypt") {
+        encryptPanel.classList.add("active");
+        decryptPanel.classList.remove("active");
+
+        encryptBtn.classList.add("active");
+        decryptBtn.classList.remove("active");
+    } else {
+        encryptPanel.classList.remove("active");
+        decryptPanel.classList.add("active");
+
+        encryptBtn.classList.remove("active");
+        decryptBtn.classList.add("active");
+    }
+}
+
+// CAESAR ENCRYPTION
+
+function caesarEncrypt(text, key) {
+    return text.replace(/[a-z]/gi, letter => {
+        const base = letter === letter.toUpperCase() ? 65 : 97;
+
+        return String.fromCharCode(
+            ((letter.charCodeAt(0) - base + key) % 26) + base
+        );
+    });
+}
+
+// CAESAR DECRYPTION
+
+function caesarDecrypt(text, key) {
+    return caesarEncrypt(text, (26 - key) % 26);
+}
+
+// DRAW ALPHABET SHIFT GRAPH
+
+function drawAlphabetWheel(svgId, key, operation) {
+    const svg = document.getElementById(svgId);
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    const spacing = 42;
+    const left = 35;
+
+    const width = 26 * spacing + 70;
+    const height = 180;
+
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+    let html = "";
+
+    html += `
+    <text x="15" y="35" fill="#67e8f9" font-size="13">Input</text>
+    <text x="15" y="115" fill="#a78bfa" font-size="13">Output</text>
+    `;
+
+    for (let i = 0; i < 26; i++) {
+        const x = left + i * spacing;
+
+        const outputIndex = operation === "encrypt"
+            ? (i + key) % 26
+            : (i - key + 26) % 26;
+
+        const inputLetter = alphabet[i];
+        const outputLetter = alphabet[outputIndex];
+
+        html += `
+        <rect x="${x - 15}" y="45" width="30" height="32"
+              rx="6" fill="#0e7490" stroke="#67e8f9"/>
+
+        <text x="${x}" y="66"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="14"
+              font-weight="bold">${inputLetter}</text>
+
+        <line x1="${x}" y1="79" x2="${x}" y2="105"
+              stroke="#8b5cf6" stroke-width="2"/>
+
+        <polygon points="${x-4},101 ${x+4},101 ${x},107"
+                 fill="#8b5cf6"/>
+
+        <rect x="${x - 15}" y="112" width="30" height="32"
+              rx="6" fill="#312e81" stroke="#a78bfa"/>
+
+        <text x="${x}" y="133"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="14"
+              font-weight="bold">${outputLetter}</text>
+        `;
     }
 
-    function runCaesar(operation) {
+    svg.innerHTML = html;
+}
 
-        const text = document.getElementById("caesarText").value;
-        const keyInput = document.getElementById("caesarKey").value;
-        const result = document.getElementById("caesarResult");
+// ESCAPE SVG TEXT
 
-        if (text.trim() === "") {
-            result.textContent = "Please enter a message first.";
-            return;
-        }
+function escapeSVG(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
 
-        if (keyInput === "" || !Number.isInteger(Number(keyInput))) {
-            result.textContent = "Please enter a valid whole-number key.";
-            return;
-        }
+// DRAW CHARACTER MAPPING GRAPH
 
-        const key = Number(keyInput);
+function drawCharacterGraph(svgId, input, output, key, operation) {
+    const svg = document.getElementById(svgId);
 
-        if (key < 0 || key > 25) {
-            result.textContent = "Key must be between 0 and 25.";
-            return;
-        }
+    const spacing = 65;
+    const left = 55;
 
-        if (operation === "encrypt") {
-            result.textContent = caesarEncrypt(text, key);
-        } else {
-            result.textContent = caesarDecrypt(text, key);
-        }
+    const width = Math.max(600, input.length * spacing + 100);
+    const height = 180;
+
+    svg.setAttribute("width", width);
+    svg.setAttribute("height", height);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+    let html = "";
+
+    html += `
+    <text x="10" y="35" fill="#67e8f9" font-size="13">Input</text>
+    <text x="10" y="120" fill="#a78bfa" font-size="13">Output</text>
+    `;
+
+    for (let i = 0; i < input.length; i++) {
+        const x = left + i * spacing;
+
+        const first = input[i] === " " ? "␠" : input[i];
+        const second = output[i] === " " ? "␠" : output[i];
+
+        html += `
+        <rect x="${x-20}" y="45" width="40" height="35"
+              rx="7" fill="#0e7490" stroke="#67e8f9"/>
+
+        <text x="${x}" y="67"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="16"
+              font-weight="bold">${escapeSVG(first)}</text>
+
+        <line x1="${x}" y1="82" x2="${x}" y2="103"
+              stroke="#8b5cf6" stroke-width="2"/>
+
+        <polygon points="${x-4},99 ${x+4},99 ${x},106"
+                 fill="#8b5cf6"/>
+
+        <rect x="${x-20}" y="112" width="40" height="35"
+              rx="7" fill="#312e81" stroke="#a78bfa"/>
+
+        <text x="${x}" y="134"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="16"
+              font-weight="bold">${escapeSVG(second)}</text>
+
+        <text x="${x}" y="165"
+              text-anchor="middle"
+              fill="#64748b"
+              font-size="11">${i+1}</text>
+        `;
     }
+
+    svg.innerHTML = html;
+}
+
+// ENCRYPT MESSAGE
+
+function encryptCaesar() {
+    const text = document.getElementById("encryptText").value;
+    const keyInput = document.getElementById("encryptKey").value;
+
+    if (text.trim() === "") {
+        alert("Please enter plaintext.");
+        return;
+    }
+
+    if (keyInput === "" || !Number.isInteger(Number(keyInput))) {
+        alert("Enter a valid whole-number key.");
+        return;
+    }
+
+    const key = Number(keyInput);
+
+    if (key < 0 || key > 25) {
+        alert("Key must be between 0 and 25.");
+        return;
+    }
+
+    const result = caesarEncrypt(text, key);
+
+    document.getElementById("encryptResult").textContent = result;
+
+    drawAlphabetWheel("encryptWheel", key, "encrypt");
+
+    drawCharacterGraph("encryptGraph", text, result, key, "encrypt");
+
+    document.getElementById("encryptInfo").textContent =
+        "Each alphabetic character is shifted forward by " +
+        key + " position(s). Spaces and punctuation remain unchanged.";
+}
+
+// DECRYPT MESSAGE
+
+function decryptCaesar() {
+    const text = document.getElementById("decryptText").value;
+    const keyInput = document.getElementById("decryptKey").value;
+
+    if (text.trim() === "") {
+        alert("Please enter ciphertext.");
+        return;
+    }
+
+    if (keyInput === "" || !Number.isInteger(Number(keyInput))) {
+        alert("Enter a valid whole-number key.");
+        return;
+    }
+
+    const key = Number(keyInput);
+
+    if (key < 0 || key > 25) {
+        alert("Key must be between 0 and 25.");
+        return;
+    }
+
+    const result = caesarDecrypt(text, key);
+
+    document.getElementById("decryptResult").textContent = result;
+
+    drawAlphabetWheel("decryptWheel", key, "decrypt");
+
+    drawCharacterGraph("decryptGraph", text, result, key, "decrypt");
+
+    document.getElementById("decryptInfo").textContent =
+        "Each alphabetic character is shifted backward by " +
+        key + " position(s). Spaces and punctuation remain unchanged.";
+}
+
+// INITIAL EXAMPLE GRAPHS
+
+window.addEventListener("DOMContentLoaded", function() {
+    drawAlphabetWheel("workingGraph", 3, "encrypt");
+
+    drawAlphabetWheel("encryptWheel", 3, "encrypt");
+
+    drawAlphabetWheel("decryptWheel", 3, "decrypt");
+
+    encryptCaesar();
+    decryptCaesar();
+});
+
 </script>
 
 </body>

@@ -2,128 +2,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Playfair Cipher | CryptoLab</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playfair Cipher | CryptoLab</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .playfair-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 25px 0;
-        }
+<style>
+:root {
+    --cyan: #06b6d4;
+    --blue: #38bdf8;
+    --bg: #070b16;
+    --panel: #101827;
+    --border: #263449;
+    --muted: #94a3b8;
+    --white: #e2e8f0;
+}
 
-        .playfair-tabs button {
-            padding: 11px 17px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #111827;
-            color: #cbd5e1;
-            cursor: pointer;
-            font-size: 14px;
-            transition: 0.2s;
-        }
+body {
+    background: var(--bg);
+    color: var(--white);
+}
 
-        .playfair-tabs button:hover,
-        .playfair-tabs button.active {
-            background: #0891b2;
-            color: white;
-            border-color: #0891b2;
-        }
+.page-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 60px;
+}
 
-        .tab-panel {
-            display: none;
-            padding: 25px;
-            margin-bottom: 25px;
-            border: 1px solid #263449;
-            border-radius: 12px;
-            background: #101827;
-            line-height: 1.8;
-        }
+.back-home {
+    color: var(--blue);
+    text-decoration: none;
+}
 
-        .tab-panel.active {
-            display: block;
-        }
+.page-title {
+    margin-top: 25px;
+    color: var(--blue);
+}
 
-        .tab-panel h2 {
-            color: #38bdf8;
-            margin-bottom: 18px;
-        }
+.page-intro {
+    color: var(--muted);
+    line-height: 1.8;
+}
 
-        .tab-panel li {
-            margin-bottom: 10px;
-        }
+.topic-tabs, .operation-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px 0;
+}
 
-        .playfair-matrix {
-            border-collapse: collapse;
-            margin: 20px auto;
-            text-align: center;
-        }
+.topic-tabs button,
+.operation-tabs button {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #111827;
+    color: var(--white);
+    cursor: pointer;
+    transition: .2s;
+}
 
-        .playfair-matrix td {
-            border: 1px solid #38bdf8;
-            padding: 13px 20px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #e0f2fe;
-        }
+.topic-tabs button:hover,
+.topic-tabs button.active,
+.operation-tabs button:hover,
+.operation-tabs button.active {
+    background: #0891b2;
+    border-color: var(--cyan);
+    color: white;
+}
 
-        .playfair-input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0 18px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-            color: white;
-            font-size: 15px;
-        }
+.topic-panel, .operation-panel {
+    display: none;
+}
 
-        .playfair-action {
-            padding: 11px 20px;
-            margin: 5px;
-            border: none;
-            border-radius: 8px;
-            background: #0891b2;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
-        }
+.topic-panel.active, .operation-panel.active {
+    display: block;
+}
 
-        .playfair-action:hover {
-            background: #0e7490;
-        }
+.topic-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    line-height: 1.8;
+}
 
-        .playfair-result {
-            margin-top: 20px;
-            padding: 15px;
-            min-height: 55px;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            background: #070b16;
-            overflow-wrap: anywhere;
-        }
+.topic-panel h2 {
+    color: var(--blue);
+    margin-bottom: 18px;
+}
 
-        .tab-navigation {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 25px;
-        }
+.topic-panel h3 {
+    color: var(--blue);
+    margin-top: 20px;
+}
 
-        @media(max-width: 600px) {
-            .playfair-tabs button {
-                flex: 1 1 40%;
-            }
+.topic-panel li {
+    margin-bottom: 10px;
+}
 
-            .playfair-matrix td {
-                padding: 10px 14px;
-            }
-        }
-    </style>
+.lab-card {
+    padding: 22px;
+    margin: 20px 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.lab-card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.lab-input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 18px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #070b16;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.lab-input:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+}
+
+.lab-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0891b2;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px 5px 5px 0;
+}
+
+.lab-button:hover {
+    background: #0e7490;
+}
+
+.result-box {
+    margin-top: 18px;
+    padding: 17px;
+    min-height: 55px;
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.result-text {
+    color: #67e8f9;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.matrix-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    background: #172438;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #e0f2fe;
+    transition: .2s;
+}
+
+.matrix-cell.first {
+    background: #0e7490;
+    border: 2px solid #67e8f9;
+    color: white;
+}
+
+.matrix-cell.second {
+    background: #7c3aed;
+    border: 2px solid #c4b5fd;
+    color: white;
+}
+
+.matrix-cell.output {
+    box-shadow: inset 0 0 0 3px #facc15;
+}
+
+.matrix-cell.first.output,
+.matrix-cell.second.output {
+    outline: 2px solid #facc15;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend i {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.step-card {
+    background: #070b16;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.step-card strong {
+    color: var(--blue);
+}
+
+.pair-heading {
+    color: #67e8f9;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.pair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.pair-item {
+    padding: 14px;
+    background: #111827;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.pair-item strong {
+    color: #67e8f9;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rule-label {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px 0;
+    background: #164e63;
+    border-radius: 5px;
+    color: #a5f3fc;
+    font-size: 13px;
+}
+
+.formula {
+    background: #070b16;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    color: #67e8f9;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.pair-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.letter-box {
+    min-width: 48px;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+    background: #172438;
+    border: 1px solid #334155;
+    color: #67e8f9;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.arrow {
+    color: #facc15;
+    font-size: 22px;
+}
+
+.rule-explanation {
+    padding: 12px;
+    background: #102235;
+    border-left: 3px solid var(--cyan);
+    border-radius: 5px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.error-message {
+    color: #fca5a5;
+    font-size: 14px;
+}
+
+.success-message {
+    color: #86efac;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media(max-width: 600px) {
+    .topic-tabs button,
+    .operation-tabs button {
+        flex: 1 1 40%;
+    }
+
+    .topic-panel {
+        padding: 17px;
+    }
+
+    .matrix-cell {
+        font-size: 18px;
+    }
+
+    .lab-card {
+        padding: 15px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -141,288 +384,451 @@
 
 <main class="page-container">
 
-    <a href="index.html" class="back-home">← Back to Home</a>
+<a href="index.html" class="back-home">← Back to Home</a>
 
-    <h1 class="page-title">Playfair Cipher</h1>
+<h1 class="page-title">Playfair Cipher</h1>
 
-    <p class="page-intro">
-        Learn how the Playfair Cipher encrypts pairs of
-        letters using a 5×5 key matrix.
+<p class="page-intro">
+    Learn how the Playfair Cipher encrypts and decrypts pairs
+    of letters using a 5×5 key matrix. Explore its working
+    principle and visualize every transformation.
+</p>
+
+<!-- MAIN TOPIC TABS -->
+
+<div class="topic-tabs">
+    <button class="active" onclick="openTopic('intro',this)">Introduction</button>
+    <button onclick="openTopic('working',this)">Working Principle</button>
+    <button onclick="openTopic('matrix',this)">Key Matrix</button>
+    <button onclick="openTopic('rules',this)">Cipher Rules</button>
+    <button onclick="openTopic('lab',this)">Encryption & Decryption Lab</button>
+    <button onclick="openTopic('algorithm',this)">Algorithm</button>
+    <button onclick="openTopic('applications',this)">Applications</button>
+    <button onclick="openTopic('limitations',this)">Limitations</button>
+    <button onclick="openTopic('attacks',this)">Possible Attacks</button>
+    <button onclick="openTopic('countermeasures',this)">Countermeasures</button>
+</div>
+
+<!-- 1 INTRODUCTION -->
+
+<section class="topic-panel active" id="intro">
+    <h2>1. Introduction</h2>
+
+    <p>
+        The Playfair Cipher is a classical encryption technique
+        that encrypts two letters at a time instead of
+        encrypting individual letters.
     </p>
 
-    <!-- Tabs -->
-    <div class="playfair-tabs">
-        <button class="active" onclick="openPlayfairTab('intro', this)">Introduction</button>
-        <button onclick="openPlayfairTab('working', this)">Working Principle</button>
-        <button onclick="openPlayfairTab('matrix', this)">Key Matrix</button>
-        <button onclick="openPlayfairTab('encryption', this)">Encryption Rules</button>
-        <button onclick="openPlayfairTab('decryption', this)">Decryption Rules</button>
-        <button onclick="openPlayfairTab('tool', this)">Encryption Tool</button>
-        <button onclick="openPlayfairTab('algorithm', this)">Algorithm</button>
-        <button onclick="openPlayfairTab('applications', this)">Applications</button>
-        <button onclick="openPlayfairTab('limitations', this)">Limitations</button>
-        <button onclick="openPlayfairTab('attacks', this)">Possible Attacks</button>
-        <button onclick="openPlayfairTab('countermeasures', this)">Countermeasures</button>
+    <p>
+        It is known as a <strong>digraph substitution cipher</strong>.
+        It uses a 5×5 matrix containing 25 letters of the
+        English alphabet.
+    </p>
+
+    <p>
+        The letters I and J share one position in the matrix.
+        This is because the English alphabet contains 26 letters,
+        while the matrix contains only 25 positions.
+    </p>
+
+    <div class="lab-card">
+        <h3>Important Characteristics</h3>
+        <ul>
+            <li>It encrypts two letters at a time.</li>
+            <li>It uses a secret keyword to create a matrix.</li>
+            <li>It combines I and J into one position.</li>
+            <li>It uses three main transformation rules.</li>
+            <li>It is a symmetric classical encryption technique.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 2 WORKING PRINCIPLE -->
+
+<section class="topic-panel" id="working">
+    <h2>2. Working Principle</h2>
+
+    <p>
+        The Playfair Cipher uses a secret keyword to generate
+        a 5×5 matrix. The plaintext is divided into pairs of
+        letters called digraphs.
+    </p>
+
+    <h3>Example Keyword: MONARCHY</h3>
+
+    <p>The working process has the following stages:</p>
+
+    <ol>
+        <li>Choose a secret keyword.</li>
+        <li>Remove repeated letters from the keyword.</li>
+        <li>Place the keyword letters into the matrix.</li>
+        <li>Fill the remaining positions with unused alphabet letters.</li>
+        <li>Combine I and J into one position.</li>
+        <li>Prepare the plaintext into pairs of letters.</li>
+        <li>Apply the Playfair encryption rules.</li>
+    </ol>
+
+    <div class="lab-card">
+        <h3>Example of Plaintext Preparation</h3>
+
+        <p><strong>Original message:</strong> HELLO</p>
+        <p><strong>Prepared pairs:</strong> HE LX LO</p>
+
+        <p class="note">
+            When a pair contains the same letter twice, a filler
+            letter is inserted between them. If the final message
+            has an odd number of letters, a filler is added at
+            the end. The filler is usually X, although another
+            suitable letter can be used when needed.
+        </p>
+    </div>
+</section>
+
+<!-- 3 MATRIX -->
+
+<section class="topic-panel" id="matrix">
+    <h2>3. Playfair Key Matrix</h2>
+
+    <p>
+        The following 5×5 matrix is generated using the keyword
+        MONARCHY. Repeated keyword letters are removed, and
+        the remaining alphabet letters are added.
+    </p>
+
+    <div class="matrix-grid" id="referenceMatrix"></div>
+
+    <p class="note">
+        Remember: I and J share the same position. The letter J
+        is not placed separately in the matrix.
+    </p>
+</section>
+
+<!-- 4 RULES -->
+
+<section class="topic-panel" id="rules">
+    <h2>4. Encryption and Decryption Rules</h2>
+
+    <h3>Encryption Rules</h3>
+
+    <div class="step-card">
+        <span class="rule-label">Same Row Rule</span>
+        <p>
+            If both letters are in the same row, replace each
+            letter with the letter immediately to its right.
+            If a letter is at the end of the row, wrap around
+            to the beginning.
+        </p>
+        <div class="formula">Encryption: Move Right →</div>
     </div>
 
-    <!-- 1 Introduction -->
-    <section class="tab-panel active" id="intro">
-        <h2>1. Introduction</h2>
-
+    <div class="step-card">
+        <span class="rule-label">Same Column Rule</span>
         <p>
-            The Playfair Cipher is a classical encryption technique
-            that encrypts two letters at a time instead of
-            encrypting individual letters.
+            If both letters are in the same column, replace
+            each letter with the letter immediately below it.
+            If a letter is at the bottom, wrap around to the top.
         </p>
+        <div class="formula">Encryption: Move Down ↓</div>
+    </div>
 
+    <div class="step-card">
+        <span class="rule-label">Rectangle Rule</span>
         <p>
-            It is known as a digraph substitution cipher.
-            It uses a 5×5 matrix containing 25 letters of
-            the English alphabet.
+            If the letters are in different rows and columns,
+            imagine a rectangle formed by their positions.
+            Replace each letter with the letter in its own row
+            and the other letter's column.
         </p>
-
-        <p>
-            The letters I and J share one position in the matrix.
-        </p>
-    </section>
-
-    <!-- 2 Working Principle -->
-    <section class="tab-panel" id="working">
-        <h2>2. Working Principle</h2>
-
-        <p>
-            The Playfair Cipher uses a secret keyword to
-            generate a 5×5 matrix. The plaintext is divided
-            into pairs of letters called digraphs.
-        </p>
-
-        <p><strong>Example keyword:</strong> MONARCHY</p>
-
-        <p>
-            The keyword letters are placed first in the matrix,
-            without repeating any letter. The remaining alphabet
-            letters are then added in order, excluding J.
-        </p>
-
-        <p>
-            Before encryption, repeated letters in the same pair
-            are separated by a filler letter, usually X.
-            If the message has an odd number of letters, a
-            filler letter is added at the end.
-        </p>
-    </section>
-
-    <!-- 3 Matrix -->
-    <section class="tab-panel" id="matrix">
-        <h2>3. Playfair Key Matrix</h2>
-
-        <p>
-            The following 5×5 matrix is generated using
-            the keyword MONARCHY:
-        </p>
-
-        <div style="overflow-x:auto;">
-            <table class="playfair-matrix">
-                <tr>
-                    <td>M</td><td>O</td><td>N</td><td>A</td><td>R</td>
-                </tr>
-                <tr>
-                    <td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td>
-                </tr>
-                <tr>
-                    <td>E</td><td>F</td><td>G</td><td>I</td><td>K</td>
-                </tr>
-                <tr>
-                    <td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td>
-                </tr>
-                <tr>
-                    <td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td>
-                </tr>
-            </table>
+        <div class="formula">
+            First output: First row + Second column<br>
+            Second output: Second row + First column
         </div>
+    </div>
 
+    <h3>Decryption Rules</h3>
+
+    <div class="step-card">
+        <strong>Same Row:</strong>
+        <p>Move one position to the left.</p>
+        <div class="formula">Decryption: Move Left ←</div>
+    </div>
+
+    <div class="step-card">
+        <strong>Same Column:</strong>
+        <p>Move one position upward.</p>
+        <div class="formula">Decryption: Move Up ↑</div>
+    </div>
+
+    <div class="step-card">
+        <strong>Rectangle Rule:</strong>
         <p>
-            Remember: I and J share the same position.
+            Apply the same rectangle transformation used
+            during encryption.
         </p>
-    </section>
+    </div>
 
-    <!-- 4 Encryption -->
-    <section class="tab-panel" id="encryption">
-        <h2>4. Encryption Rules</h2>
+    <p class="note">
+        During decryption, filler letters may remain in the result.
+        They must be interpreted according to the original message.
+    </p>
+</section>
 
-        <ul>
-            <li>
-                <strong>Same Row:</strong>
-                Replace each letter with the letter immediately
-                to its right. Wrap around at the end of the row.
-            </li>
+<!-- 5 INTERACTIVE LAB -->
 
-            <li>
-                <strong>Same Column:</strong>
-                Replace each letter with the letter immediately
-                below it. Wrap around at the bottom.
-            </li>
+<section class="topic-panel" id="lab">
 
-            <li>
-                <strong>Rectangle Rule:</strong>
-                If the letters are in different rows and columns,
-                replace each letter with the letter in its own
-                row and the other letter's column.
-            </li>
-        </ul>
-    </section>
+    <h2>5. Interactive Playfair Cipher Lab</h2>
 
-    <!-- 5 Decryption -->
-    <section class="tab-panel" id="decryption">
-        <h2>5. Decryption Rules</h2>
+    <p>
+        Enter a message and a secret keyword. Select encryption
+        or decryption to see the result and the graphical
+        transformation of each pair of letters.
+    </p>
 
-        <ul>
-            <li>
-                <strong>Same Row:</strong>
-                Move one position to the left.
-            </li>
+    <div class="lab-card">
+        <h3>Secret Keyword</h3>
 
-            <li>
-                <strong>Same Column:</strong>
-                Move one position upward.
-            </li>
-
-            <li>
-                <strong>Rectangle Rule:</strong>
-                Apply the same rectangle rule used during encryption.
-            </li>
-        </ul>
-
-        <p>
-            During decryption, filler letters may remain in the
-            result. They must be interpreted according to the
-            original message.
-        </p>
-    </section>
-
-    <!-- 6 Interactive Tool -->
-    <section class="tab-panel" id="tool">
-        <h2>6. Try Playfair Cipher</h2>
-
-        <label for="playfairText">Enter Your Message:</label>
-
-        <textarea
-            id="playfairText"
-            class="playfair-input"
-            rows="4"
-            placeholder="Enter plaintext or ciphertext"></textarea>
-
-        <label for="playfairKey">Enter Secret Keyword:</label>
-
+        <label for="playfairKey">Enter Keyword:</label>
         <input
             type="text"
             id="playfairKey"
-            class="playfair-input"
-            placeholder="Example: MONARCHY">
+            class="lab-input"
+            value="MONARCHY"
+            placeholder="Example: MONARCHY"
+            oninput="updateMatrix()">
 
-        <button class="playfair-action"
-            onclick="runPlayfair('encrypt')">
-            Encrypt Message
-        </button>
+        <p class="note">
+            The matrix updates automatically when you change
+            the keyword. Use English letters only.
+        </p>
 
-        <button class="playfair-action"
-            onclick="runPlayfair('decrypt')">
-            Decrypt Message
-        </button>
+        <h3>Generated 5×5 Matrix</h3>
+        <div class="matrix-grid" id="labMatrix"></div>
 
-        <div class="playfair-result">
-            <strong>Result:</strong>
-            <p id="playfairResult">Your result will appear here.</p>
+        <div class="legend">
+            <span><i style="background:#0e7490"></i> First input</span>
+            <span><i style="background:#7c3aed"></i> Second input</span>
+            <span><i style="background:#facc15"></i> Output position</span>
         </div>
 
-        <p style="margin-top:15px;color:#94a3b8;">
-            Note: The tool combines I and J and uses filler
-            letters. Decrypted text may contain fillers.
+        <p class="note" id="matrixStatus">
+            Matrix is ready.
         </p>
-    </section>
+    </div>
 
-    <!-- 7 Algorithm -->
-    <section class="tab-panel" id="algorithm">
-        <h2>7. Algorithm Steps</h2>
+    <!-- OPERATION TABS -->
 
-        <ol>
-            <li>Enter a secret keyword.</li>
-            <li>Create a 5×5 matrix using the keyword.</li>
-            <li>Combine I and J into one matrix position.</li>
-            <li>Convert the plaintext into uppercase letters.</li>
-            <li>Divide the plaintext into pairs of letters.</li>
-            <li>Insert filler letters where required.</li>
-            <li>Apply the Playfair encryption rules.</li>
-            <li>Join the encrypted pairs to produce ciphertext.</li>
-        </ol>
-    </section>
+    <div class="operation-tabs">
+        <button class="active" onclick="openOperation('encryptPanel',this)">
+            Encryption
+        </button>
 
-    <!-- 8 Applications -->
-    <section class="tab-panel" id="applications">
-        <h2>8. Real-Life Applications</h2>
+        <button onclick="openOperation('decryptPanel',this)">
+            Decryption
+        </button>
+    </div>
 
-        <ul>
-            <li>Studying classical cryptography.</li>
-            <li>Understanding digraph substitution.</li>
-            <li>Educational encryption and decryption exercises.</li>
-            <li>Historical study of message protection techniques.</li>
-        </ul>
-    </section>
+    <!-- ENCRYPTION -->
 
-    <!-- 9 Limitations -->
-    <section class="tab-panel" id="limitations">
-        <h2>9. Limitations</h2>
+    <div class="operation-panel active" id="encryptPanel">
 
-        <ul>
-            <li>It does not provide modern cryptographic security.</li>
-            <li>It preserves patterns at the digraph level.</li>
-            <li>It requires special handling of repeated letters.</li>
-            <li>It combines I and J, which can create ambiguity.</li>
-            <li>Filler letters can make the original message less clear after decryption.</li>
-        </ul>
-    </section>
+        <div class="lab-card">
+            <h3>Encryption Interface</h3>
 
-    <!-- 10 Attacks -->
-    <section class="tab-panel" id="attacks">
-        <h2>10. Possible Attacks</h2>
+            <label for="plainText">Enter Plaintext:</label>
 
-        <ul>
-            <li>
-                <strong>Digraph Frequency Analysis:</strong>
-                An attacker can study repeated pairs of letters
-                to identify statistical patterns.
-            </li>
+            <textarea
+                id="plainText"
+                class="lab-input"
+                rows="3"
+                placeholder="Example: HELLO WORLD"></textarea>
 
-            <li>
-                <strong>Known-Plaintext Attack:</strong>
-                Known plaintext and matching ciphertext can
-                reveal information about the key matrix.
-            </li>
+            <button class="lab-button" onclick="encryptPlayfair()">
+                Encrypt Message
+            </button>
 
-            <li>
-                <strong>Statistical Analysis:</strong>
-                Patterns in language can help analyze the
-                encrypted message.
-            </li>
-        </ul>
-    </section>
+            <button class="lab-button" onclick="clearEncrypt()">
+                Clear
+            </button>
 
-    <!-- 11 Countermeasures -->
-    <section class="tab-panel" id="countermeasures">
-        <h2>11. Countermeasures</h2>
+            <div class="result-box">
+                <strong>Encrypted Ciphertext:</strong>
+                <div class="result-text" id="encryptResult">
+                    Your result will appear here.
+                </div>
+            </div>
 
-        <ul>
-            <li>Use modern standardized encryption algorithms.</li>
-            <li>Use secure key management practices.</li>
-            <li>Protect sensitive information with authenticated encryption.</li>
-            <li>Do not use classical ciphers for real confidential communication.</li>
-        </ul>
+            <p class="note" id="encryptStatus"></p>
+        </div>
 
-        <p>
-            These recommendations are for modern systems;
-            they do not make the Playfair Cipher secure.
-        </p>
-    </section>
+        <div class="lab-card">
+            <h3>Encryption Visualization</h3>
+            <p class="note">
+                Each pair is displayed with its original positions
+                in the matrix and its encrypted output.
+            </p>
+
+            <div id="encryptVisualization">
+                Enter a message and click Encrypt Message
+                to see the graphical explanation.
+            </div>
+        </div>
+    </div>
+
+    <!-- DECRYPTION -->
+
+    <div class="operation-panel" id="decryptPanel">
+
+        <div class="lab-card">
+            <h3>Decryption Interface</h3>
+
+            <label for="cipherText">Enter Ciphertext:</label>
+
+            <textarea
+                id="cipherText"
+                class="lab-input"
+                rows="3"
+                placeholder="Example: GATLMZ"></textarea>
+
+            <button class="lab-button" onclick="decryptPlayfair()">
+                Decrypt Message
+            </button>
+
+            <button class="lab-button" onclick="clearDecrypt()">
+                Clear
+            </button>
+
+            <div class="result-box">
+                <strong>Decrypted Plaintext:</strong>
+                <div class="result-text" id="decryptResult">
+                    Your result will appear here.
+                </div>
+            </div>
+
+            <p class="note" id="decryptStatus"></p>
+        </div>
+
+        <div class="lab-card">
+            <h3>Decryption Visualization</h3>
+            <p class="note">
+                Watch how each ciphertext pair is transformed
+                back into plaintext using the reverse rules.
+            </p>
+
+            <div id="decryptVisualization">
+                Enter ciphertext and click Decrypt Message
+                to see the graphical explanation.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- 6 ALGORITHM -->
+
+<section class="topic-panel" id="algorithm">
+    <h2>6. Algorithm Steps</h2>
+
+    <h3>Encryption Algorithm</h3>
+
+    <ol>
+        <li>Enter a secret keyword.</li>
+        <li>Remove repeated letters from the keyword.</li>
+        <li>Create a 5×5 matrix using the keyword.</li>
+        <li>Combine I and J into one matrix position.</li>
+        <li>Convert the plaintext into uppercase letters.</li>
+        <li>Replace J with I.</li>
+        <li>Divide the plaintext into pairs of letters.</li>
+        <li>Insert filler letters where required.</li>
+        <li>Apply the Playfair encryption rules.</li>
+        <li>Join the encrypted pairs to produce ciphertext.</li>
+    </ol>
+
+    <h3>Decryption Algorithm</h3>
+
+    <ol>
+        <li>Enter the ciphertext and secret keyword.</li>
+        <li>Generate the same 5×5 key matrix.</li>
+        <li>Divide the ciphertext into pairs.</li>
+        <li>Apply the reverse Playfair rules.</li>
+        <li>Join the decrypted pairs.</li>
+        <li>Interpret and remove filler letters where appropriate.</li>
+    </ol>
+</section>
+
+<!-- 7 APPLICATIONS -->
+
+<section class="topic-panel" id="applications">
+    <h2>7. Real-Life Applications</h2>
+
+    <ul>
+        <li>Studying classical cryptography.</li>
+        <li>Understanding digraph substitution.</li>
+        <li>Educational encryption and decryption exercises.</li>
+        <li>Historical study of message protection techniques.</li>
+        <li>Learning the foundations of substitution ciphers.</li>
+    </ul>
+</section>
+
+<!-- 8 LIMITATIONS -->
+
+<section class="topic-panel" id="limitations">
+    <h2>8. Limitations</h2>
+
+    <ul>
+        <li>It does not provide modern cryptographic security.</li>
+        <li>It preserves patterns at the digraph level.</li>
+        <li>It requires special handling of repeated letters.</li>
+        <li>It combines I and J, which can create ambiguity.</li>
+        <li>Filler letters can make the original message less clear after decryption.</li>
+        <li>It is unsuitable for protecting sensitive modern information.</li>
+    </ul>
+</section>
+
+<!-- 9 ATTACKS -->
+
+<section class="topic-panel" id="attacks">
+    <h2>9. Possible Attacks</h2>
+
+    <ul>
+        <li>
+            <strong>Digraph Frequency Analysis:</strong>
+            An attacker can study repeated pairs of letters
+            to identify statistical patterns.
+        </li>
+
+        <li>
+            <strong>Known-Plaintext Attack:</strong>
+            Known plaintext and matching ciphertext can
+            reveal information about the key matrix.
+        </li>
+
+        <li>
+            <strong>Statistical Analysis:</strong>
+            Patterns in language can help analyze the
+            encrypted message.
+        </li>
+    </ul>
+</section>
+
+<!-- 10 COUNTERMEASURES -->
+
+<section class="topic-panel" id="countermeasures">
+    <h2>10. Countermeasures</h2>
+
+    <ul>
+        <li>Use modern standardized encryption algorithms.</li>
+        <li>Use secure key management practices.</li>
+        <li>Protect sensitive information with authenticated encryption.</li>
+        <li>Do not use classical ciphers for real confidential communication.</li>
+    </ul>
+
+    <p>
+        These recommendations are for modern systems;
+        they do not make the Playfair Cipher secure.
+    </p>
+</section>
 
 </main>
 
@@ -432,45 +838,591 @@
 </footer>
 
 <script>
-    function openPlayfairTab(tabId, button) {
-        document.querySelectorAll(".tab-panel").forEach(panel => {
-            panel.classList.remove("active");
-        });
 
-        document.querySelectorAll(".playfair-tabs button").forEach(btn => {
-            btn.classList.remove("active");
-        });
+// ========================================
+// 1. TOPIC TAB NAVIGATION
+// ========================================
 
-        document.getElementById(tabId).classList.add("active");
-        button.classList.add("active");
+function openTopic(id, button) {
+
+    document.querySelectorAll(".topic-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".topic-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 2. ENCRYPTION / DECRYPTION TAB NAVIGATION
+// ========================================
+
+function openOperation(id, button) {
+
+    document.querySelectorAll(".operation-panel").forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    document.querySelectorAll(".operation-tabs button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+
+// ========================================
+// 3. CREATE 5x5 KEY MATRIX
+// ========================================
+
+function createMatrix(key) {
+
+    key = key.toUpperCase().replace(/J/g, "I");
+
+    if (!/^[A-Z]+$/.test(key)) {
+        throw new Error("Keyword must contain English letters only.");
     }
 
-    function runPlayfair(operation) {
-        const text = document.getElementById("playfairText").value;
-        const key = document.getElementById("playfairKey").value.trim();
-        const result = document.getElementById("playfairResult");
+    const alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+    const combined = key + alphabet;
 
-        if (text.trim() === "") {
-            result.textContent = "Please enter a message first.";
-            return;
+    let unique = "";
+
+    for (let char of combined) {
+
+        if (alphabet.includes(char) && !unique.includes(char)) {
+            unique += char;
         }
+    }
 
-        if (!/^[a-zA-Z]+$/.test(key)) {
-            result.textContent =
-                "Please enter a keyword containing English letters only.";
-            return;
-        }
+    if (unique.length !== 25) {
+        throw new Error("Could not generate the key matrix.");
+    }
 
-        try {
-            if (operation === "encrypt") {
-                result.textContent = playfairEncrypt(text, key);
-            } else {
-                result.textContent = playfairDecrypt(text, key);
+    let matrix = [];
+
+    for (let i = 0; i < 5; i++) {
+        matrix.push(unique.slice(i * 5, i * 5 + 5).split(""));
+    }
+
+    return matrix;
+}
+
+
+// ========================================
+// 4. FIND LETTER POSITION
+// ========================================
+
+function findPosition(matrix, letter) {
+
+    if (letter === "J") {
+        letter = "I";
+    }
+
+    for (let row = 0; row < 5; row++) {
+
+        for (let col = 0; col < 5; col++) {
+
+            if (matrix[row][col] === letter) {
+                return { row, col };
             }
-        } catch (error) {
-            result.textContent = error.message;
         }
     }
+
+    throw new Error("Letter not found in matrix: " + letter);
+}
+
+
+// ========================================
+// 5. PREPARE PLAINTEXT PAIRS
+// ========================================
+
+function preparePlaintext(text) {
+
+    let clean = text
+        .toUpperCase()
+        .replace(/[^A-Z]/g, "")
+        .replace(/J/g, "I");
+
+    if (!clean.length) {
+        throw new Error("Please enter a message containing English letters.");
+    }
+
+    let pairs = [];
+    let i = 0;
+
+    while (i < clean.length) {
+
+        let first = clean[i];
+        let second = clean[i + 1];
+
+        if (!second) {
+
+            pairs.push(first + (first === "X" ? "Q" : "X"));
+            i++;
+
+        } else if (first === second) {
+
+            let filler = first === "X" ? "Q" : "X";
+
+            pairs.push(first + filler);
+            i++;
+
+        } else {
+
+            pairs.push(first + second);
+            i += 2;
+        }
+    }
+
+    return pairs;
+}
+
+
+// ========================================
+// 6. TRANSFORM A LETTER PAIR
+// ========================================
+
+function transformPair(matrix, pair, operation) {
+
+    let a = findPosition(matrix, pair[0]);
+    let b = findPosition(matrix, pair[1]);
+
+    let direction = operation === "encrypt" ? 1 : -1;
+
+    let firstOutput;
+    let secondOutput;
+    let rule;
+    let explanation;
+
+    // SAME ROW RULE
+
+    if (a.row === b.row) {
+
+        rule = "Same Row Rule";
+
+        firstOutput = matrix[a.row][(a.col + direction + 5) % 5];
+        secondOutput = matrix[b.row][(b.col + direction + 5) % 5];
+
+        explanation = operation === "encrypt"
+            ? "Both letters are in the same row. Move each letter one position to the RIGHT."
+            : "Both letters are in the same row. Move each letter one position to the LEFT.";
+
+    }
+
+    // SAME COLUMN RULE
+
+    else if (a.col === b.col) {
+
+        rule = "Same Column Rule";
+
+        firstOutput = matrix[(a.row + direction + 5) % 5][a.col];
+        secondOutput = matrix[(b.row + direction + 5) % 5][b.col];
+
+        explanation = operation === "encrypt"
+            ? "Both letters are in the same column. Move each letter one position DOWN."
+            : "Both letters are in the same column. Move each letter one position UP.";
+
+    }
+
+    // RECTANGLE RULE
+
+    else {
+
+        rule = "Rectangle Rule";
+
+        firstOutput = matrix[a.row][b.col];
+        secondOutput = matrix[b.row][a.col];
+
+        explanation =
+            "The letters form opposite corners of a rectangle. " +
+            "Keep each letter in its own row and take the other letter's column.";
+
+    }
+
+    return {
+        input: pair,
+        output: firstOutput + secondOutput,
+        rule: rule,
+        explanation: explanation,
+        first: a,
+        second: b,
+        outputFirst: findPosition(matrix, firstOutput),
+        outputSecond: findPosition(matrix, secondOutput)
+    };
+}
+
+
+// ========================================
+// 7. DISPLAY MATRIX
+// ========================================
+
+function renderMatrix(matrix, container, details = null) {
+
+    let html = "";
+
+    for (let row = 0; row < 5; row++) {
+
+        for (let col = 0; col < 5; col++) {
+
+            let classes = "matrix-cell";
+
+            if (details) {
+
+                let a = details.first;
+                let b = details.second;
+                let oa = details.outputFirst;
+                let ob = details.outputSecond;
+
+                if (row === a.row && col === a.col) {
+                    classes += " first";
+                }
+
+                if (row === b.row && col === b.col) {
+                    classes += " second";
+                }
+
+                if (
+                    (row === oa.row && col === oa.col) ||
+                    (row === ob.row && col === ob.col)
+                ) {
+                    classes += " output";
+                }
+            }
+
+            html += `
+                <div class="${classes}">
+                    ${matrix[row][col]}
+                </div>
+            `;
+        }
+    }
+
+    document.getElementById(container).innerHTML = html;
+}
+
+
+// ========================================
+// 8. UPDATE KEY MATRIX
+// ========================================
+
+function updateMatrix() {
+
+    let key = document.getElementById("playfairKey").value.trim();
+
+    let matrixContainer = document.getElementById("labMatrix");
+    let status = document.getElementById("matrixStatus");
+
+    try {
+
+        if (!key) {
+            matrixContainer.innerHTML = "";
+            status.textContent = "Enter a keyword to generate the matrix.";
+            status.className = "note";
+            return;
+        }
+
+        let matrix = createMatrix(key);
+
+        renderMatrix(matrix, "labMatrix");
+
+        status.textContent = "Matrix generated successfully.";
+        status.className = "success-message";
+
+    } catch (error) {
+
+        matrixContainer.innerHTML = "";
+
+        status.textContent = error.message;
+        status.className = "error-message";
+    }
+}
+
+
+// ========================================
+// 9. GENERATE PAIR VISUALIZATION
+// ========================================
+
+function generateVisualization(matrix, results, containerId, operation) {
+
+    let container = document.getElementById(containerId);
+
+    let html = "";
+
+    results.forEach((item, index) => {
+
+        let a = item.first;
+        let b = item.second;
+
+        let oa = item.outputFirst;
+        let ob = item.outputSecond;
+
+        html += `
+            <div class="step-card">
+
+                <div class="pair-heading">
+                    Pair ${index + 1}: ${item.input} → ${item.output}
+                </div>
+
+                <span class="rule-label">${item.rule}</span>
+
+                <div class="pair-flow">
+                    <div class="letter-box">${item.input[0]}</div>
+                    <div class="letter-box">${item.input[1]}</div>
+                    <div class="arrow">→</div>
+                    <div class="letter-box">${item.output[0]}</div>
+                    <div class="letter-box">${item.output[1]}</div>
+                </div>
+
+                <div class="rule-explanation">
+                    <strong>Transformation:</strong><br>
+                    ${item.explanation}
+                </div>
+
+                <div class="pair-grid">
+
+                    <div class="pair-item">
+                        <strong>First Input Letter: ${item.input[0]}</strong>
+                        <p class="note">
+                            Row: ${a.row + 1}<br>
+                            Column: ${a.col + 1}
+                        </p>
+                        <p class="note">
+                            ${operation === "encrypt"
+                                ? "Find its forward transformation."
+                                : "Find its reverse transformation."}
+                        </p>
+                    </div>
+
+                    <div class="pair-item">
+                        <strong>Second Input Letter: ${item.input[1]}</strong>
+                        <p class="note">
+                            Row: ${b.row + 1}<br>
+                            Column: ${b.col + 1}
+                        </p>
+                        <p class="note">
+                            ${operation === "encrypt"
+                                ? "Find its forward transformation."
+                                : "Find its reverse transformation."}
+                        </p>
+                    </div>
+
+                    <div class="pair-item">
+                        <strong>Output Letters: ${item.output}</strong>
+                        <p class="note">
+                            ${item.output[0]}: Row ${oa.row + 1},
+                            Column ${oa.col + 1}
+                        </p>
+                        <p class="note">
+                            ${item.output[1]}: Row ${ob.row + 1},
+                            Column ${ob.col + 1}
+                        </p>
+                    </div>
+
+                </div>
+
+                <h4 style="margin-top:20px;color:#38bdf8;">
+                    Highlighted Key Matrix
+                </h4>
+
+                <div class="matrix-grid" id="${containerId}Matrix${index}"></div>
+
+                <div class="legend">
+                    <span><i style="background:#0e7490"></i> First input</span>
+                    <span><i style="background:#7c3aed"></i> Second input</span>
+                    <span><i style="background:#facc15"></i> Output positions</span>
+                </div>
+
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+
+    results.forEach((item, index) => {
+
+        renderMatrix(
+            matrix,
+            containerId + "Matrix" + index,
+            item
+        );
+
+    });
+}
+
+
+// ========================================
+// 10. ENCRYPT MESSAGE
+// ========================================
+
+function encryptPlayfair() {
+
+    let text = document.getElementById("plainText").value;
+    let key = document.getElementById("playfairKey").value.trim();
+
+    let result = document.getElementById("encryptResult");
+    let visualization = document.getElementById("encryptVisualization");
+    let status = document.getElementById("encryptStatus");
+
+    try {
+
+        let matrix = createMatrix(key);
+        let pairs = preparePlaintext(text);
+
+        let transformations = pairs.map(pair =>
+            transformPair(matrix, pair, "encrypt")
+        );
+
+        let ciphertext = transformations
+            .map(item => item.output)
+            .join("");
+
+        result.textContent = ciphertext;
+
+        status.textContent =
+            "Encryption completed. Original letters are converted into pairs before transformation.";
+
+        status.className = "success-message";
+
+        generateVisualization(
+            matrix,
+            transformations,
+            "encryptVisualization",
+            "encrypt"
+        );
+
+        renderMatrix(matrix, "labMatrix");
+
+    } catch (error) {
+
+        result.textContent = error.message;
+        visualization.textContent = error.message;
+
+        status.textContent = "Encryption could not be completed.";
+        status.className = "error-message";
+    }
+}
+
+
+// ========================================
+// 11. DECRYPT MESSAGE
+// ========================================
+
+function decryptPlayfair() {
+
+    let text = document.getElementById("cipherText").value;
+    let key = document.getElementById("playfairKey").value.trim();
+
+    let result = document.getElementById("decryptResult");
+    let visualization = document.getElementById("decryptVisualization");
+    let status = document.getElementById("decryptStatus");
+
+    try {
+
+        let matrix = createMatrix(key);
+
+        let clean = text
+            .toUpperCase()
+            .replace(/[^A-Z]/g, "")
+            .replace(/J/g, "I");
+
+        if (!clean.length) {
+            throw new Error("Please enter ciphertext containing English letters.");
+        }
+
+        if (clean.length % 2 !== 0) {
+            throw new Error("Ciphertext must contain an even number of letters.");
+        }
+
+        let pairs = [];
+
+        for (let i = 0; i < clean.length; i += 2) {
+            pairs.push(clean.slice(i, i + 2));
+        }
+
+        let transformations = pairs.map(pair =>
+            transformPair(matrix, pair, "decrypt")
+        );
+
+        let plaintext = transformations
+            .map(item => item.output)
+            .join("");
+
+        result.textContent = plaintext;
+
+        status.textContent =
+            "Decryption completed. Any filler letters remain in the output and may need interpretation.";
+
+        status.className = "success-message";
+
+        generateVisualization(
+            matrix,
+            transformations,
+            "decryptVisualization",
+            "decrypt"
+        );
+
+        renderMatrix(matrix, "labMatrix");
+
+    } catch (error) {
+
+        result.textContent = error.message;
+        visualization.textContent = error.message;
+
+        status.textContent = "Decryption could not be completed.";
+        status.className = "error-message";
+    }
+}
+
+
+// ========================================
+// 12. CLEAR BUTTONS
+// ========================================
+
+function clearEncrypt() {
+
+    document.getElementById("plainText").value = "";
+
+    document.getElementById("encryptResult").textContent =
+        "Your result will appear here.";
+
+    document.getElementById("encryptVisualization").textContent =
+        "Enter a message and click Encrypt Message to see the graphical explanation.";
+
+    document.getElementById("encryptStatus").textContent = "";
+}
+
+
+function clearDecrypt() {
+
+    document.getElementById("cipherText").value = "";
+
+    document.getElementById("decryptResult").textContent =
+        "Your result will appear here.";
+
+    document.getElementById("decryptVisualization").textContent =
+        "Enter ciphertext and click Decrypt Message to see the graphical explanation.";
+
+    document.getElementById("decryptStatus").textContent = "";
+}
+
+
+// ========================================
+// 13. INITIALIZE PAGE
+// ========================================
+
+let referenceMatrix = createMatrix("MONARCHY");
+
+renderMatrix(referenceMatrix, "referenceMatrix");
+
+updateMatrix();
+
 </script>
 
 </body>
